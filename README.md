@@ -68,3 +68,12 @@ The annotation server uses port **8765**. See [the QA review workflow](docs/QA_R
 Phase 1 completion artifacts: [final report](docs/PHASE1_FINAL_REPORT.md), [Phase 2 data contract](docs/PHASE2_HANDOFF.md), and `reports/validation/phase1_workspace_audit.json`. Current review queue: 426 images after a 12-view validation-only extension; original 414 assignments remain frozen. Fresh reproduction of the local extensions uses `scripts/collect_qa_holdout.py` and `scripts/collect_validation_coverage.py`; they are not required to re-download any public dataset. Approved exports now use version 2 and create a manifest only while approval counts are zero.
 
 S0 experiments: the default gold-test policy permits provisional silver training/validation labels, records their tiers, and blocks test evaluation until all test records are gold. See [the measured S0 report](docs/S0_REPORT.md) for three BiLSTM seeds, the SVM baseline, YOLO initialization comparison, the GPU timebox and the empty natural-test template. No test metrics or human approvals were fabricated.
+
+Minimal integrated agent: see [the measured S1 report](docs/S1_REPORT.md) for benchmarks, CPU provenance, PDF confirmation and limits. Run these in separate terminals from this repository:
+
+```powershell
+.\.venv-gpu\Scripts\python.exe scripts/serve_agent_fixture.py --port 8766
+.\.venv-gpu\Scripts\python.exe -m streamlit run src/neuropilot/agent/app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --server.fileWatcherType none --browser.gatherUsageStats false
+```
+
+Open http://127.0.0.1:8501. Every PDF requires explicit URL/destination confirmation. The annotation review server remains separate on port 8765.

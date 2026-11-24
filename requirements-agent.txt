@@ -1,0 +1,2 @@
+-r requirements-gpu.txt
+pypdf==5.6.1

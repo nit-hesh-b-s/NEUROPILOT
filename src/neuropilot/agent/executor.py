@@ -1,0 +1,313 @@
+"""Bounded Playwright execution, checked postconditions and explicit PDF approval."""
+from pathlib import Path
+from urllib.parse import urlparse,unquote
+from datetime import datetime,timezone
+import hashlib
+import json
+import os
+import re
+import time
+import uuid
+from .nlu import ROOT
+from .planner import make_plan,validate_plan,safe_url,ClarificationNeeded,UnsupportedInstruction
+from .grounding import Grounder,CONTROLS
+from .trace import Trace
+
+APPROVED_DOWNLOAD_ROOT=ROOT/'artifacts/downloads'
+
+
+def pdf_url(url):
+    return bool(re.search(r'(\.pdf(?:[?#]|$)|/pdf/)',url,re.I))
+
+
+def verify_pdf(path):
+    from pypdf import PdfReader
+    path=Path(path)
+    if not path.is_file() or path.stat().st_size==0:
+        raise ValueError('Downloaded file is missing or empty')
+    with path.open('rb') as stream:
+        if stream.read(5)!=b'%PDF-':
+            raise ValueError('Downloaded content is not a PDF')
+    reader=PdfReader(str(path),strict=True)
+    if reader.is_encrypted or len(reader.pages)<1:
+        raise ValueError('PDF is encrypted or has no readable pages')
+    return {'bytes':path.stat().st_size,'pages':len(reader.pages),'valid_pdf':True}
+
+
+class AgentExecutor:
+    def __init__(self,nlu,mode='hybrid',dom_disabled=False,headless=True,download_folder=None):
+        self.nlu=nlu
+        self.grounder=Grounder(mode=mode,dom_disabled=dom_disabled)
+        self.headless=headless
+        self.folder=Path(download_folder or APPROVED_DOWNLOAD_ROOT).resolve()
+        root=APPROVED_DOWNLOAD_ROOT.resolve()
+        if self.folder!=root and root not in self.folder.parents:
+            raise ValueError(f'Download folder must be inside approved root: {root}')
+        self.mode='forced_yolo' if dom_disabled else mode
+
+    def _capture(self,page,directory,name):
+        path=Path(directory)/(name+'.png')
+        try:
+            page.screenshot(path=str(path),timeout=5000)
+            return str(path)
+        except Exception:
+            return None
+
+    def _click(self,page,choice):
+        if choice['method']=='dom':
+            locator=(page.locator(choice['selector']) if choice.get('selector') else page.locator(choice['selector_query']).nth(choice['index']))
+            locator.scroll_into_view_if_needed(timeout=5000)
+            locator.click(timeout=10000,no_wait_after=True)
+        else:
+            page.mouse.click(*choice['point'])
+
+    def _check_page(self,page):
+        status=self.http_status.get(page.url,200)
+        snippet=page.locator('body').inner_text(timeout=5000)[:400]
+        if status in [401,403,429] or re.search(r'rate exceeded|too many requests|access denied',snippet,re.I):
+            raise ClarificationNeeded(f'Website denied or rate-limited the request (HTTP {status}); retry later')
+        if status>=400:
+            raise ValueError(f'Website returned HTTP {status}')
+
+    def _step(self,page,context,step,trace,index,approval):
+        action=step['action']
+        before={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
+        choice=None
+        if action=='navigate':
+            url=safe_url(step['url'])
+            if pdf_url(url):
+                return page,self._download(context,{'url':url,'folder':str(self.folder),'plan_id':trace.plan_id},approval)
+            response=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+            self._check_page(page)
+            if urlparse(page.url).hostname!=urlparse(url).hostname:
+                raise ValueError('Navigation reached an unexpected hostname')
+            post={'name':'URL host matches requested website','passed':True,'url':page.url}
+        elif action in ['search','open_result','download']:
+            self._check_page(page)
+            target=step.get('query') or step.get('target','')
+            directory=trace.directory/f'step_{index}_{uuid.uuid4().hex[:4]}'
+            directory.mkdir(exist_ok=True)
+            choice=self.grounder.ground(page,action,target,directory)
+            trace.emit('grounding',step=index,method=choice['method'],selection=choice)
+            if action=='search':
+                if choice['method']=='dom':
+                    control=(page.locator(choice['selector']) if choice.get('selector') else page.locator(choice['selector_query']).nth(choice['index']))
+                    control.fill(step['query'],timeout=10000)
+                    control.press('Enter',no_wait_after=True)
+                else:
+                    page.mouse.click(*choice['point'])
+                    page.keyboard.press('Control+A')
+                    page.keyboard.type(step['query'])
+                    page.keyboard.press('Enter')
+                page.wait_for_function("""q=>(document.body?.innerText||'').toLowerCase().includes(q.toLowerCase()) ||
+                    decodeURIComponent(location.href.replace(/\+/g,' ')).toLowerCase().includes(q.toLowerCase())""",
+                    arg=step['query'],timeout=12000)
+                page.wait_for_load_state('domcontentloaded',timeout=12000)
+                self._check_page(page)
+                post={'name':'Search query appears in results or URL','passed':True,'query':step['query'],'url':page.url}
+            elif action=='open_result':
+                if pdf_url(choice.get('href','')):
+                    raise ClarificationNeeded('The selected result is a PDF; use an explicitly confirmed download')
+                old=page.url
+                self._click(page,choice)
+                page.wait_for_timeout(500)
+                if context.pages[-1]!=page:
+                    page=context.pages[-1]
+                page.wait_for_load_state('domcontentloaded',timeout=15000)
+                if page.url==old:
+                    raise ValueError('Opening the result did not change the page URL')
+                self._check_page(page)
+                post={'name':'Result opened at a new URL','passed':True,'url':page.url}
+            else:
+                url=choice.get('href')
+                if not url:
+                    raise ClarificationNeeded('The download control has no inspectable URL; specify a direct PDF link')
+                result=self._download(context,{'url':safe_url(url),'folder':str(self.folder),
+                                               'plan_id':trace.plan_id,'grounding':choice},approval)
+                return page,result
+        elif action=='back':
+            old=page.url
+            response=page.go_back(wait_until='domcontentloaded',timeout=15000)
+            if page.url==old:
+                raise ValueError('No previous browser history entry')
+            post={'name':'Browser history moved back','passed':True,'url':page.url}
+        elif action=='scroll':
+            direction,amount=step['direction'],step['amount']
+            if direction in ['top','bottom']:
+                page.evaluate("d=>scrollTo(0,d==='top'?0:document.documentElement.scrollHeight)",direction)
+            else:
+                dx=amount*(-1 if direction=='left' else 1) if direction in ['left','right'] else 0
+                dy=amount*(-1 if direction=='up' else 1) if direction in ['up','down'] else 0
+                page.mouse.wheel(dx,dy)
+            page.wait_for_timeout(300)
+            after=page.evaluate('()=>[scrollX,scrollY,innerWidth,innerHeight,document.documentElement.scrollWidth,document.documentElement.scrollHeight]')
+            changed=before['scroll']!=after[:2]
+            boundary=(direction in ['up','top'] and after[1]<=1) or (direction in ['down','bottom'] and after[1]+after[3]>=after[5]-2)
+            boundary=boundary or (direction=='left' and after[0]<=1) or (direction=='right' and after[0]+after[2]>=after[4]-2)
+            if not changed and not boundary:
+                raise ValueError('Scrolling did not move the viewport or reach the requested boundary')
+            post={'name':'Viewport moved or requested boundary satisfied','passed':True,'scroll':after[:2]}
+        else:
+            raise ValueError('Unsupported action')
+        return page,{'status':'success','grounding_method':choice['method'] if choice else 'direct',
+                     'postcondition':post,'url':page.url,
+                     'overlay_path':choice.get('overlay_path') if choice else None}
+
+    def _download(self,context,pending,approval):
+        # A caller must explicitly confirm this URL (or a benchmark scope) and exact folder.
+        allowed=(approval and approval.get('confirmed') is True
+                 and Path(approval.get('folder','')).resolve()==self.folder
+                 and (approval.get('url')==pending['url']
+                      or pending['url'] in approval.get('approved_urls',[])))
+        if not allowed:
+            return {'status':'confirmation_required','pending_download':pending,
+                    'reason':'Confirm this PDF URL and approved destination before any download request',
+                    'grounding_method':pending.get('grounding',{}).get('method','direct')}
+        url=safe_url(pending['url'])
+        self.folder.mkdir(parents=True,exist_ok=True)
+        response=context.request.get(url,timeout=30000)
+        if not response.ok:
+            raise ValueError(f'PDF request failed: HTTP {response.status}')
+        if int(response.headers.get('content-length','0') or 0)>50*1024*1024:
+            raise ValueError('PDF exceeds the 50 MiB demo download limit')
+        body=response.body()
+        if len(body)>50*1024*1024:
+            raise ValueError('PDF exceeds the 50 MiB demo download limit')
+        name=Path(unquote(urlparse(url).path)).name or 'document'
+        name=re.sub(r'[^A-Za-z0-9._-]','_',name)
+        if not name.lower().endswith('.pdf'):
+            name+='.pdf'
+        target=(self.folder/(uuid.uuid4().hex[:8]+'_'+name)).resolve()
+        if self.folder not in target.parents:
+            raise ValueError('Download path escaped the approved folder')
+        target.write_bytes(body)
+        checked=verify_pdf(target)
+        return {'status':'success','grounding_method':pending.get('grounding',{}).get('method','direct'),
+                'file_path':str(target),'download_transport':'playwright_context_request',
+                'postcondition':{'name':'Approved, nonempty, valid PDF exists','passed':True,**checked},
+                'url':url,'overlay_path':pending.get('grounding',{}).get('overlay_path')}
+
+    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None):
+        trace=Trace(ROOT/'artifacts/agent_runs')
+        original_emit=trace.emit
+        def emit(event,**fields):
+            row=original_emit(event,**fields)
+            if on_event:
+                on_event(row)
+            return row
+        trace.emit=emit
+        started=time.perf_counter()
+        prediction=self.nlu.predict(command)
+        trace.emit('prediction',command=command,prediction=prediction,mode=self.mode)
+        completed,retries,records=0,0,[]
+        try:
+            plan=make_plan(command,prediction,current_url=(start_urls[-1] if start_urls else current_url))
+            trace.plan_id=plan['id']
+            trace.emit('plan',plan=plan)
+        except (UnsupportedInstruction,ClarificationNeeded,ValueError) as exc:
+            status='rejected' if isinstance(exc,UnsupportedInstruction) else 'clarification_required'
+            result={'status':status,'reason':str(exc),'prediction':prediction,'plan':None,
+                    'steps':0,'retries':0,'interventions':int(status!='rejected'),
+                    'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),'screenshots':[]}
+            trace.emit('finished',result=result)
+            return result
+        os.environ['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.tools/browsers')
+        from playwright.sync_api import sync_playwright
+        status,reason,pending='success',None,None
+        screenshots=[]
+        try:
+            with sync_playwright() as p:
+                browser=p.chromium.launch(headless=self.headless)
+                # Unexpected navigation downloads are disabled; approved PDFs use the scoped request path.
+                context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900})
+                self.http_status={}
+                def response_seen(response):
+                    if response.request.resource_type=='document':
+                        self.http_status[response.url]=response.status
+                context.on('response',response_seen)
+                page=context.new_page()
+                page.set_default_timeout(10000)
+                for url in start_urls or ([current_url] if current_url and current_url!='about:blank' else []):
+                    response=page.goto(safe_url(url),wait_until='domcontentloaded',timeout=20000)
+                    if response and response.status>=400:
+                        raise ValueError(f'Start-page HTTP {response.status}: {url}')
+                trace.emit('browser_ready',url=page.url)
+                for index,step in enumerate(plan['steps'],1):
+                    outcome=None
+                    for attempt in range(3):
+                        t=time.perf_counter()
+                        trace.emit('step_started',step=index,action=step,attempt=attempt+1,url=page.url)
+                        try:
+                            page,outcome=self._step(page,context,step,trace,index,approval)
+                            outcome['elapsed_seconds']=time.perf_counter()-t
+                            shot=self._capture(page,trace.directory,f'step_{index}_attempt_{attempt+1}')
+                            if shot:
+                                screenshots.append(shot)
+                            outcome['screenshot_path']=shot
+                            trace.emit('step_finished',step=index,attempt=attempt+1,result=outcome)
+                            if outcome['status']=='confirmation_required':
+                                status='confirmation_required';reason=outcome['reason'];pending=outcome['pending_download']
+                            else:
+                                completed+=1
+                            records.append(outcome)
+                            break
+                        except ClarificationNeeded as exc:
+                            status,reason='clarification_required',str(exc)
+                            shot=self._capture(page,trace.directory,f'clarification_{index}')
+                            if shot:
+                                screenshots.append(shot)
+                            trace.emit('clarification',step=index,reason=reason,screenshot_path=shot)
+                            break
+                        except Exception as exc:
+                            trace.emit('step_error',step=index,attempt=attempt+1,error=type(exc).__name__+': '+str(exc),
+                                       elapsed_seconds=time.perf_counter()-t)
+                            if attempt==2:
+                                status,reason='failed',str(exc)
+                                shot=self._capture(page,trace.directory,f'failed_{index}')
+                                if shot:
+                                    screenshots.append(shot)
+                            else:
+                                retries+=1
+                                page.wait_for_timeout(350)
+                    if status!='success':
+                        break
+                final_url=page.url
+                browser.close()
+        except Exception as exc:
+            status=('clarification_required' if isinstance(exc,ClarificationNeeded) else 'failed')
+            reason=type(exc).__name__+': '+str(exc)
+            final_url=None
+            trace.emit('browser_error',error=reason)
+        if pending:
+            pending['trace_path']=str(trace.path)
+        result={'status':status,'reason':reason,'prediction':prediction,'plan':plan,
+                'steps':completed,'retries':retries,'interventions':int(status in ['clarification_required','confirmation_required']),
+                'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),
+                'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
+        trace.emit('finished',result=result)
+        return result
+
+    def approve_pending(self,pending,on_event=None):
+        # Reached only from an actual UI confirmation action.
+        from playwright.sync_api import sync_playwright
+        os.environ['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.tools/browsers')
+        started=time.perf_counter()
+        def append(event,**fields):
+            if pending.get('trace_path'):
+                row={'timestamp':datetime.now(timezone.utc).isoformat(),'event':event,
+                     'phase_elapsed_seconds':time.perf_counter()-started,**fields}
+                with Path(pending['trace_path']).open('a',encoding='utf-8') as stream:
+                    stream.write(json.dumps(row,default=str)+'\n')
+        append('download_confirmed',confirmation='explicit UI action',url=pending['url'],folder=str(self.folder))
+        try:
+            with sync_playwright() as p:
+                browser=p.chromium.launch(headless=self.headless)
+                context=browser.new_context(accept_downloads=False)
+                result=self._download(context,pending,{'confirmed':True,'url':pending['url'],'folder':str(self.folder)})
+                browser.close()
+            result['elapsed_seconds']=time.perf_counter()-started
+            append('download_completed',result=result)
+            return result
+        except Exception as exc:
+            append('download_failed',error=type(exc).__name__+': '+str(exc))
+            raise

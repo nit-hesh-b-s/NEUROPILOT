@@ -1,0 +1,29 @@
+"""Browser worker avoids Streamlit's Windows asyncio selector policy."""
+import argparse
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from neuropilot.agent.nlu import NLU
+from neuropilot.agent.executor import AgentExecutor
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--request',type=Path,required=True)
+    args=p.parse_args()
+    request=json.loads(args.request.read_text(encoding='utf-8'))
+    action=request.get('action','run')
+    if action=='approve_download':
+        if request.get('user_confirmed') is not True:
+            raise ValueError('Explicit download confirmation is required')
+        pending=request['pending']
+        result=AgentExecutor(None,download_folder=pending['folder']).approve_pending(pending)
+    else:
+        agent=AgentExecutor(NLU(),mode=request.get('mode','hybrid'),dom_disabled=request.get('dom_disabled',False),
+                            headless=request.get('headless',True))
+        result=agent.run(request['command'],current_url=request.get('current_url'),start_urls=request.get('start_urls'),
+                         on_event=lambda row:print(json.dumps(row,default=str),flush=True))
+    Path(request['result_path']).write_text(json.dumps(result,indent=2,default=str),encoding='utf-8')
+
+if __name__=='__main__':
+    main()
