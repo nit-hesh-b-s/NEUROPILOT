@@ -107,3 +107,11 @@ Twelve original Orchid portal views are validation-only (`phase1_validation_orch
 Production review imports require the source fingerprint supplied by the interface. A reviewer name or a manually changed `review_status` alone does not grant approval. The full decision receipt, fingerprint and prior annotation are retained, and later edits invalidate that approval. Automatic fixture exports are limited to development training images; validation/test exports require recorded reviewer approval.
 
 The review dashboard distinguishes imported decisions, browser-only decisions and unaccepted editing drafts. Editing drafts can be saved/restored/exported without a reviewer name and never enter approved corpora. Alt+Left/Right navigates; no keyboard shortcut grants approval. Use the seven numbered priority buttons, including all 168 NLP test and 168 NLP validation examples first.
+
+## S0 label tiers (2026-11-24)
+
+The default training policy is now gold-test: train and validation may contain silver (provisional)
+labels, with a loud banner and per-split counts. Gold still requires an actual recorded human approval.
+A claimed tier alone never grants approval. Test evaluation requires every included record to be gold;
+strict requires gold throughout. Original raw annotations and frozen groups remain unchanged.
+See S0_REPORT.md for measured validation-only experiments and the empty natural-test template.

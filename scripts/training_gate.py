@@ -24,7 +24,7 @@ def semantic_contract(row):
         if slot['type']=='DIRECTION' and value not in ['up','down','left','right','top','bottom']:raise ValueError('Direction outside annotation guide values')
         if slot['type']=='WEBSITE' and ('://' in value or '/' in value):raise ValueError('URL annotated as website name')
 
-def source_integrity(commands,images,root=None):
+def source_integrity(commands,images,root=None,active_splits=None):
     root=root or ROOT;errors={'nlp':[],'vision':[]}
     frozen_path=root/'data/interim/qa_baseline/baseline.json'
     frozen=read_json(frozen_path) if frozen_path.exists() else {}
@@ -55,6 +55,7 @@ def source_integrity(commands,images,root=None):
                 original=frozen.get('command_splits' if kind=='nlp' else 'vision_splits',{}).get(record_id)
                 original=locked.get(kind,{}).get(record_id,original)
                 if original and {'split':row['split'],'group_id':row['group_id']}!=original:raise ValueError('Frozen split/group was changed')
+                if active_splits is not None and row['split'] not in active_splits:continue
                 if kind=='nlp':
                     if row.get('review_status')!='rejected':
                         bio(row);semantic_contract(row);key=canonical(row['text'])

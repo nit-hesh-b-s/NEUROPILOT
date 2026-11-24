@@ -145,3 +145,31 @@ def test_actual_synthetic_yolo_epoch_and_cohort_evaluation(complete_source, monk
     assert 'source_local_fixture' in report['cohorts']
     assert not list((target / 'vision').rglob('*.cache'))
     assert exporter.verify_artifacts(target, manifest) == []
+
+
+def test_validation_cohort_yaml_does_not_alias_test_or_training(tmp_path, monkeypatch):
+    import yaml
+    source = tmp_path / 'source'
+    source.mkdir()
+    (source / 'data.yaml').write_text(yaml.safe_dump({'path': str(source), 'train': 'images/train', 'val': 'images/val'}))
+    write_jsonl(source / 'provenance.jsonl', [
+        {'id': 'synthetic_val', 'split': 'val', 'source_type': 'local_fixture', 'group_id': 'synthetic_val'}])
+    run = tmp_path / 'run'
+    training.stage_data(source / 'data.yaml', run)
+    seen = []
+    class FakeYOLO:
+        def __init__(self, *args, **kwargs):
+            pass
+        def val(self, **kwargs):
+            config = yaml.safe_load(__import__('pathlib').Path(kwargs['data']).read_text())
+            assert 'test' not in config
+            assert config['train'] == (run / 'dataset/images/train').as_posix()
+            assert kwargs['split'] == 'val'
+            assert config['val'] != config['train']
+            seen.append(config)
+            return None
+    monkeypatch.setattr(training, 'get_yolo', lambda: FakeYOLO)
+    monkeypatch.setattr(training, 'metric_report', lambda metrics, rows: {'images': len(rows), 'metrics': {}})
+    training.evaluate_run(source, run, 'val', {'config': load_config(ROOT/'configs/yolo.yaml'),
+                                             'dataset_identity': 'synthetic', 'checkpoint_sha256': 'synthetic'})
+    assert seen

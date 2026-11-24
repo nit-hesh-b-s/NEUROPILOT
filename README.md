@@ -1,7 +1,7 @@
 # NeuroPilot dataset workspace
 
 Dataset preparation plus Phase 2 BiLSTM/YOLO training and evaluation code. Production training remains
-blocked until real annotation approvals pass the dataset gates. No browser agent, planner or application
+controlled by the selected label-tier policy: silver train/val is allowed by gold-test; test requires gold. No browser agent, planner or application
 is implemented. See [the Phase 2 workflow](docs/PHASE2_TRAINING.md).
 Read [the readiness report](docs/DATASET_READINESS_REPORT.md) for actual counts and remaining work.
 
@@ -59,10 +59,12 @@ The earlier, overlapping WebUI selection was preserved under `data/interim/webui
 The current selection uses one desktop viewport and a perceptual duplicate filter. It contains 300 selected
 records, not a guaranteed 300 websites; the released subset omits original page/domain IDs.
 
-Before production training: finish primary command and screenshot reviews, including external validation
+Before gold-standard test evaluation: finish primary command and screenshot reviews, including external validation
 and the independent NumPy test group. Supplementary WebUI mappings remain a separate review backlog.
 Structural validity alone does not establish annotation quality or readiness.
 
 The annotation server uses port **8765**. See [the QA review workflow](docs/QA_REVIEW_WORKFLOW.md) for diagnosis, launch commands, review/export/import steps, and approved-only training gates. The original 390 captures are preserved; 24 original held-out challenge captures bring the current review queue to 414.
 
 Phase 1 completion artifacts: [final report](docs/PHASE1_FINAL_REPORT.md), [Phase 2 data contract](docs/PHASE2_HANDOFF.md), and `reports/validation/phase1_workspace_audit.json`. Current review queue: 426 images after a 12-view validation-only extension; original 414 assignments remain frozen. Fresh reproduction of the local extensions uses `scripts/collect_qa_holdout.py` and `scripts/collect_validation_coverage.py`; they are not required to re-download any public dataset. Approved exports now use version 2 and create a manifest only while approval counts are zero.
+
+S0 experiments: the default gold-test policy permits provisional silver training/validation labels, records their tiers, and blocks test evaluation until all test records are gold. See [the measured S0 report](docs/S0_REPORT.md) for three BiLSTM seeds, the SVM baseline, YOLO initialization comparison, the GPU timebox and the empty natural-test template. No test metrics or human approvals were fabricated.

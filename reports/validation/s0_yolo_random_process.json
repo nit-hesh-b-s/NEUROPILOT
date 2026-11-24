@@ -1,0 +1,7 @@
+{
+  "run": "yolo_random_v1",
+  "pid": 6784,
+  "device": "cpu",
+  "config": "configs/yolo_cpu.yaml",
+  "started_at": "2026-11-24T21:55:00.1348872+05:30"
+}

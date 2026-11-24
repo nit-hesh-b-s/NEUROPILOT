@@ -10,7 +10,7 @@ from common import read_json
 @pytest.mark.parametrize('entry', ['train_bilstm', 'train_yolo', 'evaluate_bilstm', 'evaluate_yolo'])
 def test_missing_approvals_stop_before_ml_imports(entry, monkeypatch, tmp_path):
     module = importlib.import_module(entry)
-    def blocked(_):
+    def blocked(_, **kwargs):
         raise ValueError('NOT READY: synthetic missing approval')
     monkeypatch.setattr(module, 'require_ready', blocked)
     argv = [entry, '--run', str(tmp_path)] if entry.startswith('evaluate') else [entry, '--output', str(tmp_path / 'uncreated')]
@@ -27,18 +27,17 @@ def test_missing_approvals_stop_before_ml_imports(entry, monkeypatch, tmp_path):
     assert not (tmp_path / 'uncreated').exists()
 
 
-def test_gate_recomputes_instead_of_trusting_cached_ready(monkeypatch):
-    result = {'nlp': {'decision': 'NOT READY', 'blockers': ['missing recorded review']}}
+def test_gate_recomputes_instead_of_trusting_cached_ready(monkeypatch, tmp_path):
+    from common import write_json
+    counts = {s: {'gold': 0, 'silver': 1} for s in ['train','val','test']}
+    write_json(tmp_path/'tier_manifest.json', {'nlp': {'decision': 'READY'},
+               'tier_counts': {'nlp': counts}})
     calls = []
-    monkeypatch.setattr(runtime, 'command_source', lambda: ['current commands'])
-    monkeypatch.setattr(runtime, 'visual_source', lambda: ['current images'])
-    def export(commands, images, target):
-        calls.append((commands, images, target))
-        return result
-    monkeypatch.setattr(runtime, 'export_approved', export)
-    with pytest.raises(ValueError, match='missing recorded review'):
-        runtime.require_ready('nlp')
-    assert calls[0][:2] == (['current commands'], ['current images'])
+    monkeypatch.setattr(runtime, 'TIERED', tmp_path)
+    monkeypatch.setattr(runtime, 'verify_tiered', lambda *args: calls.append(args))
+    with pytest.raises(ValueError, match='silver'):
+        runtime.require_ready('nlp', tier_policy='strict')
+    assert calls
 
 
 def test_run_output_cannot_overwrite_datasets_or_prior_runs(tmp_path, monkeypatch):

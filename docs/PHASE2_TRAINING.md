@@ -1,5 +1,8 @@
 # NeuroPilot Phase 2 training workflow
 
+> S0 update (2026-11-24): the user-authorized default is now gold-test, permitting silver train/val with a mandatory banner and gold-only test evaluation. Current experiments use data/processed/training_tiered/. The strict gold-only workflow below remains available. See [S0_REPORT.md](S0_REPORT.md) for actual runs and validation results.
+
+
 Phase 2 model implementation is available. **Production training is blocked until genuine reviewer
 decisions satisfy the existing approval gate.** Current approved counts are zero commands, zero images
 and zero boxes. Provisional data cannot replace the approved inputs. No production model has been trained.

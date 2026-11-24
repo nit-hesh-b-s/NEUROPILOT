@@ -27,6 +27,8 @@ def validate_config(config):
 
 
 def initialize(config):
+    import os
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     random.seed(config['seed'])
     torch.manual_seed(config['seed'])
     torch.set_num_threads(config['threads'])
@@ -94,6 +96,8 @@ def fit(data, output, config, metadata):
     metadata.update({'torch': str(torch.__version__), 'device': str(device), 'status': 'running',
                      'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None})
     write_json(output / 'run.json', metadata)
+    import time
+    started = time.perf_counter()
     best, stale, history = -1.0, 0, []
     for epoch in range(1, config['epochs'] + 1):
         model.train()
@@ -130,6 +134,7 @@ def fit(data, output, config, metadata):
         if stale >= config['patience']:
             break
     metadata.update({'status': 'completed', 'epochs_completed': len(history),
+                     'elapsed_seconds': time.perf_counter()-started,
                      'checkpoint_sha256': sha256(output / 'best.pt')})
     write_json(output / 'run.json', metadata)
     return metadata

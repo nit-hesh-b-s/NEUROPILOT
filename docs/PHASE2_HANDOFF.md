@@ -1,5 +1,8 @@
 # NEUROPILOT — PHASE 2 DATA HANDOFF
 
+> S0 update (2026-11-24): the user-authorized default is now gold-test, permitting silver train/val with a mandatory banner and gold-only test evaluation. Current experiments use data/processed/training_tiered/. The strict gold-only workflow below remains available. See [S0_REPORT.md](S0_REPORT.md) for actual runs and validation results.
+
+
 Phase 2 implementation was requested on 2026-11-18. Training/evaluation code and a separate CPU test
 environment now exist; see [the training workflow](PHASE2_TRAINING.md) and
 [implementation report](PHASE2_IMPLEMENTATION_REPORT.md). Production training still needs real approvals.

@@ -1,10 +1,10 @@
 seed: 20261112
 architecture: yolo11n.yaml
-imgsz: 640
+imgsz: 416
 batch: 2
 workers: 0
-epochs: 60
-patience: 10
+epochs: 30
+patience: 15
 device: cpu
 amp: false
 deterministic: true
@@ -16,6 +16,9 @@ mixup: 0.0
 fliplr: 0.0
 flipud: 0.0
 degrees: 0.0
-translate: 0.0
-scale: 0.0
+translate: 0.04
+scale: 0.15
 fraction: 1.0
+hsv_h: 0.008
+hsv_s: 0.2
+hsv_v: 0.15

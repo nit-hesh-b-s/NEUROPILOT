@@ -1,5 +1,8 @@
 # NEUROPILOT DATASET READINESS REPORT
 
+> S0 update (2026-11-24): the user-authorized default is now gold-test, permitting silver train/val with a mandatory banner and gold-only test evaluation. Current experiments use data/processed/training_tiered/. The strict gold-only workflow below remains available. See [S0_REPORT.md](S0_REPORT.md) for actual runs and validation results.
+
+
 Phase 1 statistics recorded 2026-11-12T11:35:22.018496+00:00; revalidated 2026-11-18.
 Phase 1 overall: **PARTIAL**. No production training or pretrained-weight download.
 Phase 2 training/evaluation code is implemented; see [its verified report](PHASE2_IMPLEMENTATION_REPORT.md).

@@ -1,4 +1,4 @@
-"""Versioned, approval-only exports with validated provenance and a fail-closed readiness gate."""
+"""Strict approval-only exports and default gold-test train/validation exports."""
 import argparse
 from collections import Counter
 from datetime import datetime,timezone
@@ -38,7 +38,7 @@ def export_approved(commands,images,target):
     accepted_images=[r for r in images if recorded_approval(r)]
     approved_commands=accepted_commands if not integrity['nlp'] else []
     approved_images=accepted_images if not integrity['vision'] else []
-    prepared=[{**r,**bio(r)} for r in approved_commands]
+    prepared=[{**r,**bio(r),'label_tier':'gold'} for r in approved_commands]
     vocabulary={'<PAD>':0,'<UNK>':1}
     for token in sorted({t.casefold() for r in prepared if r['split']=='train' for t in r['tokens']}):vocabulary[token]=len(vocabulary)
     intent_map={s:i for i,s in enumerate(INTENTS)}
@@ -67,7 +67,7 @@ def export_approved(commands,images,target):
         (target/f'vision/labels/{row["split"]}/{row["id"]}.txt').write_text('\n'.join(lines)+('\n' if lines else ''),encoding='utf-8')
         vision_counts[row['split']]+=1
     if approved_images:
-        write_jsonl(target/'vision/provenance.jsonl',approved_images)
+        write_jsonl(target/'vision/provenance.jsonl',[{**r,'label_tier':'gold'} for r in approved_images])
         (target/'vision/data.yaml').write_text(yaml.safe_dump({'path':(target/'vision').as_posix(),'train':'images/train','val':'images/val','test':'images/test','names':dict(enumerate(CLASSES))},sort_keys=False),encoding='utf-8')
     pending_commands=sum(not recorded_decision(r) for r in commands);pending_images=sum(not recorded_decision(r) for r in images)
     blockers={'nlp':[f'{pending_commands} commands lack a verifiable recorded reviewer decision'] if pending_commands else [],
@@ -107,7 +107,20 @@ def export_approved(commands,images,target):
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--require-ready',action='store_true');p.add_argument('--dataset',choices=['all','nlp','vision'],default='all');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--require-ready',action='store_true');p.add_argument('--dataset',choices=['all','nlp','vision'],default='all')
+    p.add_argument('--tier-policy',choices=['gold-test','strict'],default='gold-test')
+    args=p.parse_args()
+    if args.tier_policy=='gold-test':
+        from tiered_data import prepare_tiered,enforce_tiers,BANNER
+        from common import read_jsonl
+        result=prepare_tiered(command_source(),visual_source(),
+            natural=read_jsonl(ROOT/'data/interim/annotation_review/natural_test.jsonl'))
+        print(BANNER)
+        for kind in ['nlp','vision'] if args.dataset=='all' else [args.dataset]:
+            enforce_tiers(result['tier_counts'][kind])
+            print(kind,result['tier_counts'][kind])
+        print('Exported train/val only. Test evaluation requires 100% gold.')
+        return
     result=export_approved(command_source(),visual_source(),ROOT/'data/processed/training_ready')
     write_json(ROOT/'reports/statistics/approved_datasets.json',result)
     print(f'Approved commands: {result["nlp"]["human_approved"]}; approved images: {result["vision"]["human_approved_images"]}; approved boxes: {result["vision"]["human_approved_boxes"]}')
