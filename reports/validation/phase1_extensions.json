@@ -1,0 +1,58 @@
+{
+  "reason": "Original Python validation proposals lacked TAB, MENU, DOWNLOAD_CONTROL. Added independent validation-only synthetic template; no real-site classes fabricated.",
+  "source": "fixtures/validation_portal/index.html",
+  "source_sha256": "2b3c3c9f4f2b169b48bc8e1b323e748988ada3befb416890c5b2070d7fc8891f",
+  "metadata_sha256": "337bf500d5d6509ad6370043e56e2124ffb861c49ba0ee2e6736229f32fee04e",
+  "records": 12,
+  "record_assignments": {
+    "p1val_orchid_1280_light_0": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1280_light_1": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1280_light_2": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1280_dark_0": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1280_dark_1": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1280_dark_2": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1600_light_0": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1600_light_1": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1600_light_2": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1600_dark_0": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1600_dark_1": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    },
+    "p1val_orchid_1600_dark_2": {
+      "split": "val",
+      "group_id": "phase1_validation_orchid_v1"
+    }
+  },
+  "human_approved": 0
+}

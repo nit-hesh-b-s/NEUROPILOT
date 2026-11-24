@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "text", "intent", "slots", "source", "review_status", "group_id", "split"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1},
+    "intent": {"enum": ["OPEN_WEBSITE", "SEARCH", "FIND_DOCUMENT", "DOWNLOAD_FILE", "NAVIGATE_BACK", "SCROLL", "OUT_OF_SCOPE"]},
+    "slots": {"type": "array", "items": {
+      "type": "object", "required": ["type", "start", "end", "text"],
+      "properties": {
+        "type": {"enum": ["QUERY", "WEBSITE", "URL", "TARGET", "FILE_NAME", "DESTINATION", "DIRECTION", "AMOUNT"]},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1}
+      }
+    }},
+    "source": {"type": "string", "minLength": 1},
+    "group_id": {"type": "string", "minLength": 1},
+    "review_status": {"enum": ["pending_review", "reviewed", "rejected"]},
+    "split": {"enum": [null, "train", "val", "test"]}
+  }
+}

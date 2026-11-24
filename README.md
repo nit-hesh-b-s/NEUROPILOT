@@ -1,0 +1,68 @@
+# NeuroPilot dataset workspace
+
+Dataset preparation plus Phase 2 BiLSTM/YOLO training and evaluation code. Production training remains
+blocked until real annotation approvals pass the dataset gates. No browser agent, planner or application
+is implemented. See [the Phase 2 workflow](docs/PHASE2_TRAINING.md).
+Read [the readiness report](docs/DATASET_READINESS_REPORT.md) for actual counts and remaining work.
+
+Python 3.11.9 is available through `.venv\Scripts\python.exe`. Packages are CPU-only dataset tools.
+Direct versions are in `requirements-datasets.txt`; exact installed transitive versions are in
+`requirements-datasets.lock.txt`. Chromium headless shell is workspace-local in `.tools/browsers`.
+Large data, browser binaries, and the environment are excluded from Git. Back up `data/` separately.
+
+On a fresh Windows machine with Python 3.11:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-datasets.lock.txt
+$env:PLAYWRIGHT_BROWSERS_PATH="$PWD\.tools\browsers"
+.\.venv\Scripts\python.exe -m playwright install chromium --only-shell
+```
+
+From this prepared workspace:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/init_workspace.py
+.\.venv\Scripts\python.exe scripts/inspect_sources.py
+.\.venv\Scripts\python.exe scripts/download_mind2web.py --expand
+# WebUI terms were explicitly accepted by the user during this acquisition.
+# New users must read docs/WEBUI_COPYRIGHT.txt and make their own decision.
+.\.venv\Scripts\python.exe scripts/download_webui.py --accept-webui-terms --limit 300
+.\.venv\Scripts\python.exe scripts/create_command_dataset.py
+.\.venv\Scripts\python.exe scripts/prepare_nlp.py
+.\.venv\Scripts\python.exe scripts/inspect_external_sources.py
+.\.venv\Scripts\python.exe scripts/collect_screenshots.py --external
+.\.venv\Scripts\python.exe scripts/inspect_environment.py
+.\.venv\Scripts\python.exe scripts/review_annotations.py
+.\.venv\Scripts\python.exe scripts/prepare_yolo.py
+.\.venv\Scripts\python.exe -m pytest -q --junitxml reports/validation/pytest.xml
+.\.venv\Scripts\python.exe scripts/validate_datasets.py
+.\.venv\Scripts\python.exe scripts/generate_dataset_report.py
+```
+
+Downloads use pinned revisions from immutable metadata snapshots, a shared configurable 5,000,000,000-byte
+transfer budget, SHA-256 manifests, partial files, HTTP validator-based resumption, and a 3 GB disk reserve.
+Reruns verify completed files before reuse. To inspect a new upstream version, archive the existing source
+snapshots and acquired data rather than replacing revisions in place. Never mix evaluation splits into training.
+The initial snapshot strategy is intentionally immutable. A failed or partial transfer is never called complete.
+
+`collect_screenshots.py` resumes from recorded image IDs, preserves existing raw images, and uses local
+fixtures plus the explicitly allowlisted public pages. Check their current terms/robots before future collection.
+`--limit N` is useful for a smoke capture. `data.yaml` uses the actual absolute workspace path; regenerate it
+after moving the project. Empty validation/test directories are intentional until approved labels exist.
+
+See [annotation policy and review commands](docs/ANNOTATION_GUIDE.md),
+[public sources](docs/DATASET_SOURCES.md), [Mind2Web conversion](docs/MIND2WEB_PREPROCESSING.md),
+and [WebUI conversion](docs/WEBUI_PREPROCESSING.md).
+
+The earlier, overlapping WebUI selection was preserved under `data/interim/webui_selection_v1/`.
+The current selection uses one desktop viewport and a perceptual duplicate filter. It contains 300 selected
+records, not a guaranteed 300 websites; the released subset omits original page/domain IDs.
+
+Before production training: finish primary command and screenshot reviews, including external validation
+and the independent NumPy test group. Supplementary WebUI mappings remain a separate review backlog.
+Structural validity alone does not establish annotation quality or readiness.
+
+The annotation server uses port **8765**. See [the QA review workflow](docs/QA_REVIEW_WORKFLOW.md) for diagnosis, launch commands, review/export/import steps, and approved-only training gates. The original 390 captures are preserved; 24 original held-out challenge captures bring the current review queue to 414.
+
+Phase 1 completion artifacts: [final report](docs/PHASE1_FINAL_REPORT.md), [Phase 2 data contract](docs/PHASE2_HANDOFF.md), and `reports/validation/phase1_workspace_audit.json`. Current review queue: 426 images after a 12-view validation-only extension; original 414 assignments remain frozen. Fresh reproduction of the local extensions uses `scripts/collect_qa_holdout.py` and `scripts/collect_validation_coverage.py`; they are not required to re-download any public dataset. Approved exports now use version 2 and create a manifest only while approval counts are zero.

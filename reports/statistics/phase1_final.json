@@ -1,0 +1,766 @@
+{
+  "generated_at": "2026-11-12T11:35:22.018496+00:00",
+  "environment": {
+    "timestamp": "2026-11-12T11:19:30.051057+00:00",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\.venv\\Scripts\\python.exe",
+    "base_python": "C:\\tmp\\Python311",
+    "operating_system": "Windows-10-10.0.26200-SP0",
+    "free_disk_bytes": 90216681472,
+    "git": "git version 2.52.0.windows.1",
+    "packages": {
+      "datasets": "3.6.0",
+      "huggingface_hub": "0.32.4",
+      "pandas": "2.2.3",
+      "numpy": "2.2.6",
+      "pyarrow": "20.0.0",
+      "Pillow": "11.2.1",
+      "playwright": "1.60.0",
+      "PyYAML": "6.0.2",
+      "tqdm": "4.67.1",
+      "jsonschema": "4.24.0",
+      "pytest": "8.3.5",
+      "ImageHash": "4.3.2"
+    },
+    "chromium": "148.0.7778.96",
+    "workspace": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL",
+    "project_reports_found": []
+  },
+  "nlp": {
+    "total": 1120,
+    "approved": 0,
+    "rejected": 0,
+    "pending": 1120,
+    "review_percentage": 0.0,
+    "approved_splits": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "intent_distribution": {
+      "OPEN_WEBSITE": 160,
+      "SEARCH": 160,
+      "FIND_DOCUMENT": 160,
+      "DOWNLOAD_FILE": 160,
+      "NAVIGATE_BACK": 160,
+      "SCROLL": 160,
+      "OUT_OF_SCOPE": 160
+    },
+    "slot_distribution": {
+      "WEBSITE": 115,
+      "URL": 72,
+      "TARGET": 104,
+      "QUERY": 248,
+      "FILE_NAME": 136,
+      "DESTINATION": 48,
+      "DIRECTION": 160,
+      "AMOUNT": 96
+    },
+    "average_tokens": 8.110714285714286,
+    "maximum_tokens": 22,
+    "provisional_splits": {
+      "test": 168,
+      "train": 784,
+      "val": 168
+    },
+    "bio_errors": 0,
+    "duplicate_commands": 0,
+    "group_leakage": {},
+    "cross_split_template_candidates": []
+  },
+  "vision": {
+    "total": 426,
+    "approved": 0,
+    "rejected": 0,
+    "pending": 426,
+    "review_percentage": 0.0,
+    "approved_splits": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "provisional_splits": {
+      "train": 372,
+      "val": 24,
+      "test": 30
+    },
+    "families": {
+      "research_library": 36,
+      "documentation_portal": 36,
+      "course_catalog": 36,
+      "science_journal": 36,
+      "public_archive": 36,
+      "software_directory": 36,
+      "conference_program": 36,
+      "knowledge_base": 36,
+      "book_collection": 36,
+      "technical_reports": 36,
+      "python_documentation": 12,
+      "numpy_documentation": 6,
+      "pandas_documentation": 6,
+      "matplotlib_documentation": 6,
+      "qa_holdout_archive_workspace": 12,
+      "qa_holdout_workshop_planner": 12,
+      "phase1_validation_orchid": 12
+    },
+    "cohorts": {
+      "controlled_fixture_training": 360,
+      "real_website": 30,
+      "heldout_synthetic_test_challenge": 24,
+      "independent_synthetic_validation": 12
+    },
+    "candidate_classes": {
+      "LINK": 3582,
+      "MENU": 216,
+      "BUTTON": 2196,
+      "SEARCH_INPUT": 228,
+      "TAB": 648,
+      "DOWNLOAD_CONTROL": 1564
+    },
+    "candidate_classes_by_split": {
+      "train": {
+        "LINK": 2883,
+        "MENU": 180,
+        "BUTTON": 1998,
+        "SEARCH_INPUT": 180,
+        "TAB": 540,
+        "DOWNLOAD_CONTROL": 1516
+      },
+      "val": {
+        "LINK": 397,
+        "SEARCH_INPUT": 24,
+        "BUTTON": 72,
+        "MENU": 12,
+        "TAB": 36,
+        "DOWNLOAD_CONTROL": 24
+      },
+      "test": {
+        "LINK": 302,
+        "BUTTON": 126,
+        "MENU": 24,
+        "SEARCH_INPUT": 24,
+        "TAB": 72,
+        "DOWNLOAD_CONTROL": 24
+      }
+    },
+    "approved_classes": {},
+    "images_with_no_proposals": 0,
+    "missing_control_completeness": "Not automatically established; human inspection required",
+    "exact_duplicate_groups": [],
+    "near_duplicate_pairs": 299,
+    "cross_split_near_duplicates": 0,
+    "near_duplicate_groups": [
+      [
+        "npv_00_1280_light_0_0",
+        "npv_00_1280_light_1_0"
+      ],
+      [
+        "npv_00_1280_light_0_560",
+        "npv_00_1280_light_1_560"
+      ],
+      [
+        "npv_00_1280_light_2_560",
+        "npv_05_1280_light_2_560"
+      ],
+      [
+        "npv_00_1280_dark_0_0",
+        "npv_00_1280_dark_1_0",
+        "npv_00_1280_dark_2_0",
+        "npv_05_1280_dark_0_0",
+        "npv_05_1280_dark_1_0",
+        "npv_05_1280_dark_2_0",
+        "npv_09_1280_dark_0_0",
+        "npv_09_1280_dark_1_0",
+        "npv_09_1280_dark_2_0"
+      ],
+      [
+        "npv_00_1280_dark_0_560",
+        "npv_00_1280_dark_1_560",
+        "npv_00_1280_dark_2_560",
+        "npv_05_1280_dark_0_560",
+        "npv_05_1280_dark_1_560",
+        "npv_05_1280_dark_2_560"
+      ],
+      [
+        "npv_00_1440_light_0_0",
+        "npv_00_1440_light_1_0",
+        "npv_00_1440_light_2_0",
+        "npv_05_1440_light_2_0"
+      ],
+      [
+        "npv_00_1440_light_0_560",
+        "npv_00_1440_light_1_560",
+        "npv_05_1440_light_0_560",
+        "npv_05_1440_light_1_560"
+      ],
+      [
+        "npv_00_1440_light_2_560",
+        "npv_05_1440_light_2_560"
+      ],
+      [
+        "npv_00_1440_dark_0_0",
+        "npv_00_1440_dark_1_0",
+        "npv_00_1440_dark_2_0",
+        "npv_05_1440_dark_0_0",
+        "npv_05_1440_dark_1_0",
+        "npv_09_1440_dark_0_0",
+        "npv_09_1440_dark_1_0",
+        "npv_09_1440_dark_2_0"
+      ],
+      [
+        "npv_00_1440_dark_0_560",
+        "npv_00_1440_dark_1_560",
+        "npv_05_1440_dark_0_560",
+        "npv_05_1440_dark_1_560"
+      ],
+      [
+        "npv_00_1440_dark_2_560",
+        "npv_05_1440_dark_2_560"
+      ],
+      [
+        "npv_00_1920_light_0_0",
+        "npv_00_1920_light_1_0"
+      ],
+      [
+        "npv_00_1920_light_0_560",
+        "npv_00_1920_light_1_560",
+        "npv_05_1920_light_0_560",
+        "npv_05_1920_light_1_560"
+      ],
+      [
+        "npv_00_1920_light_2_0",
+        "npv_05_1920_light_2_0"
+      ],
+      [
+        "npv_00_1920_dark_0_0",
+        "npv_00_1920_dark_1_0",
+        "npv_05_1920_dark_0_0",
+        "npv_05_1920_dark_1_0",
+        "npv_09_1920_dark_0_0",
+        "npv_09_1920_dark_1_0",
+        "npv_09_1920_dark_2_0"
+      ],
+      [
+        "npv_00_1920_dark_0_560",
+        "npv_00_1920_dark_1_560"
+      ],
+      [
+        "npv_00_1920_dark_2_0",
+        "npv_05_1920_dark_2_0"
+      ],
+      [
+        "npv_00_1920_dark_2_560",
+        "npv_04_1920_dark_2_560",
+        "npv_05_1920_dark_2_560",
+        "npv_07_1920_dark_2_560"
+      ],
+      [
+        "npv_01_1280_light_0_0",
+        "npv_01_1280_light_1_0",
+        "npv_01_1280_light_2_0",
+        "npv_08_1280_light_0_0",
+        "npv_08_1280_light_1_0",
+        "npv_08_1280_light_2_0"
+      ],
+      [
+        "npv_01_1280_light_0_560",
+        "npv_01_1280_light_1_560"
+      ],
+      [
+        "npv_01_1280_dark_0_0",
+        "npv_01_1280_dark_1_0",
+        "npv_01_1280_dark_2_0",
+        "npv_08_1280_dark_0_0",
+        "npv_08_1280_dark_1_0",
+        "npv_08_1280_dark_2_0"
+      ],
+      [
+        "npv_01_1280_dark_0_560",
+        "npv_01_1280_dark_1_560",
+        "npv_01_1280_dark_2_560"
+      ],
+      [
+        "npv_01_1440_light_0_0",
+        "npv_01_1440_light_1_0",
+        "npv_01_1440_light_2_0",
+        "npv_08_1440_light_0_0",
+        "npv_08_1440_light_1_0",
+        "npv_08_1440_light_2_0"
+      ],
+      [
+        "npv_01_1440_dark_0_0",
+        "npv_01_1440_dark_1_0",
+        "npv_01_1440_dark_2_0",
+        "npv_08_1440_dark_0_0",
+        "npv_08_1440_dark_1_0",
+        "npv_08_1440_dark_2_0"
+      ],
+      [
+        "npv_01_1440_dark_0_560",
+        "npv_01_1440_dark_2_560"
+      ],
+      [
+        "npv_01_1920_light_0_0",
+        "npv_01_1920_light_1_0"
+      ],
+      [
+        "npv_01_1920_light_0_560",
+        "npv_01_1920_light_1_560"
+      ],
+      [
+        "npv_01_1920_dark_0_0",
+        "npv_01_1920_dark_1_0"
+      ],
+      [
+        "npv_01_1920_dark_0_560",
+        "npv_01_1920_dark_1_560"
+      ],
+      [
+        "npv_02_1280_light_0_0",
+        "npv_02_1280_light_1_0",
+        "npv_02_1280_light_2_0"
+      ],
+      [
+        "npv_02_1280_light_0_560",
+        "npv_02_1280_light_1_560"
+      ],
+      [
+        "npv_02_1280_dark_0_0",
+        "npv_02_1280_dark_1_0",
+        "npv_02_1280_dark_2_0"
+      ],
+      [
+        "npv_02_1280_dark_0_560",
+        "npv_02_1280_dark_1_560",
+        "npv_02_1280_dark_2_560"
+      ],
+      [
+        "npv_02_1440_light_0_0",
+        "npv_02_1440_light_1_0",
+        "npv_02_1440_light_2_0"
+      ],
+      [
+        "npv_02_1440_light_0_560",
+        "npv_02_1440_light_1_560"
+      ],
+      [
+        "npv_02_1440_dark_0_0",
+        "npv_02_1440_dark_1_0",
+        "npv_02_1440_dark_2_0"
+      ],
+      [
+        "npv_02_1440_dark_0_560",
+        "npv_02_1440_dark_1_560",
+        "npv_02_1440_dark_2_560"
+      ],
+      [
+        "npv_02_1920_light_0_0",
+        "npv_02_1920_light_1_0",
+        "npv_02_1920_light_2_0"
+      ],
+      [
+        "npv_02_1920_light_0_560",
+        "npv_02_1920_light_1_560"
+      ],
+      [
+        "npv_02_1920_dark_0_0",
+        "npv_02_1920_dark_1_0"
+      ],
+      [
+        "npv_02_1920_dark_0_560",
+        "npv_02_1920_dark_1_560"
+      ],
+      [
+        "npv_03_1280_light_0_0",
+        "npv_03_1280_light_1_0",
+        "npv_03_1280_light_2_0"
+      ],
+      [
+        "npv_03_1280_light_0_560",
+        "npv_03_1280_light_1_560"
+      ],
+      [
+        "npv_03_1280_dark_0_0",
+        "npv_03_1280_dark_1_0",
+        "npv_03_1280_dark_2_0"
+      ],
+      [
+        "npv_03_1280_dark_0_560",
+        "npv_03_1280_dark_1_560"
+      ],
+      [
+        "npv_03_1440_light_0_0",
+        "npv_03_1440_light_1_0"
+      ],
+      [
+        "npv_03_1440_light_0_560",
+        "npv_03_1440_light_1_560"
+      ],
+      [
+        "npv_03_1440_dark_0_0",
+        "npv_03_1440_dark_1_0",
+        "npv_03_1440_dark_2_0"
+      ],
+      [
+        "npv_03_1440_dark_0_560",
+        "npv_03_1440_dark_1_560"
+      ],
+      [
+        "npv_03_1920_light_0_0",
+        "npv_03_1920_light_1_0"
+      ],
+      [
+        "npv_03_1920_light_0_560",
+        "npv_03_1920_light_1_560"
+      ],
+      [
+        "npv_03_1920_dark_0_0",
+        "npv_03_1920_dark_1_0"
+      ],
+      [
+        "npv_03_1920_dark_0_560",
+        "npv_03_1920_dark_1_560"
+      ],
+      [
+        "npv_04_1280_light_0_0",
+        "npv_04_1280_light_1_0",
+        "npv_04_1280_light_2_0"
+      ],
+      [
+        "npv_04_1280_light_0_560",
+        "npv_04_1280_light_1_560"
+      ],
+      [
+        "npv_04_1280_dark_0_0",
+        "npv_04_1280_dark_1_0",
+        "npv_04_1280_dark_2_0",
+        "npv_07_1280_dark_0_0",
+        "npv_07_1280_dark_1_0",
+        "npv_07_1280_dark_2_0"
+      ],
+      [
+        "npv_04_1280_dark_0_560",
+        "npv_04_1280_dark_1_560",
+        "npv_07_1280_dark_0_560",
+        "npv_07_1280_dark_1_560"
+      ],
+      [
+        "npv_04_1280_dark_2_560",
+        "npv_07_1280_dark_2_560"
+      ],
+      [
+        "npv_04_1440_light_0_0",
+        "npv_04_1440_light_1_0",
+        "npv_04_1440_light_2_0"
+      ],
+      [
+        "npv_04_1440_light_0_560",
+        "npv_04_1440_light_1_560"
+      ],
+      [
+        "npv_04_1440_dark_0_0",
+        "npv_04_1440_dark_1_0",
+        "npv_04_1440_dark_2_0",
+        "npv_07_1440_dark_0_0",
+        "npv_07_1440_dark_1_0",
+        "npv_07_1440_dark_2_0"
+      ],
+      [
+        "npv_04_1440_dark_0_560",
+        "npv_04_1440_dark_1_560",
+        "npv_07_1440_dark_0_560",
+        "npv_07_1440_dark_1_560"
+      ],
+      [
+        "npv_04_1440_dark_2_560",
+        "npv_07_1440_dark_2_560"
+      ],
+      [
+        "npv_04_1920_light_0_0",
+        "npv_04_1920_light_1_0",
+        "npv_04_1920_light_2_0"
+      ],
+      [
+        "npv_04_1920_light_0_560",
+        "npv_04_1920_light_1_560"
+      ],
+      [
+        "npv_04_1920_dark_0_0",
+        "npv_04_1920_dark_1_0",
+        "npv_07_1920_dark_0_0",
+        "npv_07_1920_dark_1_0"
+      ],
+      [
+        "npv_04_1920_dark_0_560",
+        "npv_04_1920_dark_1_560",
+        "npv_07_1920_dark_0_560",
+        "npv_07_1920_dark_1_560"
+      ],
+      [
+        "npv_04_1920_dark_2_0",
+        "npv_07_1920_dark_2_0"
+      ],
+      [
+        "npv_05_1280_light_0_0",
+        "npv_05_1280_light_1_0"
+      ],
+      [
+        "npv_05_1280_light_0_560",
+        "npv_05_1280_light_1_560"
+      ],
+      [
+        "npv_05_1440_light_0_0",
+        "npv_05_1440_light_1_0"
+      ],
+      [
+        "npv_05_1920_light_0_0",
+        "npv_05_1920_light_1_0"
+      ],
+      [
+        "npv_05_1920_dark_0_560",
+        "npv_05_1920_dark_1_560"
+      ],
+      [
+        "npv_06_1280_light_0_0",
+        "npv_06_1280_light_1_0",
+        "npv_06_1280_light_2_0"
+      ],
+      [
+        "npv_06_1280_light_0_560",
+        "npv_06_1280_light_1_560"
+      ],
+      [
+        "npv_06_1280_dark_0_0",
+        "npv_06_1280_dark_1_0",
+        "npv_06_1280_dark_2_0"
+      ],
+      [
+        "npv_06_1280_dark_0_560",
+        "npv_06_1280_dark_1_560"
+      ],
+      [
+        "npv_06_1440_light_0_0",
+        "npv_06_1440_light_1_0"
+      ],
+      [
+        "npv_06_1440_light_0_560",
+        "npv_06_1440_light_1_560"
+      ],
+      [
+        "npv_06_1440_dark_0_0",
+        "npv_06_1440_dark_1_0",
+        "npv_06_1440_dark_2_0"
+      ],
+      [
+        "npv_06_1440_dark_0_560",
+        "npv_06_1440_dark_1_560"
+      ],
+      [
+        "npv_06_1920_light_0_0",
+        "npv_06_1920_light_1_0",
+        "npv_06_1920_light_2_0"
+      ],
+      [
+        "npv_06_1920_light_0_560",
+        "npv_06_1920_light_1_560"
+      ],
+      [
+        "npv_06_1920_dark_0_0",
+        "npv_06_1920_dark_1_0"
+      ],
+      [
+        "npv_06_1920_dark_0_560",
+        "npv_06_1920_dark_1_560"
+      ],
+      [
+        "npv_07_1280_light_0_0",
+        "npv_07_1280_light_1_0",
+        "npv_07_1280_light_2_0"
+      ],
+      [
+        "npv_07_1280_light_0_560",
+        "npv_07_1280_light_1_560"
+      ],
+      [
+        "npv_07_1440_light_0_0",
+        "npv_07_1440_light_1_0",
+        "npv_07_1440_light_2_0"
+      ],
+      [
+        "npv_07_1440_light_0_560",
+        "npv_07_1440_light_1_560"
+      ],
+      [
+        "npv_07_1920_light_0_0",
+        "npv_07_1920_light_1_0",
+        "npv_07_1920_light_2_0"
+      ],
+      [
+        "npv_07_1920_light_0_560",
+        "npv_07_1920_light_1_560"
+      ],
+      [
+        "npv_08_1280_light_0_560",
+        "npv_08_1280_light_1_560"
+      ],
+      [
+        "npv_08_1280_dark_0_560",
+        "npv_08_1280_dark_1_560",
+        "npv_08_1280_dark_2_560"
+      ],
+      [
+        "npv_08_1440_light_0_560",
+        "npv_08_1440_light_1_560"
+      ],
+      [
+        "npv_08_1440_dark_0_560",
+        "npv_08_1440_dark_1_560"
+      ],
+      [
+        "npv_08_1920_light_0_0",
+        "npv_08_1920_light_1_0",
+        "npv_08_1920_light_2_0"
+      ],
+      [
+        "npv_08_1920_light_0_560",
+        "npv_08_1920_light_1_560"
+      ],
+      [
+        "npv_08_1920_dark_0_0",
+        "npv_08_1920_dark_1_0",
+        "npv_08_1920_dark_2_0"
+      ],
+      [
+        "npv_09_1280_light_0_0",
+        "npv_09_1280_light_1_0"
+      ],
+      [
+        "npv_09_1280_light_0_560",
+        "npv_09_1280_light_1_560"
+      ],
+      [
+        "npv_09_1280_dark_0_560",
+        "npv_09_1280_dark_1_560",
+        "npv_09_1280_dark_2_560"
+      ],
+      [
+        "npv_09_1440_light_0_0",
+        "npv_09_1440_light_1_0",
+        "npv_09_1440_light_2_0"
+      ],
+      [
+        "npv_09_1440_light_0_560",
+        "npv_09_1440_light_1_560"
+      ],
+      [
+        "npv_09_1440_dark_0_560",
+        "npv_09_1440_dark_1_560",
+        "npv_09_1440_dark_2_560"
+      ],
+      [
+        "npv_09_1920_light_0_0",
+        "npv_09_1920_light_1_0"
+      ],
+      [
+        "npv_09_1920_light_0_560",
+        "npv_09_1920_light_1_560"
+      ],
+      [
+        "npv_09_1920_dark_0_560",
+        "npv_09_1920_dark_1_560"
+      ],
+      [
+        "qah_archive_workspace_1280_dark_0",
+        "qah_archive_workspace_1280_dark_2"
+      ],
+      [
+        "qah_archive_workspace_1600_light_0",
+        "qah_archive_workspace_1600_light_2"
+      ],
+      [
+        "qah_archive_workspace_1600_dark_0",
+        "qah_archive_workspace_1600_dark_2"
+      ],
+      [
+        "qah_workshop_planner_1280_light_0",
+        "qah_workshop_planner_1280_light_1"
+      ],
+      [
+        "qah_workshop_planner_1600_light_0",
+        "qah_workshop_planner_1600_light_1",
+        "qah_workshop_planner_1600_light_2"
+      ],
+      [
+        "qah_workshop_planner_1600_dark_0",
+        "qah_workshop_planner_1600_dark_2"
+      ],
+      [
+        "p1val_orchid_1280_dark_0",
+        "p1val_orchid_1280_dark_2"
+      ],
+      [
+        "p1val_orchid_1600_dark_0",
+        "p1val_orchid_1600_dark_2"
+      ]
+    ]
+  },
+  "mind2web": {
+    "raw_shards": 8,
+    "raw_tasks_verified": 1009,
+    "tasks": 1009,
+    "actions": 7775,
+    "revision": "17ece8eb89862368edc0cc806acee6fca5163474",
+    "conversion_revision": "9ff9f33b028fc6c4ec1d64678bed7f38b91f9a73",
+    "errors": [],
+    "source_splits": {
+      "train": 1009
+    }
+  },
+  "webui": {
+    "audited_images": 300,
+    "audited_mappings": 2837,
+    "human_approved_images": 0,
+    "schema_consistent_candidates": 2811,
+    "uncertain_candidates": 26,
+    "invalid_geometry": [],
+    "quarantined_elements": 6572,
+    "quarantine_categories": {
+      "fully_offscreen": 5626,
+      "partially_clipped": 158,
+      "ambiguous_role_mapping": 527,
+      "nonpositive_area": 261
+    },
+    "classes": {
+      "LINK": 2693,
+      "BUTTON": 122,
+      "SEARCH_INPUT": 22
+    },
+    "gold_merge_performed": false,
+    "limitation": "All mapped boxes remain provisional, including schema-consistent candidates.",
+    "reviews": {
+      "total": 300,
+      "approved": 0,
+      "rejected": 0,
+      "pending": 300,
+      "review_percentage": 0.0,
+      "approved_splits": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      }
+    }
+  },
+  "testing": {
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0
+  },
+  "validation_errors": 0,
+  "readiness": {
+    "nlp": "NOT READY",
+    "vision": "NOT READY"
+  },
+  "overall": "PARTIAL",
+  "no_model_training": true,
+  "no_weight_download": true
+}

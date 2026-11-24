@@ -1,0 +1,126 @@
+{
+  "format_version": 2,
+  "dataset_version": "phase1-70ec59c22fb5c93d",
+  "exported_at": "2026-11-18T13:32:50.473212+00:00",
+  "signature": "70ec59c22fb5c93dcbc2e1a026e033387696c5a2445caf7d08543883b3735116",
+  "export_status": "NO_APPROVED_RECORDS",
+  "annotation_status": "Only explicit source-fingerprinted reviewer decisions; schema/fixture verification never grants approval.",
+  "nlp": {
+    "human_accepted_recorded": 0,
+    "human_approved": 0,
+    "splits": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "pending_review": 1120,
+    "rejected": 0,
+    "intent_distribution": {
+      "train": {},
+      "val": {},
+      "test": {}
+    },
+    "slot_distribution": {},
+    "blockers": [
+      "1120 commands lack a verifiable recorded reviewer decision",
+      "No approved train records",
+      "No approved val records",
+      "No approved test records",
+      "Missing approved training intents: OPEN_WEBSITE, SEARCH, FIND_DOCUMENT, DOWNLOAD_FILE, NAVIGATE_BACK, SCROLL, OUT_OF_SCOPE"
+    ],
+    "decision": "NOT READY"
+  },
+  "vision": {
+    "human_accepted_recorded": 0,
+    "human_approved_images": 0,
+    "human_approved_boxes": 0,
+    "splits": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "classes": {},
+    "classes_by_split": {
+      "train": {},
+      "val": {},
+      "test": {}
+    },
+    "pending_review": 426,
+    "rejected": 0,
+    "blockers": [
+      "426 images lack a verifiable recorded reviewer decision",
+      "No approved train records",
+      "No approved val records",
+      "No approved test records",
+      "Missing approved train classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL",
+      "Missing approved val classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL",
+      "Missing approved test classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL"
+    ],
+    "decision": "NOT READY"
+  },
+  "source_provenance": {
+    "command_source_sha256": "b720725d74b7d43ee6c5fb30b22e0be377125df4fed5e166177c4732170bead8",
+    "image_source_sha256": "ffc2a25932b36225d3646b5119061f9f52d65aa528b62ecac73516605b1782c5",
+    "seed": 20261112,
+    "nlp_records": [],
+    "vision_records": []
+  },
+  "exported_file_hashes": {},
+  "source_integrity_errors": {
+    "nlp": [],
+    "vision": []
+  },
+  "artifact_validation_errors": [],
+  "policy": "No provisional fixture or WebUI mapping enters approved exports. Missing approvals create a manifest only, not empty training corpora. No training executed.",
+  "schemas": {
+    "intents": [
+      "OPEN_WEBSITE",
+      "SEARCH",
+      "FIND_DOCUMENT",
+      "DOWNLOAD_FILE",
+      "NAVIGATE_BACK",
+      "SCROLL",
+      "OUT_OF_SCOPE"
+    ],
+    "slots": [
+      "QUERY",
+      "WEBSITE",
+      "URL",
+      "TARGET",
+      "FILE_NAME",
+      "DESTINATION",
+      "DIRECTION",
+      "AMOUNT"
+    ],
+    "visual_classes": {
+      "0": "SEARCH_INPUT",
+      "1": "BUTTON",
+      "2": "LINK",
+      "3": "TAB",
+      "4": "MENU",
+      "5": "DOWNLOAD_CONTROL"
+    }
+  },
+  "remaining_blockers": {
+    "nlp": [
+      "1120 commands lack a verifiable recorded reviewer decision",
+      "No approved train records",
+      "No approved val records",
+      "No approved test records",
+      "Missing approved training intents: OPEN_WEBSITE, SEARCH, FIND_DOCUMENT, DOWNLOAD_FILE, NAVIGATE_BACK, SCROLL, OUT_OF_SCOPE"
+    ],
+    "vision": [
+      "426 images lack a verifiable recorded reviewer decision",
+      "No approved train records",
+      "No approved val records",
+      "No approved test records",
+      "Missing approved train classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL",
+      "Missing approved val classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL",
+      "Missing approved test classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL"
+    ]
+  },
+  "readiness": {
+    "nlp": "NOT READY",
+    "vision": "NOT READY"
+  }
+}

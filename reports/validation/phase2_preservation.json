@@ -1,0 +1,34 @@
+{
+  "verified_at": "2026-11-18T13:15:57.398704+00:00",
+  "baseline_file_count": 5293,
+  "unchanged_files": 5292,
+  "changed_files": [
+    "data/processed/training_ready/approval_manifest.json"
+  ],
+  "new_data_files": [],
+  "unexpected_changes": [],
+  "source_provenance": {
+    "command_source_sha256": "b720725d74b7d43ee6c5fb30b22e0be377125df4fed5e166177c4732170bead8",
+    "image_source_sha256": "ffc2a25932b36225d3646b5119061f9f52d65aa528b62ecac73516605b1782c5",
+    "seed": 20261112,
+    "nlp_records": [],
+    "vision_records": []
+  },
+  "approved_splits": {
+    "nlp": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "vision": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    }
+  },
+  "readiness": {
+    "nlp": "NOT READY",
+    "vision": "NOT READY"
+  },
+  "production_runs_created": false
+}

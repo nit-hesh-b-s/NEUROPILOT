@@ -1,0 +1,45 @@
+{
+  "verified_at": "2026-11-18T13:35:05.609655+00:00",
+  "review_server": {
+    "pid": 10156,
+    "port": 8765,
+    "url": "http://127.0.0.1:8765/data/interim/annotation_review/index.html",
+    "root": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL",
+    "started_at": "2026-11-18T13:33:36.862284+00:00"
+  },
+  "live_browser_check": {
+    "javascript_errors": [],
+    "failed_requests": [],
+    "first_status": "1 / 426 — ext_numpy_basics_0 — test — pending_review",
+    "second_status": "2 / 426 — ext_numpy_basics_1 — test — pending_review",
+    "editable_annotation_count": 52,
+    "canvas_dimensions": [
+      1440,
+      900
+    ],
+    "review_decisions_applied": 0,
+    "tested_url": "http://127.0.0.1:8765/data/interim/annotation_review/index.html",
+    "http_status": 200,
+    "class_legend_count": 6,
+    "nlp_test_queue_status": "1 / 168 — np_00001 — test — pending_review",
+    "webui_queue_status": "1 / 300 — webui_0000001 — train — pending_review"
+  },
+  "review_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "18",
+    "time": "15.081",
+    "timestamp": "2026-11-18T19:04:23.559488+05:30",
+    "hostname": "Nithesh"
+  },
+  "readiness": {
+    "nlp": "NOT READY",
+    "vision": "NOT READY"
+  },
+  "human_approved_commands": 0,
+  "human_approved_images": 0,
+  "human_approved_boxes": 0,
+  "training_started": false
+}

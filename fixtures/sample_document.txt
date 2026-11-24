@@ -1,0 +1,4 @@
+NeuroPilot controlled screenshot fixture
+
+This is an original sample document for testing download-control annotations.
+No private or externally copyrighted content is included.

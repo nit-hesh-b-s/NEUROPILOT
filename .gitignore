@@ -1,0 +1,17 @@
+.venv*/
+artifacts/
+runs/
+*.pt
+.tools/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.part
+test-results/
+reports/validation/pytest.xml
+checkpoints/
+*.pth
+*.ckpt
+*.safetensors
+reports/validation/*.log

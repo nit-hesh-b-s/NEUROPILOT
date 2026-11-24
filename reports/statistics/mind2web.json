@@ -1,0 +1,17 @@
+{
+  "tasks": 1009,
+  "actions": 7775,
+  "operations": {
+    "SELECT": 326,
+    "CLICK": 6513,
+    "TYPE": 936
+  },
+  "unsupported_operations": {},
+  "invalid_records": [],
+  "original_revision": "17ece8eb89862368edc0cc806acee6fca5163474",
+  "conversion_revision": "9ff9f33b028fc6c4ec1d64678bed7f38b91f9a73",
+  "source_splits": {
+    "train": 1009
+  },
+  "websites": 73
+}

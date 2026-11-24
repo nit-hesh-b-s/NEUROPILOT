@@ -1,0 +1,167 @@
+[
+  {
+    "source_url": "https://docs.python.org/3.11/",
+    "family": "python_documentation",
+    "split": "val",
+    "terms_url": "https://docs.python.org/3.11/license.html",
+    "terms_sha256": "9165071c69f161fb87c70324465902ce08979d95ee770b96ba33198b002e6f17",
+    "robots_url": "https://docs.python.org/robots.txt",
+    "robots_sha256": "ddf15edaeea82d5097df61da8e6f59ccdf66de0c20820f1367d0d076f5a9fd63",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:29.457578+00:00"
+  },
+  {
+    "source_url": "https://docs.python.org/3.11/tutorial/",
+    "family": "python_documentation",
+    "split": "val",
+    "terms_url": "https://docs.python.org/3.11/license.html",
+    "terms_sha256": "9165071c69f161fb87c70324465902ce08979d95ee770b96ba33198b002e6f17",
+    "robots_url": "https://docs.python.org/robots.txt",
+    "robots_sha256": "ddf15edaeea82d5097df61da8e6f59ccdf66de0c20820f1367d0d076f5a9fd63",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:29.472601+00:00"
+  },
+  {
+    "source_url": "https://docs.python.org/3.11/library/",
+    "family": "python_documentation",
+    "split": "val",
+    "terms_url": "https://docs.python.org/3.11/license.html",
+    "terms_sha256": "9165071c69f161fb87c70324465902ce08979d95ee770b96ba33198b002e6f17",
+    "robots_url": "https://docs.python.org/robots.txt",
+    "robots_sha256": "ddf15edaeea82d5097df61da8e6f59ccdf66de0c20820f1367d0d076f5a9fd63",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:29.477125+00:00"
+  },
+  {
+    "source_url": "https://docs.python.org/3.11/library/pathlib.html",
+    "family": "python_documentation",
+    "split": "val",
+    "terms_url": "https://docs.python.org/3.11/license.html",
+    "terms_sha256": "9165071c69f161fb87c70324465902ce08979d95ee770b96ba33198b002e6f17",
+    "robots_url": "https://docs.python.org/robots.txt",
+    "robots_sha256": "ddf15edaeea82d5097df61da8e6f59ccdf66de0c20820f1367d0d076f5a9fd63",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:29.481146+00:00"
+  },
+  {
+    "source_url": "https://docs.python.org/3.11/library/json.html",
+    "family": "python_documentation",
+    "split": "val",
+    "terms_url": "https://docs.python.org/3.11/license.html",
+    "terms_sha256": "9165071c69f161fb87c70324465902ce08979d95ee770b96ba33198b002e6f17",
+    "robots_url": "https://docs.python.org/robots.txt",
+    "robots_sha256": "ddf15edaeea82d5097df61da8e6f59ccdf66de0c20820f1367d0d076f5a9fd63",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:29.486643+00:00"
+  },
+  {
+    "source_url": "https://docs.python.org/3.11/tutorial/modules.html",
+    "family": "python_documentation",
+    "split": "val",
+    "terms_url": "https://docs.python.org/3.11/license.html",
+    "terms_sha256": "9165071c69f161fb87c70324465902ce08979d95ee770b96ba33198b002e6f17",
+    "robots_url": "https://docs.python.org/robots.txt",
+    "robots_sha256": "ddf15edaeea82d5097df61da8e6f59ccdf66de0c20820f1367d0d076f5a9fd63",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:29.490670+00:00"
+  },
+  {
+    "source_url": "https://numpy.org/doc/stable/",
+    "family": "numpy_documentation",
+    "split": "test",
+    "terms_url": "https://numpy.org/doc/stable/license.html",
+    "terms_sha256": "65d66319f35a53f3037c9e9d604b069e6bde5515d7f4dcee8506c5dd691f0fef",
+    "robots_url": "https://numpy.org/robots.txt",
+    "robots_sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:30.996054+00:00"
+  },
+  {
+    "source_url": "https://numpy.org/doc/stable/user/quickstart.html",
+    "family": "numpy_documentation",
+    "split": "test",
+    "terms_url": "https://numpy.org/doc/stable/license.html",
+    "terms_sha256": "65d66319f35a53f3037c9e9d604b069e6bde5515d7f4dcee8506c5dd691f0fef",
+    "robots_url": "https://numpy.org/robots.txt",
+    "robots_sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:31.008570+00:00"
+  },
+  {
+    "source_url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+    "family": "numpy_documentation",
+    "split": "test",
+    "terms_url": "https://numpy.org/doc/stable/license.html",
+    "terms_sha256": "65d66319f35a53f3037c9e9d604b069e6bde5515d7f4dcee8506c5dd691f0fef",
+    "robots_url": "https://numpy.org/robots.txt",
+    "robots_sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:31.011574+00:00"
+  },
+  {
+    "source_url": "https://pandas.pydata.org/docs/",
+    "family": "pandas_documentation",
+    "split": "train",
+    "terms_url": "https://pandas.pydata.org/docs/getting_started/overview.html",
+    "terms_sha256": "02b644e9930ad6cb24102ab85ebfcb828888e6f4ab602eba129d2d535b1f71ae",
+    "robots_url": "https://pandas.pydata.org/robots.txt",
+    "robots_sha256": "359af9b994ea8a08fba38fb4bd5b24cf21fb66fe6fb50d598d217583f20e175e",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:32.380555+00:00"
+  },
+  {
+    "source_url": "https://pandas.pydata.org/docs/user_guide/index.html",
+    "family": "pandas_documentation",
+    "split": "train",
+    "terms_url": "https://pandas.pydata.org/docs/getting_started/overview.html",
+    "terms_sha256": "02b644e9930ad6cb24102ab85ebfcb828888e6f4ab602eba129d2d535b1f71ae",
+    "robots_url": "https://pandas.pydata.org/robots.txt",
+    "robots_sha256": "359af9b994ea8a08fba38fb4bd5b24cf21fb66fe6fb50d598d217583f20e175e",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:32.392619+00:00"
+  },
+  {
+    "source_url": "https://pandas.pydata.org/docs/getting_started/index.html",
+    "family": "pandas_documentation",
+    "split": "train",
+    "terms_url": "https://pandas.pydata.org/docs/getting_started/overview.html",
+    "terms_sha256": "02b644e9930ad6cb24102ab85ebfcb828888e6f4ab602eba129d2d535b1f71ae",
+    "robots_url": "https://pandas.pydata.org/robots.txt",
+    "robots_sha256": "359af9b994ea8a08fba38fb4bd5b24cf21fb66fe6fb50d598d217583f20e175e",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:32.396620+00:00"
+  },
+  {
+    "source_url": "https://matplotlib.org/stable/",
+    "family": "matplotlib_documentation",
+    "split": "train",
+    "terms_url": "https://matplotlib.org/stable/project/license.html",
+    "terms_sha256": "15e0252c43e2ee06ab7b690f2dcd12a78e2aa949d0aabd6ef6b208e749544191",
+    "robots_url": "https://matplotlib.org/robots.txt",
+    "robots_sha256": "f27e4454a677b36ca5459e3834f831d1aa2b3e51b7b8612964233e91aacfa0f7",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:33.996884+00:00"
+  },
+  {
+    "source_url": "https://matplotlib.org/stable/users/index.html",
+    "family": "matplotlib_documentation",
+    "split": "train",
+    "terms_url": "https://matplotlib.org/stable/project/license.html",
+    "terms_sha256": "15e0252c43e2ee06ab7b690f2dcd12a78e2aa949d0aabd6ef6b208e749544191",
+    "robots_url": "https://matplotlib.org/robots.txt",
+    "robots_sha256": "f27e4454a677b36ca5459e3834f831d1aa2b3e51b7b8612964233e91aacfa0f7",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:34.009914+00:00"
+  },
+  {
+    "source_url": "https://matplotlib.org/stable/api/index.html",
+    "family": "matplotlib_documentation",
+    "split": "train",
+    "terms_url": "https://matplotlib.org/stable/project/license.html",
+    "terms_sha256": "15e0252c43e2ee06ab7b690f2dcd12a78e2aa949d0aabd6ef6b208e749544191",
+    "robots_url": "https://matplotlib.org/robots.txt",
+    "robots_sha256": "f27e4454a677b36ca5459e3834f831d1aa2b3e51b7b8612964233e91aacfa0f7",
+    "path_allowed": true,
+    "inspected_at": "2026-11-12T09:14:34.012928+00:00"
+  }
+]

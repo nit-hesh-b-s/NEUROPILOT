@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-11-12T11:31:41.803467+00:00",
+  "immutable_files_checked": 776,
+  "changed_immutable_files": [],
+  "changed_frozen_assignments": {
+    "nlp": [],
+    "vision": []
+  },
+  "review_image_assets": 726,
+  "missing_assets": [],
+  "required_documents": {
+    "PHASE1_FINAL_REPORT.md": true,
+    "DATASET_READINESS_REPORT.md": true,
+    "ANNOTATION_GUIDE.md": true,
+    "QA_REVIEW_WORKFLOW.md": true,
+    "DATASET_SOURCES.md": true,
+    "PHASE2_HANDOFF.md": true
+  }
+}

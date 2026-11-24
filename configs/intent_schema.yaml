@@ -1,0 +1,16 @@
+intents: [OPEN_WEBSITE, SEARCH, FIND_DOCUMENT, DOWNLOAD_FILE, NAVIGATE_BACK, SCROLL, OUT_OF_SCOPE]
+slots:
+  QUERY: Free text search topic; FIND_DOCUMENT also uses QUERY for topic-based discovery.
+  WEBSITE: Named website or bare host, without URL scheme, path, query or fragment.
+  URL: Explicit scheme URL, or host with path, query or fragment.
+  TARGET: Contextual visible result or selected document reference; never invented coordinates.
+  FILE_NAME: Exact document title or filename, excluding surrounding quotation marks.
+  DESTINATION: Requested local folder name or path, separate from the filename.
+  DIRECTION: 'One of up, down, left, right, top, bottom (surface spelling retained).'
+  AMOUNT: Scroll quantity including its unit, such as 500 pixels or two pages.
+policy:
+  open_result: OPEN_WEBSITE with TARGET; denotes navigation to a visible result.
+  save_document: DOWNLOAD_FILE; saving refers only to downloading an existing document.
+  find_title: FIND_DOCUMENT with FILE_NAME; topic discovery uses QUERY.
+  unsupported: OUT_OF_SCOPE has no slots, including ambiguous requests without an actionable referent.
+  offsets: Unicode Python character indices, zero based, exclusive end; no overlap.

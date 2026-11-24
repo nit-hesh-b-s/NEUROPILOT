@@ -1,0 +1,24 @@
+{
+  "images": 300,
+  "rows_inspected": 1871,
+  "boxes": 2837,
+  "review_items": 6572,
+  "revision": "9074021bf56a046dce359daf0e5d5dd85e5a033d",
+  "duplicate_candidates_skipped": 8,
+  "original_elements": 27034,
+  "ignored_non_actionable": 17611,
+  "duplicate_mapped_boxes_removed": 14,
+  "review_reasons": {
+    "Box outside image or empty": 5323,
+    "No confident class mapping": 1249
+  },
+  "dimensions": {
+    "1280x720": 300
+  },
+  "selection": "default_1280-720 only; unique pixels and pHash distance >4",
+  "classes": {
+    "LINK": 2693,
+    "BUTTON": 122,
+    "SEARCH_INPUT": 22
+  }
+}

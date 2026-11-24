@@ -1,0 +1,87 @@
+{
+  "errors": [],
+  "error_count": 0,
+  "nlp": {
+    "records": 1120,
+    "duplicates": 0,
+    "duplicate_ids": [],
+    "group_leakage": {},
+    "out_of_scope": 160
+  },
+  "vision": {
+    "screenshots": 426,
+    "source_types": {
+      "local_fixture": 396,
+      "external_website": 30
+    },
+    "families": {
+      "research_library": 36,
+      "documentation_portal": 36,
+      "course_catalog": 36,
+      "science_journal": 36,
+      "public_archive": 36,
+      "software_directory": 36,
+      "conference_program": 36,
+      "knowledge_base": 36,
+      "book_collection": 36,
+      "technical_reports": 36,
+      "python_documentation": 12,
+      "numpy_documentation": 6,
+      "pandas_documentation": 6,
+      "matplotlib_documentation": 6,
+      "qa_holdout_archive_workspace": 12,
+      "qa_holdout_workshop_planner": 12,
+      "phase1_validation_orchid": 12
+    },
+    "planned_splits": {
+      "train": 372,
+      "val": 24,
+      "test": 30
+    },
+    "exported_splits": {
+      "train": 360
+    },
+    "classes": {
+      "LINK": 3582,
+      "MENU": 216,
+      "BUTTON": 2196,
+      "SEARCH_INPUT": 228,
+      "TAB": 648,
+      "DOWNLOAD_CONTROL": 1564
+    },
+    "review_status": {
+      "needs_review": 426
+    },
+    "dimensions": {
+      "1280x720": 135,
+      "1440x900": 135,
+      "1920x1080": 120,
+      "1280x800": 12,
+      "1600x1000": 18,
+      "1280x900": 6
+    },
+    "exact_duplicate_groups": [],
+    "near_duplicate_pairs": 299,
+    "cross_split_near_duplicates": 0,
+    "group_leakage": {},
+    "missing_labels": [],
+    "orphan_labels": []
+  },
+  "public": {
+    "mind2web_tasks": 1009,
+    "mind2web_actions": 7775,
+    "webui_images": 300
+  },
+  "approved_exports": {
+    "nlp": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "vision": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    }
+  }
+}

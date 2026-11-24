@@ -1,0 +1,88 @@
+{
+  "total": 1120,
+  "intents": {
+    "OPEN_WEBSITE": 160,
+    "SEARCH": 160,
+    "FIND_DOCUMENT": 160,
+    "DOWNLOAD_FILE": 160,
+    "NAVIGATE_BACK": 160,
+    "SCROLL": 160,
+    "OUT_OF_SCOPE": 160
+  },
+  "slots": {
+    "WEBSITE": 115,
+    "URL": 72,
+    "TARGET": 104,
+    "QUERY": 248,
+    "FILE_NAME": 136,
+    "DESTINATION": 48,
+    "DIRECTION": 160,
+    "AMOUNT": 96
+  },
+  "bio_labels": {
+    "O": 6074,
+    "B-WEBSITE": 115,
+    "I-WEBSITE": 88,
+    "B-URL": 72,
+    "I-URL": 637,
+    "B-TARGET": 104,
+    "I-TARGET": 305,
+    "B-QUERY": 248,
+    "I-QUERY": 476,
+    "B-FILE_NAME": 136,
+    "I-FILE_NAME": 273,
+    "B-DESTINATION": 48,
+    "I-DESTINATION": 156,
+    "B-DIRECTION": 160,
+    "B-AMOUNT": 96,
+    "I-AMOUNT": 96
+  },
+  "sources": {
+    "template_generated": 1120
+  },
+  "review_status": {
+    "pending_review": 1120
+  },
+  "splits": {
+    "test": 168,
+    "train": 784,
+    "val": 168
+  },
+  "split_intents": {
+    "train": {
+      "OPEN_WEBSITE": 112,
+      "SEARCH": 112,
+      "FIND_DOCUMENT": 112,
+      "DOWNLOAD_FILE": 112,
+      "NAVIGATE_BACK": 112,
+      "SCROLL": 112,
+      "OUT_OF_SCOPE": 112
+    },
+    "val": {
+      "OPEN_WEBSITE": 24,
+      "SEARCH": 24,
+      "FIND_DOCUMENT": 24,
+      "DOWNLOAD_FILE": 24,
+      "NAVIGATE_BACK": 24,
+      "SCROLL": 24,
+      "OUT_OF_SCOPE": 24
+    },
+    "test": {
+      "OPEN_WEBSITE": 24,
+      "SEARCH": 24,
+      "FIND_DOCUMENT": 24,
+      "DOWNLOAD_FILE": 24,
+      "NAVIGATE_BACK": 24,
+      "SCROLL": 24,
+      "OUT_OF_SCOPE": 24
+    }
+  },
+  "groups": 136,
+  "vocabulary_size": 379,
+  "average_tokens": 8.110714285714286,
+  "max_tokens": 22,
+  "duplicates": 0,
+  "invalid_spans": 0,
+  "group_leakage": 0,
+  "seed": 20261112
+}

@@ -1,0 +1,9 @@
+names: {0: SEARCH_INPUT, 1: BUTTON, 2: LINK, 3: TAB, 4: MENU, 5: DOWNLOAD_CONTROL}
+precedence: [DOWNLOAD_CONTROL, TAB, MENU, SEARCH_INPUT, BUTTON, LINK]
+definitions:
+  SEARCH_INPUT: Visible editable search-specific field (search type or searchbox role).
+  BUTTON: Visible enabled generic action button, excluding more specific controls.
+  LINK: Visible navigational anchor or link role with a meaningful target.
+  TAB: A page tab control with role tab; excludes browser chrome and ordinary navigation links.
+  MENU: A menu trigger with aria-haspopup menu, or an explicit menu button; excludes menuitem links.
+  DOWNLOAD_CONTROL: Explicit file-download anchor or button; requires download attribute or verified file target.

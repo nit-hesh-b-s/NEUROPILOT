@@ -1,0 +1,16 @@
+{
+  "executed_at": "2026-11-12T11:26:47.591783+00:00",
+  "command": [
+    "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\.venv\\Scripts\\python.exe",
+    "scripts/export_approved_datasets.py",
+    "--require-ready"
+  ],
+  "exit_code": 1,
+  "stdout": "Approved commands: 0; approved images: 0; approved boxes: 0\nnlp: 1120 commands lack a verifiable recorded reviewer decision\nnlp: No approved train records\nnlp: No approved val records\nnlp: No approved test records\nnlp: Missing approved training intents: OPEN_WEBSITE, SEARCH, FIND_DOCUMENT, DOWNLOAD_FILE, NAVIGATE_BACK, SCROLL, OUT_OF_SCOPE\nvision: 426 images lack a verifiable recorded reviewer decision\nvision: No approved train records\nvision: No approved val records\nvision: No approved test records\nvision: Missing approved train classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL\nvision: Missing approved val classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL\nvision: Missing approved test classes: SEARCH_INPUT, BUTTON, LINK, TAB, MENU, DOWNLOAD_CONTROL\n",
+  "stderr": "NOT READY: real reviewer decisions and valid independent approved splits are required.\n",
+  "decisions": {
+    "nlp": "NOT READY",
+    "vision": "NOT READY"
+  },
+  "expected_failure_due_to_missing_real_approvals": true
+}

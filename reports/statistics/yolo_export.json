@@ -1,0 +1,16 @@
+{
+  "images": 360,
+  "splits": {
+    "train": 360
+  },
+  "classes": {
+    "LINK": 2488,
+    "MENU": 180,
+    "BUTTON": 1958,
+    "SEARCH_INPUT": 180,
+    "TAB": 540,
+    "DOWNLOAD_CONTROL": 1516
+  },
+  "held_images": 66,
+  "gold_test_ready": false
+}
