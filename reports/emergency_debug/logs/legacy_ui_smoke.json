@@ -1,0 +1,57 @@
+{
+  "url": "http://127.0.0.1:8502",
+  "checks": [
+    {
+      "check": "search",
+      "status": "success",
+      "steps": 1,
+      "retries": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T052157_bea58f5d\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/?q=graph%20algorithms",
+      "screenshot": "reports\\emergency_debug\\runs\\20261125T044508Z\\legacy_smoke_final\\search.png"
+    },
+    {
+      "check": "open_result",
+      "status": "success",
+      "steps": 1,
+      "retries": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T052204_944f4f9c\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/paper.html",
+      "screenshot": "reports\\emergency_debug\\runs\\20261125T044508Z\\legacy_smoke_final\\open_result.png"
+    },
+    {
+      "check": "back",
+      "status": "success",
+      "steps": 1,
+      "retries": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T052211_de61a7dc\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/?q=graph%20algorithms",
+      "screenshot": "reports\\emergency_debug\\runs\\20261125T044508Z\\legacy_smoke_final\\back.png"
+    },
+    {
+      "check": "pdf_confirmation",
+      "status": "confirmation_required",
+      "steps": 0,
+      "retries": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T052217_82e66e39\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/paper.html",
+      "screenshot": "reports\\emergency_debug\\runs\\20261125T044508Z\\legacy_smoke_final\\pdf_confirmation.png"
+    },
+    {
+      "check": "forced_yolo_confirmation",
+      "status": "confirmation_required",
+      "steps": 0,
+      "retries": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T052224_1ec1f9ce\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/paper.html",
+      "screenshot": "reports\\emergency_debug\\runs\\20261125T044508Z\\legacy_smoke_final\\forced_yolo_confirmation.png"
+    },
+    {
+      "check": "metrics_tab",
+      "status": "success"
+    }
+  ],
+  "page_errors": [],
+  "pdf_confirmations_clicked": 0,
+  "scope": "Actual UI smoke; no model dataset test inference"
+}

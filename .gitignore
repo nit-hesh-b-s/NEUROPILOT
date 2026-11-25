@@ -19,3 +19,6 @@ reports/validation/*.log
 reports/final_chrome_verification/runs/
 
 reports/final_chrome_verification/current_run.txt
+
+reports/emergency_debug/runs/
+reports/emergency_debug/current_run.txt

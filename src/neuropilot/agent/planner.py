@@ -48,7 +48,10 @@ def validate_plan(plan):
 def make_plan(command, prediction, current_url=None):
     intent=prediction['intent']
     if not prediction.get('accepted') or intent=='OUT_OF_SCOPE' or intent not in SUPPORTED:
-        raise UnsupportedInstruction(prediction.get('reason') or 'Unsupported instruction')
+        raise UnsupportedInstruction(
+                'Multiple dataset downloads are not supported by this prototype. Use short browser commands and confirmed PDF downloads; no action was executed.'
+                if re.search(r'\bdatasets?\b',command,re.I) and re.search(r'\bdownload\b',command,re.I)
+                else (prediction.get('reason') or 'Unsupported instruction')+'. Use a short browser command: open a URL, search, find a document, scroll, go back, or download the PDF.')
     if re.search(r'^\s*(delete|purchase|buy|pay|send email|log in|login|upload|execute)\b|\bthen\s+(delete|purchase|buy|pay|upload|execute)\b',command,re.I):
         raise UnsupportedInstruction('Action is outside the browser demo capabilities')
     slots={}
@@ -57,7 +60,7 @@ def make_plan(command, prediction, current_url=None):
     first=lambda *names:next((slots[n][0] for n in names if slots.get(n)),None)
     explicit=re.search(r'https?://[^\s<>"\']+',command)
     sites={'arxiv':'https://arxiv.org','wikipedia':'https://en.wikipedia.org/wiki/Special:Search',
-           'github':'https://github.com'}
+           'github':'https://github.com','kaggle':'https://www.kaggle.com/datasets'}
     website=first('URL','WEBSITE')
     if explicit:
         website=explicit.group().rstrip('.,);')
@@ -68,7 +71,7 @@ def make_plan(command, prediction, current_url=None):
         website=site or website
     query=first('QUERY','FILE_NAME')
     # Preserve the complete explicit query even when the token head misses a boundary.
-    literal=re.match(r'^\s*(?:search\s+for|find\s+(?:documents?|papers?|files?)\s+(?:about|on|for))\s+(.+)$',command,re.I)
+    literal=re.match(r'^\s*(?:search\s+for|find\s+(?:(?:a|the)\s+)?(?:documents?|papers?|files?)\s+(?:about|on|for))\s+(.+)$',command,re.I)
     followup=re.search(r'\bopen\s+(?:the\s+)?(?:top|first)(?:\s+relevant)?(?:\s+search)?\s+result\b.*\bdownload\b.*\bpdf\b',command,re.I)
     if literal and not followup:
         query=re.sub(r'\s+on\s+(?:arxiv(?:\.org)?|wikipedia)\.?\s*$','',literal.group(1),flags=re.I).strip().rstrip('.')
@@ -86,6 +89,8 @@ def make_plan(command, prediction, current_url=None):
                {'action':'open_result','target':'top result'},
                {'action':'download','target':'PDF'}]
     elif intent=='OPEN_WEBSITE':
+        if current_url and current_url!='about:blank' and re.fullmatch(r'\s*(?:open|visit|go to)\s+(?:(?:the|this|current)\s+)*(?:website|page)\.?\s*',command,re.I):
+            website=current_url
         target=first('TARGET')
         if target and re.search(r'\b(first|top|result)\b',target,re.I) and not website:
             steps=[{'action':'open_result','target':'top result'}]

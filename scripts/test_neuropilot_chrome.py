@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--local-demo-only',action='store_true')
     parser.add_argument('--approve-local-yolo',action='store_true',help='Test actual confirmation only for loopback sample.pdf')
     parser.add_argument('--skip-voice',action='store_true')
+    parser.add_argument('--emergency',action='store_true',help='Exercise repaired existing commands and every runtime control')
     args=parser.parse_args()
     output=args.output.resolve()
     output.mkdir(parents=True,exist_ok=True)
@@ -115,7 +116,7 @@ def main():
             return [json.loads(line) for line in data.splitlines() if line.strip()]
 
         def details(result,name):
-            if result.get('browser'): assert result['browser']['channel']=='chrome',result['browser']
+            if result.get('browser') and not (args.emergency and name=='browser_chromium'): assert result['browser']['channel']=='chrome',result['browser']
             events=trace_rows(result['trace_path'])
             assert any(e['event']=='prediction' for e in events)
             shot=screenshot(name,'Final status')
@@ -168,12 +169,12 @@ def main():
 
         if not args.voice_only:
             def local_open():
-                r=run('Open '+fixture,'local_open',url=fixture)
+                r=run('Open the website.' if args.emergency else 'Open '+fixture,'local_open',url=fixture)
                 assert r['final_url'].rstrip('/')==fixture.rstrip('/')
                 return details(r,'local_open')
             case('local_open','supported',local_open)
             def search():
-                query='attention is all you need' if args.local_demo_only else 'graph algorithms'
+                query='attention is all you need' if args.local_demo_only or args.emergency else 'graph algorithms'
                 r=run('Search for '+query+'.','local_search',url=fixture)
                 assert query in unquote_plus(r['final_url'])
                 assert r['step_results'][-1]['postcondition']['query']==query
@@ -184,27 +185,9 @@ def main():
                 assert r['final_url'].endswith('/paper.html')
                 return details(r,'local_open_result')
             case('local_open_result','supported',open_result)
-            def back():
-                r=run('Go back.','local_back')
-                assert 'graph algorithms' in unquote_plus(r['final_url'])
-                return details(r,'local_back')
-            case('local_back','supported',back)
-            def find():
-                r=run('Find documents about neural networks.','find_document',url=fixture+'#find')
-                candidates=r['step_results'][-1]['postcondition']['result_candidates']
-                assert any('Neural Networks' in c['text'] for c in candidates),candidates
-                assert not r.get('pending_download')
-                return details(r,'find_document')
-            case('find_document','supported',find)
-            def find_result():
-                r=run('Open the first relevant search result','find_result')
-                assert r['final_url'].endswith('/neural_networks.html')
-                return details(r,'find_result')
-            case('find_result','supported',find_result)
-
             def pdf_flow():
                 baseline=set(download_root.glob('*.pdf'))
-                r=run('Download the PDF.','pdf_cancel',expected='confirmation_required',url=None if args.local_demo_only else fixture+'paper.html')
+                r=run('Download the PDF.','pdf_cancel',expected='confirmation_required',url=None if args.local_demo_only or args.emergency else fixture+'paper.html')
                 assert r['pending_download']['url']==fixture+'sample.pdf'
                 assert Path(r['pending_download']['folder']).resolve()==download_root.resolve()
                 assert set(download_root.glob('*.pdf'))==baseline
@@ -246,6 +229,81 @@ def main():
                     'trace_download':str(saved),'trace_path':r['trace_path'],
                     'screenshot':screenshot('successful_download','Final status')}
             case('pdf_ui_approval_cancel_trace','supported',pdf_flow)
+            def back():
+                r=run('Go back.','local_back')
+                assert ('attention is all you need' if args.emergency else 'graph algorithms') in unquote_plus(r['final_url'])
+                return details(r,'local_back')
+            case('local_back','supported',back)
+            def find():
+                r=run('Find a document about neural networks.' if args.emergency else 'Find documents about neural networks.','find_document',url=fixture+'#find')
+                candidates=r['step_results'][-1]['postcondition']['result_candidates']
+                assert any('Neural Networks' in c['text'] for c in candidates),candidates
+                assert not r.get('pending_download')
+                return details(r,'find_document')
+            case('find_document','supported',find)
+            def find_result():
+                r=run('Open the first relevant search result','find_result')
+                assert r['final_url'].endswith('/neural_networks.html')
+                return details(r,'find_result')
+            case('find_result','supported',find_result)
+
+
+            if args.emergency:
+                def absent_document():
+                    r=run('Find a document about graph algorithms.','find_missing',expected='clarification_required',url=fixture+'#missing')
+                    assert 'matching document' in r['reason']
+                    return details(r,'find_missing')
+                case('no_false_document_match','refusal',absent_document)
+
+                def choose(label,value):
+                    box=page.locator('[data-testid="stSelectbox"]').filter(has=page.get_by_text(label,exact=True))
+                    box.get_by_role('combobox').click()
+                    page.get_by_role('option',name=value,exact=True).click()
+                    settle()
+
+                def controls():
+                    start(fixture)
+                    choose('Grounding mode','dom')
+                    r=run('Search for graph algorithms.','mode_dom')
+                    assert any(e.get('mode')=='dom' for e in trace_rows(r['trace_path']))
+                    assert r['step_results'][-1]['grounding_method']=='dom'
+                    choose('Grounding mode','hybrid')
+                    r=run('Search for attention is all you need.','mode_hybrid')
+                    assert any(e.get('mode')=='hybrid' for e in trace_rows(r['trace_path']))
+                    choose('Automation browser','chromium')
+                    r=run('Open the website.','browser_chromium')
+                    assert r['browser']['channel']=='chromium'
+                    chromium=dict(r['browser'])
+                    choose('Automation browser','chrome')
+                    page.get_by_text('Show browser window',exact=True).click();settle()
+                    r=run('Open the website.','headed_chrome')
+                    assert not r['browser']['headless']
+                    assert 'HeadlessChrome' not in r['browser']['user_agent']
+                    headed=dict(r['browser'])
+                    page.get_by_text('Show browser window',exact=True).click();settle()
+                    r=run('Open the website.','headless_chrome')
+                    assert r['browser']['headless'] and 'HeadlessChrome' in r['browser']['user_agent']
+                    before=set(requests.glob('*.result.json'))
+                    page.get_by_role('button',name='Run plan',exact=True).click();settle()
+                    assert set(requests.glob('*.result.json'))==before
+                    return {'dom_and_hybrid_verified':True,'chromium':chromium,'headed_chrome':headed,
+                            'headless_chrome':r['browser'],'duplicate_run_prevented':True,'screenshot':screenshot('runtime_controls','Final status')}
+                case('runtime_controls_operated','check',controls)
+
+                def unsupported_compound():
+                    command='go to the kaggle website and try finding datasets related to convolutional neural networks and then download 3 datasets'
+                    r=run(command,'unsupported_dataset_workflow',expected='rejected')
+                    assert 'not supported' in r['reason'] and r['prediction']['intent']=='OUT_OF_SCOPE'
+                    assert r['elapsed_seconds']>0
+                    return details(r,'unsupported_dataset_workflow')
+                case('unsupported_scope_explained','refusal',unsupported_compound)
+                def kaggle_navigation():
+                    r=run('Go to Kaggle','kaggle_navigation',url=fixture)
+                    assert r['final_url'].startswith('https://www.kaggle.com/datasets')
+                    return details(r,'kaggle_navigation')
+                case('kaggle_navigation','supported',kaggle_navigation)
+
+
             for name,command,url in [
                 ('scroll_down','Scroll down 500 pixels.',fixture),
                 ('scroll_up','Scroll up.',fixture+'#bottom'),
@@ -259,6 +317,14 @@ def main():
                     if name=='scroll_bottom': assert pos[1]>500,pos
                     return details(r,name)
                 case(name,'supported',scroll)
+                if args.emergency and name=='scroll_down':
+                    def continuity():
+                        r=run('Scroll up 100 pixels.','scroll_continuity')
+                        post=r['step_results'][-1]['postcondition']
+                        assert post['before_scroll'][1]==500 and post['scroll'][1]==400
+                        return details(r,'scroll_continuity')
+                    case('scroll_continuity','supported',continuity)
+
             def empty_history():
                 r=run('Go back.','empty_history',expected='clarification_required',url=fixture+'#empty_history')
                 assert r['retries']==0 and r['steps']==0
@@ -308,10 +374,27 @@ def main():
                 assert 'artificial neural networks' in unquote_plus(r['final_url']).lower()
                 return details(r,'wikipedia_search')
             case('wikipedia_search','supported',live_search)
+            if args.emergency:
+                def find_public_graph():
+                    r=run('Find a document about graph algorithms.','wikipedia_find_graph',url='https://en.wikipedia.org/wiki/Special:Search')
+                    candidates=r['step_results'][-1]['postcondition']['result_candidates']
+                    assert any('graph' in c['text'].lower() and 'algorithm' in c['text'].lower() for c in candidates)
+                    return details(r,'wikipedia_find_graph')
+                case('wikipedia_find_graph','supported',find_public_graph)
+
             def metrics():
                 page.get_by_role('tab',name='Metrics',exact=True).click();settle()
                 assert page.locator('[data-testid="stDataFrame"]').count()==1
-                return {'screenshot':screenshot('metrics')}
+                selected=None
+                if args.emergency:
+                    choices=sorted((ROOT/'artifacts/agent_benchmarks').glob('*/report.json'),key=lambda f:f.stat().st_mtime,reverse=True)
+                    selected=choices[1] if len(choices)>1 else choices[0]
+                    choose('Agent benchmark report',selected.parent.name)
+                    panel=page.get_by_role('tabpanel').filter(has=page.get_by_text('Real reports from artifacts',exact=True))
+                    displayed=''.join(panel.locator('[data-testid="stJson"]').first.inner_text().split())
+                    real=json.loads(selected.read_text(encoding='utf-8'))
+                    assert '"tasks":'+str(real['summary']['tasks']) in displayed
+                return {'screenshot':screenshot('metrics'),'selected_report':str(selected) if selected else None}
             case('metrics','check',metrics)
 
         if not args.skip_voice:

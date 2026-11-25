@@ -30,6 +30,7 @@ def get_speech():
 
 
 def prepare_command(command,source,current_url,start_url,mode,forced,visible,channel):
+    started=time.perf_counter()
     prediction=get_nlu().predict(command)
     try:
         plan=make_plan(command,prediction,current_url)
@@ -38,7 +39,7 @@ def prepare_command(command,source,current_url,start_url,mode,forced,visible,cha
         trace.emit('prediction',command=command,prediction=prediction,input_source=source)
         result={'status':'rejected' if isinstance(exc,UnsupportedInstruction) else 'clarification_required',
             'reason':str(exc),'prediction':prediction,'plan':None,'steps':0,'retries':0,
-            'elapsed_seconds':0,'trace_path':str(trace.path),'screenshots':[],'step_results':[]}
+            'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),'screenshots':[],'step_results':[]}
         trace.emit('finished',result=result)
         st.session_state.pop('prepared',None)
         st.session_state['result']=result
@@ -132,6 +133,7 @@ with demo:
     if st.session_state.get('history_origin')!=start_url:
         st.session_state['history_origin']=start_url
         st.session_state['page_history']=[start_url]
+        st.session_state.pop('viewport_state',None)
     history=st.session_state.get('page_history',[start_url])
     current_url=history[-1]
     st.caption('Current page: '+current_url)
@@ -195,6 +197,7 @@ with demo:
                  or channel!=prepared['channel']) if prepared['source']=='typed' else (
                  transcript.strip()!=prepared['command'] or start_url!=prepared['start_url']
                  or mode!=prepared['mode'] or forced!=prepared['forced'] or channel!=prepared['channel'])
+        if changed:st.caption('Inputs changed. Click Preview prediction and plan again before running.')
         consumed=prepared['id'] in st.session_state.get('executed_requests',[])
         run_clicked=st.button('Run plan',disabled=changed or consumed or pending_now)
         if (run_clicked or execute_voice) and not consumed:
@@ -208,8 +211,9 @@ with demo:
             context_urls=history[-2:] if back and len(history)>1 else [prepared['current_url']]
             result=browser_worker({'command':prepared['command'],'start_urls':context_urls,
                                    'mode':prepared['mode'],'dom_disabled':prepared['forced'],
-                                   'headless':not prepared['visible'],'browser_channel':prepared['channel'],'input_source':prepared['source']},on_event=update)
+                                   'headless':not prepared['visible'],'browser_channel':prepared['channel'],'input_source':prepared['source'],'viewport_state':st.session_state.get('viewport_state')},on_event=update)
             result['input_source']=prepared['source']
+            if result.get('viewport_state'):st.session_state['viewport_state']=result['viewport_state']
             st.session_state['result']=result
             if result.get('final_url') and result['status'] in ['success','confirmation_required']:
                 if back and result['status']=='success' and len(history)>1:

@@ -50,7 +50,13 @@ def main():
             deadline=time.monotonic()+90
             fresh=set()
             while time.monotonic()<deadline:
-                fresh=set(request_folder.glob('*.result.json'))-before
+                fresh=set()
+                for candidate in set(request_folder.glob('*.result.json'))-before:
+                    try:
+                        if (json.loads(candidate.read_text(encoding='utf-8')).get('plan') or {}).get('command')==command:
+                            fresh.add(candidate)
+                    except (OSError,json.JSONDecodeError):
+                        continue
                 if fresh:
                     break
                 page.wait_for_timeout(100)
@@ -81,6 +87,8 @@ def main():
         pdf=run('Download the PDF','pdf_confirmation','confirmation_required')
         assert page.get_by_role('button',name='Confirm this PDF download',exact=True).is_visible()
         assert pdf['pending_download']['url']==args.fixture_url.rstrip('/')+'/sample.pdf'
+        page.get_by_role('button',name='Cancel this PDF download',exact=True).click()
+        settle()
         page.get_by_text('Force YOLO (--dom-disabled)',exact=True).click()
         settle()
         assert page.get_by_label('Force YOLO (--dom-disabled)',exact=True).is_checked()

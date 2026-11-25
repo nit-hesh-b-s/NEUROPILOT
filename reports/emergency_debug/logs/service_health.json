@@ -1,0 +1,17 @@
+{
+  "http://127.0.0.1:8502/": {
+    "status": 200,
+    "content_type": "text/html",
+    "bytes": 1837
+  },
+  "http://127.0.0.1:8502/_stcore/health": {
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 2
+  },
+  "http://127.0.0.1:8766/": {
+    "status": 200,
+    "content_type": "text/html",
+    "bytes": 2383
+  }
+}

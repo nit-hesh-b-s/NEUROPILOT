@@ -18,6 +18,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--app-url',default='http://127.0.0.1:8502')
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     os.environ['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.tools/browsers')
@@ -105,7 +106,7 @@ def main():
             report['scenarios'].append({'name':'Overlapping tied candidates refused','status':'PASS','operation':'Explicit synthetic candidate unit check, not real detector output'})
         # No physical microphone recording: enumerate device kinds only.
         c.grant_permissions(['microphone'])
-        page.goto('http://127.0.0.1:8501')
+        page.goto(args.app_url)
         report['microphone_inventory']=page.evaluate("async()=>({permission:(await navigator.permissions.query({name:'microphone'})).state,physical_audio_input_count:(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput').length})")
         c.close();b.close()
         # Denial/missing-device simulations test the native widget and typed-input survival.
@@ -114,7 +115,7 @@ def main():
             b=p.chromium.launch(channel='chrome',headless=True)
             c=b.new_context();pg=c.new_page()
             c.add_init_script("navigator.mediaDevices.getUserMedia=()=>Promise.reject(new DOMException('Controlled recorder test','"+kind+"'))")
-            pg.goto('http://127.0.0.1:8501')
+            pg.goto(args.app_url)
             pg.get_by_role('button',name='Record',exact=True).click()
             pg.wait_for_timeout(800)
             widget=pg.locator('[data-testid="stAudioInput"]').inner_text()

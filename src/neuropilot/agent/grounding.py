@@ -18,6 +18,16 @@ class Grounder:
         self.checkpoint=Path(checkpoint or ROOT/'artifacts/phase2/yolo_pre_v1/detector/weights/best.pt')
         self.detector=None
 
+    @staticmethod
+    def _search_control(row):
+        if row.get('type')=='search' or row.get('role')=='searchbox':
+            return True
+        if row.get('name','').casefold() in ['q','s','query','search','search_query','searchterm','keywords']:
+            return True
+        text=' '.join(str(row.get(k,'')) for k in ['text','aria','placeholder','name'])
+        text=re.sub(r'([a-z])([A-Z])',r'\1 \2',text)
+        return bool(re.search(r'\b(search|query|keywords?)\b',text,re.I))
+
     def _dom(self,page,action,target,expanded=False):
         rows=page.locator(CONTROLS).evaluate_all("""elements=>elements.map((e,index)=>{
             const r=e.getBoundingClientRect();
@@ -28,10 +38,10 @@ class Grounder:
               download:e.hasAttribute('download'),disabled:!!e.disabled,
               visible:r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none',
               bbox:[r.x,r.y,r.x+r.width,r.y+r.height],
-              in_main:!!e.closest('main,#content,#mw-content-text'),result:!!e.closest('[data-result],.arxiv-result .list-title,.mw-search-result-heading')}
+              in_main:!!e.closest('main,#content,#mw-content-text'),result:!!e.closest('[data-result],.arxiv-result .list-title,.mw-search-result-heading,.mw-search-exists')}
         }).filter(e=>e.visible&&!e.disabled)""")
         if action=='search':
-            rows=[r for r in rows if r['tag'] in ['input','textarea'] and r['type'] in ['text','search','']]
+            rows=[r for r in rows if r['tag'] in ['input','textarea'] and r['type'] in ['text','search',''] and self._search_control(r)]
         elif action=='download':
             rows=[r for r in rows if r['download'] or re.search(r'(\.pdf(?:[?#]|$)|/pdf/)',r['href'],re.I)
                   or ('pdf' in (r['text']+' '+r['aria']).lower() and r['tag'] in ['a','button'])]
@@ -126,7 +136,7 @@ class Grounder:
                   placeholder:e.getAttribute('placeholder')||'',name:e.getAttribute('name')||'',
                   type:e.getAttribute('type')||'',role:e.getAttribute('role')||'',href:e.href||''}:{};
             }""",{'x':x,'y':y})
-            if action=='search' and not (info.get('tag') in ['input','textarea'] or info.get('role') in ['textbox','searchbox']):
+            if action=='search' and not ((info.get('tag') in ['input','textarea'] or info.get('role') in ['textbox','searchbox']) and self._search_control(info)):
                 continue
             row={**info,'bbox':bbox,'point':[x,y],'method':'yolo','confidence':confidence,
                  'class':LABELS[cls],'index':len(rows)}

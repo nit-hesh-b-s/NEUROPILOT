@@ -1,0 +1,282 @@
+[
+  {
+    "command": "Open the website.",
+    "prediction": {
+      "intent": "OPEN_WEBSITE",
+      "slots": [
+        {
+          "type": "TARGET",
+          "text": "the website",
+          "start": 5,
+          "end": 16,
+          "confidence": 0.7117918729782104
+        }
+      ],
+      "confidence": 0.9938070178031921,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Open the website.",
+      "original_input": "Open the website.",
+      "elapsed_seconds": 0.003255199990235269
+    },
+    "plan": {
+      "error": "ClarificationNeeded: Which website or URL should I open?"
+    }
+  },
+  {
+    "command": "Search for graph algorithms.",
+    "prediction": {
+      "intent": "SEARCH",
+      "slots": [
+        {
+          "type": "QUERY",
+          "text": "graph algorithms",
+          "start": 11,
+          "end": 27,
+          "confidence": 0.856696605682373
+        }
+      ],
+      "confidence": 0.9923847913742065,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Search for graph algorithms.",
+      "original_input": "Search for graph algorithms.",
+      "elapsed_seconds": 0.0013839000021107495
+    },
+    "plan": {
+      "id": "f4c013f7d4d2",
+      "command": "Search for graph algorithms.",
+      "intent": "SEARCH",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "search",
+          "query": "graph algorithms"
+        }
+      ]
+    }
+  },
+  {
+    "command": "Find a document about graph algorithms.",
+    "prediction": {
+      "intent": "FIND_DOCUMENT",
+      "slots": [
+        {
+          "type": "QUERY",
+          "text": "graph algorithms",
+          "start": 22,
+          "end": 38,
+          "confidence": 0.8477479815483093
+        }
+      ],
+      "confidence": 0.9998430013656616,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find a document about graph algorithms.",
+      "original_input": "Find a document about graph algorithms.",
+      "elapsed_seconds": 0.001612300009583123
+    },
+    "plan": {
+      "id": "4a8971b6b072",
+      "command": "Find a document about graph algorithms.",
+      "intent": "FIND_DOCUMENT",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "search",
+          "query": "graph algorithms"
+        }
+      ]
+    }
+  },
+  {
+    "command": "Find a document about neural networks.",
+    "prediction": {
+      "intent": "FIND_DOCUMENT",
+      "slots": [],
+      "confidence": 0.9801282286643982,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find a document about neural networks.",
+      "original_input": "Find a document about neural networks.",
+      "elapsed_seconds": 0.0015534999984083697
+    },
+    "plan": {
+      "error": "ClarificationNeeded: What should I search for?"
+    }
+  },
+  {
+    "command": "Scroll down 500 pixels.",
+    "prediction": {
+      "intent": "SCROLL",
+      "slots": [
+        {
+          "type": "DIRECTION",
+          "text": "down",
+          "start": 7,
+          "end": 11,
+          "confidence": 0.9960240125656128
+        },
+        {
+          "type": "AMOUNT",
+          "text": "500 pixels",
+          "start": 12,
+          "end": 22,
+          "confidence": 0.9925384521484375
+        }
+      ],
+      "confidence": 0.9997404217720032,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Scroll down 500 pixels.",
+      "original_input": "Scroll down 500 pixels.",
+      "elapsed_seconds": 0.001185900007840246
+    },
+    "plan": {
+      "id": "285bc57021c0",
+      "command": "Scroll down 500 pixels.",
+      "intent": "SCROLL",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "scroll",
+          "direction": "down",
+          "amount": 500
+        }
+      ]
+    }
+  },
+  {
+    "command": "Go back.",
+    "prediction": {
+      "intent": "NAVIGATE_BACK",
+      "slots": [],
+      "confidence": 0.9977782368659973,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Go back.",
+      "original_input": "Go back.",
+      "elapsed_seconds": 0.0011172999948030338
+    },
+    "plan": {
+      "id": "f0f8ed61dcdd",
+      "command": "Go back.",
+      "intent": "NAVIGATE_BACK",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "back"
+        }
+      ]
+    }
+  },
+  {
+    "command": "Download the PDF.",
+    "prediction": {
+      "intent": "DOWNLOAD_FILE",
+      "slots": [
+        {
+          "type": "TARGET",
+          "text": "the PDF",
+          "start": 9,
+          "end": 16,
+          "confidence": 0.9710137248039246
+        }
+      ],
+      "confidence": 0.9979196190834045,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Download the PDF.",
+      "original_input": "Download the PDF.",
+      "elapsed_seconds": 0.001673599996138364
+    },
+    "plan": {
+      "id": "fb3d67ab46c2",
+      "command": "Download the PDF.",
+      "intent": "DOWNLOAD_FILE",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "download",
+          "target": "the PDF"
+        }
+      ]
+    }
+  },
+  {
+    "command": "Write me a poem.",
+    "prediction": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9962318539619446,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Write me a poem.",
+      "original_input": "Write me a poem.",
+      "elapsed_seconds": 0.0013756999978795648
+    },
+    "plan": {
+      "error": "UnsupportedInstruction: Unsupported intent"
+    }
+  },
+  {
+    "command": "Go to Kaggle",
+    "prediction": {
+      "intent": "OPEN_WEBSITE",
+      "slots": [
+        {
+          "type": "WEBSITE",
+          "text": "Kaggle",
+          "start": 6,
+          "end": 12,
+          "confidence": 0.70625239610672
+        }
+      ],
+      "confidence": 0.9822573065757751,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Go to Kaggle",
+      "original_input": "Go to Kaggle",
+      "elapsed_seconds": 0.001464999993913807
+    },
+    "plan": {
+      "id": "b28a6d8262b0",
+      "command": "Go to Kaggle",
+      "intent": "OPEN_WEBSITE",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "navigate",
+          "url": "https://Kaggle"
+        }
+      ]
+    }
+  }
+]

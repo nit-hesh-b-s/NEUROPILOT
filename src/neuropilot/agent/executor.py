@@ -94,6 +94,10 @@ class AgentExecutor:
             choice=self.grounder.ground(page,action,target,directory)
             trace.emit('grounding',step=index,method=choice['method'],selection=choice)
             if action=='search':
+                prior_text=page.locator('body').inner_text()[:50000]
+                regions=page.locator('#result-heading,#results,.mw-search-results,.arxiv-result').all_inner_texts()
+                from urllib.parse import unquote_plus
+                already_showing=step['query'].casefold() in unquote_plus(page.url).casefold() and any(step['query'].casefold() in t.casefold() for t in regions)
                 if choice['method']=='dom':
                     control=(page.locator(choice['selector']) if choice.get('selector') else page.locator(choice['selector_query']).nth(choice['index']))
                     control.fill(step['query'],timeout=10000)
@@ -103,13 +107,29 @@ class AgentExecutor:
                     page.keyboard.press('Control+A')
                     page.keyboard.type(step['query'])
                     page.keyboard.press('Enter')
-                page.wait_for_function(r"""q=>(document.body?.innerText||'').toLowerCase().includes(q.toLowerCase()) ||
-                    decodeURIComponent(location.href.replace(/\+/g,' ')).toLowerCase().includes(q.toLowerCase())""",
-                    arg=step['query'],timeout=12000)
+                page.wait_for_function(r"""s=>{
+                    const body=(document.body?.innerText||'').slice(0,50000);
+                    const url=decodeURIComponent(location.href.replace(/\+/g,' ')).toLowerCase();
+                    return s.already || (location.href!==s.before_url&&url.includes(s.query.toLowerCase())) ||
+                        (body!==s.before_text&&body.toLowerCase().includes(s.query.toLowerCase()));
+                }""",arg={'query':step['query'],'before_url':before['url'],'before_text':prior_text,
+                          'already':already_showing},timeout=12000)
                 page.wait_for_load_state('domcontentloaded',timeout=12000)
                 self._check_page(page)
-                candidates=page.locator('[data-result] h2 a,.arxiv-result .list-title a,.mw-search-result-heading a').evaluate_all("es=>es.slice(0,5).map(e=>({text:e.innerText,href:e.href}))")
-                post={'name':'Search query appears in results or URL','passed':True,'query':step['query'],'url':page.url,'result_candidates':candidates}
+                candidates=page.locator('[data-result] h2 a,.arxiv-result .list-title a,.mw-search-result-heading a,.mw-search-exists a').evaluate_all("es=>es.slice(0,5).map(e=>({text:e.innerText,href:e.href}))")
+                if getattr(trace,'intent',None)=='FIND_DOCUMENT':
+                    def terms(text):
+                        return {w[:-1] if w.endswith('s') and len(w)>3 else w for w in re.findall(r'\w+',text.casefold())
+                                if w not in {'a','an','the','is','all','you','of','for','and','about'}}
+                    wanted=terms(step['query'])
+                    matching=[r for r in candidates if wanted and wanted<=terms(r['text'])]
+                    if not matching:
+                        title=page.locator('h1').first.inner_text() if page.locator('h1').count() else ''
+                        if wanted and wanted<=terms(title):matching=[{'text':title,'href':page.url}]
+                    if not matching:
+                        raise ClarificationNeeded('Search completed, but no verified matching document was found. Refine the topic or inspect the returned results.')
+                    candidates=matching
+                post={'name':'Search query appears in results or URL','passed':True,'query':step['query'],'url':page.url,'result_candidates':candidates,'already_showing_verified_results':already_showing}
             elif action=='open_result':
                 if pdf_url(choice.get('href','')):
                     raise ClarificationNeeded('The selected result is a PDF; use an explicitly confirmed download')
@@ -194,7 +214,7 @@ class AgentExecutor:
                 'postcondition':{'name':'Approved, nonempty, valid PDF exists','passed':True,**checked},
                 'url':url,'overlay_path':pending.get('grounding',{}).get('overlay_path')}
 
-    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None,input_source='typed'):
+    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None,input_source='typed',viewport_state=None):
         trace=Trace(ROOT/'artifacts/agent_runs')
         original_emit=trace.emit
         def emit(event,**fields):
@@ -210,6 +230,7 @@ class AgentExecutor:
         try:
             plan=make_plan(command,prediction,current_url=(start_urls[-1] if start_urls else current_url))
             trace.plan_id=plan['id']
+            trace.intent=plan['intent']
             trace.emit('plan',plan=plan)
         except (UnsupportedInstruction,ClarificationNeeded,ValueError) as exc:
             status='rejected' if isinstance(exc,UnsupportedInstruction) else 'clarification_required'
@@ -241,6 +262,12 @@ class AgentExecutor:
                     response=page.goto(safe_url(url),wait_until='domcontentloaded',timeout=20000)
                     if response and response.status>=400:
                         raise ValueError(f'Start-page HTTP {response.status}: {url}')
+                if viewport_state and viewport_state.get('url')==page.url:
+                    position=viewport_state.get('scroll',[0,0])
+                    page.evaluate('p=>scrollTo(p[0],p[1])',position)
+                    page.wait_for_timeout(100)
+                self.browser_info['headless']=self.headless
+                self.browser_info['user_agent']=page.evaluate('navigator.userAgent')
                 trace.emit('browser_ready',url=page.url,browser=self.browser_info)
                 for index,step in enumerate(plan['steps'],1):
                     outcome=None
@@ -283,6 +310,7 @@ class AgentExecutor:
                     if status!='success':
                         break
                 final_url=page.url
+                viewport_state={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
                 browser.close()
         except Exception as exc:
             status=('clarification_required' if isinstance(exc,ClarificationNeeded) else 'failed')
@@ -295,7 +323,7 @@ class AgentExecutor:
         result={'input_source':input_source,'status':status,'reason':reason,'prediction':prediction,'plan':plan,
                 'steps':completed,'retries':retries,'interventions':int(status in ['clarification_required','confirmation_required']),
                 'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),
-                'browser':self.browser_info,'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
+                'viewport_state':viewport_state,'browser':self.browser_info,'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
         trace.emit('finished',result=result)
         return result
 

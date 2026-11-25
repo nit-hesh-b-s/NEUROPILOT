@@ -1,0 +1,91 @@
+{
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.37",
+    "isolated_context": true
+  },
+  "cases": [
+    {
+      "name": "startup",
+      "category": "check",
+      "status": "PASS",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\emergency_debug\\runs\\20261125T044508Z\\targeted_controls\\screenshots\\main_application.png",
+      "voice_controls_present": true,
+      "check_seconds": 1.412901600007899
+    },
+    {
+      "name": "kaggle_navigation",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "OPEN_WEBSITE",
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "WEBSITE",
+            "text": "Kaggle",
+            "start": 6,
+            "end": 12,
+            "confidence": 0.70625239610672
+          }
+        ],
+        "confidence": 0.9822573065757751,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Go to Kaggle",
+        "original_input": "Go to Kaggle",
+        "elapsed_seconds": 0.002940999998827465
+      },
+      "plan": {
+        "id": "57d6f1c4dc66",
+        "command": "Go to Kaggle",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "navigate",
+            "url": "https://www.kaggle.com/datasets"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T050155_ce197fc9\\trace.jsonl",
+      "final_url": "https://www.kaggle.com/datasets",
+      "execution_seconds": 7.77702059999865,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\emergency_debug\\runs\\20261125T044508Z\\targeted_controls\\screenshots\\kaggle_navigation.png",
+      "check_seconds": 13.020721499997308
+    },
+    {
+      "name": "metrics",
+      "category": "check",
+      "status": "PASS",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\emergency_debug\\runs\\20261125T044508Z\\targeted_controls\\screenshots\\metrics.png",
+      "selected_report": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_benchmarks\\s1_dom_approved\\report.json",
+      "check_seconds": 0.891318100009812
+    }
+  ],
+  "console_errors": [],
+  "failed_requests": [],
+  "summary": {
+    "supported_tasks": 1,
+    "completed_supported_tasks": 1,
+    "expected_refusals": 0,
+    "failed_checks": 0,
+    "blocked_checks": 0,
+    "mean_execution_seconds": 7.77702059999865,
+    "retries": 0,
+    "dom_steps": 0,
+    "yolo_steps": 0,
+    "ui_pdf_approvals": 0,
+    "interventions": 0
+  },
+  "physical_microphone": "NOT TESTED: prerecorded synthetic WAV supplied to Chrome fake audio capture",
+  "scope": "Functional submission audit, not original NLP/vision model-test evaluation"
+}
