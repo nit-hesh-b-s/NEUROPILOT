@@ -55,8 +55,7 @@ class SpeechRecognizer:
         started=time.perf_counter()
         samples,duration=decode_recording(data)
         try:
-            segments,info=self.model.transcribe(samples,language='en',beam_size=3,
-                initial_prompt='Browser instructions. Kaggle, arXiv, Wikipedia, convolutional neural networks, datasets, PDFs.',
+            segments,info=self.model.transcribe(samples,language='en',beam_size=1,
                 vad_filter=True,condition_on_previous_text=False,temperature=0)
             text=' '.join(s.text.strip() for s in segments if s.text.strip()).strip()
         except Exception as exc:

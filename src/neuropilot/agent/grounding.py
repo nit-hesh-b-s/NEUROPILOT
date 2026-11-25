@@ -33,10 +33,10 @@ class Grounder:
         if action=='search':
             rows=[r for r in rows if r['tag'] in ['input','textarea'] and r['type'] in ['text','search','']]
         elif action=='download':
-            rows=[r for r in rows if r['download'] or re.search(r'(\.(?:pdf|zip)(?:[?#]|$)|/pdf/)',r['href'],re.I)
+            rows=[r for r in rows if r['download'] or re.search(r'(\.pdf(?:[?#]|$)|/pdf/)',r['href'],re.I)
                   or ('pdf' in (r['text']+' '+r['aria']).lower() and r['tag'] in ['a','button'])]
         elif action=='open_result':
-            rows=[r for r in rows if r['tag']=='a' and r['href'] and not r['href'].startswith(('javascript:','mailto:')) and not re.search(r'(\.(?:pdf|zip)(?:[?#]|$)|/pdf/)',r['href'],re.I)]
+            rows=[r for r in rows if r['tag']=='a' and r['href'] and not r['href'].startswith(('javascript:','mailto:')) and not re.search(r'(\.pdf(?:[?#]|$)|/pdf/)',r['href'],re.I)]
             scoped=[r for r in rows if r['result'] or '/abs/' in r['href']]
             if scoped:
                 rows=scoped
@@ -130,7 +130,7 @@ class Grounder:
                 continue
             row={**info,'bbox':bbox,'point':[x,y],'method':'yolo','confidence':confidence,
                  'class':LABELS[cls],'index':len(rows)}
-            if action=='download' and not re.search(r'pdf|zip|download',str(info),re.I):
+            if action=='download' and not re.search(r'pdf|download',str(info),re.I):
                 continue
             row['relevance_score']=self._relevance(row,target,action)
             rows.append(row)

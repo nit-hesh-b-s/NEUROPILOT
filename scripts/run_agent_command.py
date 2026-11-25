@@ -21,7 +21,7 @@ def main():
     else:
         agent=AgentExecutor(NLU(),mode=request.get('mode','hybrid'),dom_disabled=request.get('dom_disabled',False),
                             headless=request.get('headless',True),browser_channel=request.get('browser_channel'))
-        result=agent.run(request['command'],current_url=request.get('current_url'),start_urls=request.get('start_urls'),input_source=request.get('input_source','typed'),viewport_state=request.get('viewport_state'),
+        result=agent.run(request['command'],current_url=request.get('current_url'),start_urls=request.get('start_urls'),input_source=request.get('input_source','typed'),
                          on_event=lambda row:print(json.dumps(row,default=str),flush=True))
     Path(request['result_path']).write_text(json.dumps(result,indent=2,default=str),encoding='utf-8')
 

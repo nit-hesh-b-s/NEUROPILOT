@@ -6,8 +6,6 @@ import uuid
 
 SUPPORTED=['OPEN_WEBSITE','SEARCH','FIND_DOCUMENT','DOWNLOAD_FILE','NAVIGATE_BACK','SCROLL']
 STEP_SCHEMAS=[
- {'type':'object','properties':{'action':{'const':'dataset_search'},'query':{'type':'string','minLength':1},'count':{'type':'integer','minimum':1,'maximum':5},'provider':{'enum':['kaggle','current']}},'required':['action','query','count','provider'],'additionalProperties':False},
- {'type':'object','properties':{'action':{'const':'request_datasets'},'count':{'type':'integer','minimum':1,'maximum':5}},'required':['action','count'],'additionalProperties':False},
  {'type':'object','properties':{'action':{'const':'navigate'},'url':{'type':'string','minLength':1}},'required':['action','url'],'additionalProperties':False},
  {'type':'object','properties':{'action':{'const':'search'},'query':{'type':'string','minLength':1}},'required':['action','query'],'additionalProperties':False},
  {'type':'object','properties':{'action':{'const':'open_result'},'target':{'type':'string','minLength':1}},'required':['action','target'],'additionalProperties':False},
@@ -16,8 +14,7 @@ STEP_SCHEMAS=[
  {'type':'object','properties':{'action':{'const':'scroll'},'direction':{'enum':['up','down','left','right','top','bottom']},'amount':{'type':'integer','minimum':1,'maximum':5000}},'required':['action','direction','amount'],'additionalProperties':False},
 ]
 PLAN_SCHEMA={'type':'object','properties':{'id':{'type':'string'},'command':{'type':'string'},
- 'intent':{'enum':SUPPORTED},'workflow':{'enum':['single','arxiv_pdf','multi_step','dataset_workflow']},
- 'interpretation':{'type':'object','properties':{'source':{'enum':['explicit_browser_grammar','neural_with_explicit_arguments']},'neural_accepted':{'type':'boolean'},'note':{'type':'string'}},'required':['source','neural_accepted','note'],'additionalProperties':False},
+ 'intent':{'enum':SUPPORTED},'workflow':{'enum':['single','arxiv_pdf']},
  'steps':{'type':'array','minItems':1,'maxItems':8,'items':{'oneOf':STEP_SCHEMAS}}},
  'required':['id','command','intent','workflow','steps'],'additionalProperties':False}
 
@@ -49,10 +46,6 @@ def validate_plan(plan):
 
 
 def make_plan(command, prediction, current_url=None):
-    from .command_grammar import explicit_plan
-    explicit=explicit_plan(command,prediction,current_url)
-    if explicit:
-        return validate_plan({'id':uuid.uuid4().hex[:12],'command':command,**explicit})
     intent=prediction['intent']
     if not prediction.get('accepted') or intent=='OUT_OF_SCOPE' or intent not in SUPPORTED:
         raise UnsupportedInstruction(prediction.get('reason') or 'Unsupported instruction')
