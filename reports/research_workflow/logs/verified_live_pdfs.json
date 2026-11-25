@@ -1,0 +1,58 @@
+[
+  {
+    "arxiv_id": "2611.29944v1",
+    "title": "KGLP-Net: Kalman-Reliable Global--Local Learning With Group Fisher Pruning for Hyperspectral Image Classification",
+    "authors": [
+      "Wenshuai Deng",
+      "Wen Xie",
+      "Abdel Hamid Soliman",
+      "Qianzheng Zhao"
+    ],
+    "published_date": "2026-11-23",
+    "abstract_url": "https://arxiv.org/abs/2611.29944v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.29944v1",
+    "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33\\f0dec0e0_2611.29944v1.pdf",
+    "sha256": "4e992d569cfe86fe3d2e611fb43bb81167247145f42e913145ada018ccb4af74",
+    "bytes": 5808459,
+    "pages": 16,
+    "valid_pdf": true
+  },
+  {
+    "arxiv_id": "2611.30593v1",
+    "title": "Advancements in Diabetic Retinopathy Classification Using Novel Multi-Stacked U-Net Architectures",
+    "authors": [
+      "Ameya Uppina",
+      "S Navaneetha Krishnan",
+      "Talluri Krishna Sai Teja",
+      "Joe Dhanith P R"
+    ],
+    "published_date": "2026-11-23",
+    "abstract_url": "https://arxiv.org/abs/2611.30593v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.30593v1",
+    "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33\\3379b853_2611.30593v1.pdf",
+    "sha256": "9f7315d8b95b21de5010726bb6362b4cb16dc427d07d4a0353822d93c1c23f5a",
+    "bytes": 2138940,
+    "pages": 23,
+    "valid_pdf": true
+  },
+  {
+    "arxiv_id": "2611.29993v2",
+    "title": "One Size Doesn't Fit All: Input Adaptive Class Activation Mapping for Improved Visual Explanations",
+    "authors": [
+      "Ayesha Sahar",
+      "Tahir Mustafa Madni",
+      "Tehseen Zia",
+      "David Windridge",
+      "Uzair Iqbal Janjua",
+      "Waleed Umar"
+    ],
+    "published_date": "2026-11-23",
+    "abstract_url": "https://arxiv.org/abs/2611.29993v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.29993v2",
+    "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33\\5a3e92a5_2611.29993v2.pdf",
+    "sha256": "3abd6490adcde6649a27e014e532bbdd299ad224dc9ce84134972ba595519abc",
+    "bytes": 14468097,
+    "pages": 19,
+    "valid_pdf": true
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:8502/?collection=5bbe52b7f186464c844ce1e4243a2e33",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.37",
+    "isolated": true
+  },
+  "actual_source": "arxiv",
+  "verified_files": 3,
+  "csv_rows": 3,
+  "no_worker_or_pdf_on_rerender": true,
+  "page_errors": [],
+  "approval_source": "explicit user confirmation in chat; not claimed as live UI approvals",
+  "screenshots": [
+    "completed_live_goal.png",
+    "completed_live_table.png"
+  ]
+}

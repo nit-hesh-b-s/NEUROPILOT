@@ -13,7 +13,17 @@ def main():
     args=p.parse_args()
     request=json.loads(args.request.read_text(encoding='utf-8'))
     action=request.get('action','run')
-    if action=='approve_download':
+    if action in ['research_start','research_decide']:
+        from neuropilot.agent.research_runner import start_collection,decide_pdf
+        event=lambda row:print(json.dumps(row,default=str),flush=True)
+        if action=='research_start':
+            result=start_collection(request['plan'],NLU(),fixture=request.get('fixture',False),
+                channel=request.get('browser_channel','chrome'),headless=request.get('headless',True),on_event=event)
+        else:
+            result=decide_pdf(request['state_path'],request['paper_id'],request['url'],request['folder'],
+                request['approved'],user_confirmed=request.get('user_confirmed',False),
+                nlu=NLU() if request['approved'] else None,on_event=event,confirmation_source=request.get('confirmation_source','explicit UI action'))
+    elif action=='approve_download':
         if request.get('user_confirmed') is not True:
             raise ValueError('Explicit download confirmation is required')
         pending=request['pending']

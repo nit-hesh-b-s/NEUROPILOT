@@ -1,0 +1,14 @@
+{
+  "mode": "FICTIONAL_LOCAL_FIXTURE",
+  "checks": [
+    {
+      "component": "unhandled_test_failure",
+      "status": "FAIL",
+      "error": "TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_label(\"Research metadata source\", exact=True)\n",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_01\\screenshots\\failure.png"
+    }
+  ],
+  "console_errors": [],
+  "failed_requests": [],
+  "scope": "Actual Streamlit UI in isolated installed Chrome; no external PDF approvals"
+}

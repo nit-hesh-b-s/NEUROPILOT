@@ -1,0 +1,50 @@
+{
+  "local_goal_plan.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\goal_plan.png",
+    "sha256": "a8e70ae4e9e2beb983de070bd736281393eedcb5488f60717ecaa645c1730b3e"
+  },
+  "local_ui_downloads.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\completed.png",
+    "sha256": "2a15872d2abd2ec2a1db82217b80fbbae4898002021089732697f83e56df009c"
+  },
+  "local_csv_table.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\csv_table.png",
+    "sha256": "0d22e4dae624cca1408803cde48b3a677477cf20516faff37c3bad4e6f468a26"
+  },
+  "simple_command.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\simple_scroll.png",
+    "sha256": "4b0d925ea671a30efa06437beca8d4894c688ae74ba946b173fa410d21f04b36"
+  },
+  "live_goal_plan.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\goal_plan.png",
+    "sha256": "4257614f95f64013ca1440bda4e96ac33bb065c8c0dd6c8cc667cdd97b295c85"
+  },
+  "live_abstracts.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\abstracts.png",
+    "sha256": "8a439e9440c502f3f3fb5bab78b3771eeb5a17f32369d04b96d14abfec3bf4f2"
+  },
+  "live_approval_table.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\csv_table.png",
+    "sha256": "69ee9844a272388fcfb35adf219716325adc41281d756e250818bd8f73913e76"
+  },
+  "live_completed_goal.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\completed_live_view_verified\\completed_live_goal.png",
+    "sha256": "07617a3dd28e93d9aacbae24bd6474f287f1890793605fb4cbada11b169fe41e"
+  },
+  "live_completed_table.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\completed_live_view_verified\\completed_live_table.png",
+    "sha256": "968f52485ed6f8bdd3f93090a935a3fb512d4000b8bb4a8165383053651fada3"
+  },
+  "live_abstract_1.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\5bbe52b7f186464c844ce1e4243a2e33\\paper_1\\abstract.png",
+    "sha256": "e38e88b02023ba0d5f750d8aeaa1a7eace4813290eeb82d0a02ac76448ecd494"
+  },
+  "live_abstract_2.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\5bbe52b7f186464c844ce1e4243a2e33\\paper_2\\abstract.png",
+    "sha256": "69379d10919937547eafaf97617148227c773f9666f6899854cbc9e771fba2ba"
+  },
+  "live_abstract_3.png": {
+    "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\5bbe52b7f186464c844ce1e4243a2e33\\paper_3\\abstract.png",
+    "sha256": "27bd3307ed7dba54dc3b0673c5126aeb6a9e53e2636b9ebb9fa6205c1e0b0634"
+  }
+}

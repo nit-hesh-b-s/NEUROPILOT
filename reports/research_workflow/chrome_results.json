@@ -1,0 +1,288 @@
+{
+  "generated_utc": "2026-11-25T06:18:06.695356+00:00",
+  "components": {
+    "Goal parser and plan": "PASS",
+    "Official arXiv metadata and relevance filtering": "PASS",
+    "Streamlit results and CSV": "PASS",
+    "Chrome abstract URL/ID/title verification": "PASS",
+    "Local UI approval and verified downloads": "PASS",
+    "Live PDFs after explicit chat confirmation": "PASS",
+    "Saved collection/rerender duplicate prevention": "PASS",
+    "Existing simple commands": "PASS",
+    "Existing voice controls": "PARTIAL: code path preserved and voice unit tests pass; no new physical-microphone research run",
+    "BiLSTM and YOLO checkpoint preservation": "PASS"
+  },
+  "local_fixture": {
+    "mode": "FICTIONAL_LOCAL_FIXTURE",
+    "checks": [
+      {
+        "component": "goal_and_plan",
+        "status": "PASS",
+        "browser": "158.0.8127.37",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\goal_plan.png"
+      },
+      {
+        "component": "source_search",
+        "status": "PASS",
+        "selected": 3,
+        "query_url": "http://127.0.0.1:8766/research/api?search_query=%28all%3A%22cnn%22+OR+all%3A%22convolutional+neural+network%22+OR+all%3A%22convolutional+network%22%29+AND+%28all%3A%22image%22%29+AND+%28all%3A%22classification%22%29+AND+submittedDate%3A%5B202511250000+TO+202611252359%5D&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "cached": true
+      },
+      {
+        "component": "browser_abstracts",
+        "status": "PASS",
+        "verified": 3,
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\abstracts.png"
+      },
+      {
+        "component": "no_download_before_approval",
+        "status": "PASS"
+      },
+      {
+        "component": "approved_fixture_pdf_1",
+        "status": "PASS",
+        "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\75fc1f62_TEST.001.pdf",
+        "pdf": {
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        }
+      },
+      {
+        "component": "approved_fixture_pdf_2",
+        "status": "PASS",
+        "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\8c0f65da_TEST.002.pdf",
+        "pdf": {
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        }
+      },
+      {
+        "component": "approved_fixture_pdf_3",
+        "status": "PASS",
+        "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\b5c22ba6_TEST.003.pdf",
+        "pdf": {
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        }
+      },
+      {
+        "component": "complete_local_workflow",
+        "status": "PASS",
+        "summary": {
+          "requested": 3,
+          "selected": 3,
+          "abstracts_verified": 3,
+          "approved": 3,
+          "downloaded_verified": 3,
+          "pending": 0
+        },
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\completed.png"
+      },
+      {
+        "component": "csv_export",
+        "status": "PASS",
+        "rows": 3,
+        "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\sample_output\\collection.csv",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\csv_table.png"
+      },
+      {
+        "component": "existing_simple_command",
+        "status": "PASS",
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T060649_6ec673aa\\trace.jsonl",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\local_chrome_verified\\screenshots\\simple_scroll.png"
+      }
+    ],
+    "console_errors": [],
+    "failed_requests": [],
+    "scope": "Actual Streamlit UI in isolated installed Chrome; no external PDF approvals"
+  },
+  "live_arxiv_before_confirmation": {
+    "mode": "live_arxiv",
+    "checks": [
+      {
+        "component": "goal_and_plan",
+        "status": "PASS",
+        "browser": "158.0.8127.37",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\goal_plan.png"
+      },
+      {
+        "component": "source_search",
+        "status": "PASS",
+        "selected": 3,
+        "query_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22cnn%22+OR+all%3A%22convolutional+neural+network%22+OR+all%3A%22convolutional+network%22%29+AND+%28all%3A%22image%22%29+AND+%28all%3A%22classification%22%29+AND+submittedDate%3A%5B202511250000+TO+202611252359%5D&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "cached": true
+      },
+      {
+        "component": "browser_abstracts",
+        "status": "PASS",
+        "verified": 3,
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\abstracts.png"
+      },
+      {
+        "component": "no_download_before_approval",
+        "status": "PASS"
+      },
+      {
+        "component": "external_pdf_approval",
+        "status": "PARTIAL",
+        "reason": "Not approved: no external PDF confirmation was supplied or clicked.",
+        "pending": 3
+      },
+      {
+        "component": "csv_export",
+        "status": "PASS",
+        "rows": 3,
+        "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\sample_output\\collection.csv",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\csv_table.png"
+      }
+    ],
+    "console_errors": [],
+    "failed_requests": [],
+    "scope": "Actual Streamlit UI in isolated installed Chrome; no external PDF approvals"
+  },
+  "live_after_explicit_confirmation": {
+    "status": "SUCCESS",
+    "summary": {
+      "requested": 3,
+      "selected": 3,
+      "abstracts_verified": 3,
+      "approved": 3,
+      "downloaded_verified": 3,
+      "pending": 0
+    },
+    "verified_pdfs": [
+      {
+        "arxiv_id": "2611.29944v1",
+        "title": "KGLP-Net: Kalman-Reliable Global--Local Learning With Group Fisher Pruning for Hyperspectral Image Classification",
+        "authors": [
+          "Wenshuai Deng",
+          "Wen Xie",
+          "Abdel Hamid Soliman",
+          "Qianzheng Zhao"
+        ],
+        "published_date": "2026-11-23",
+        "abstract_url": "https://arxiv.org/abs/2611.29944v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.29944v1",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33\\f0dec0e0_2611.29944v1.pdf",
+        "sha256": "4e992d569cfe86fe3d2e611fb43bb81167247145f42e913145ada018ccb4af74",
+        "bytes": 5808459,
+        "pages": 16,
+        "valid_pdf": true
+      },
+      {
+        "arxiv_id": "2611.30593v1",
+        "title": "Advancements in Diabetic Retinopathy Classification Using Novel Multi-Stacked U-Net Architectures",
+        "authors": [
+          "Ameya Uppina",
+          "S Navaneetha Krishnan",
+          "Talluri Krishna Sai Teja",
+          "Joe Dhanith P R"
+        ],
+        "published_date": "2026-11-23",
+        "abstract_url": "https://arxiv.org/abs/2611.30593v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.30593v1",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33\\3379b853_2611.30593v1.pdf",
+        "sha256": "9f7315d8b95b21de5010726bb6362b4cb16dc427d07d4a0353822d93c1c23f5a",
+        "bytes": 2138940,
+        "pages": 23,
+        "valid_pdf": true
+      },
+      {
+        "arxiv_id": "2611.29993v2",
+        "title": "One Size Doesn't Fit All: Input Adaptive Class Activation Mapping for Improved Visual Explanations",
+        "authors": [
+          "Ayesha Sahar",
+          "Tahir Mustafa Madni",
+          "Tehseen Zia",
+          "David Windridge",
+          "Uzair Iqbal Janjua",
+          "Waleed Umar"
+        ],
+        "published_date": "2026-11-23",
+        "abstract_url": "https://arxiv.org/abs/2611.29993v2",
+        "pdf_url": "https://arxiv.org/pdf/2611.29993v2",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33\\5a3e92a5_2611.29993v2.pdf",
+        "sha256": "3abd6490adcde6649a27e014e532bbdd299ad224dc9ce84134972ba595519abc",
+        "bytes": 14468097,
+        "pages": 19,
+        "valid_pdf": true
+      }
+    ],
+    "confirmation": {
+      "decision": "Approve these three PDFs",
+      "source": "explicit user confirmation in this chat",
+      "approved_urls": [
+        "https://arxiv.org/pdf/2611.29944v1",
+        "https://arxiv.org/pdf/2611.30593v1",
+        "https://arxiv.org/pdf/2611.29993v2"
+      ],
+      "approved_folder": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33"
+    },
+    "source": "existing sequential Playwright download worker, explicitly approved in chat"
+  },
+  "completed_live_chrome_view": {
+    "status": "PASS",
+    "url": "http://127.0.0.1:8502/?collection=5bbe52b7f186464c844ce1e4243a2e33",
+    "browser": {
+      "channel": "chrome",
+      "version": "158.0.8127.37",
+      "isolated": true
+    },
+    "actual_source": "arxiv",
+    "verified_files": 3,
+    "csv_rows": 3,
+    "no_worker_or_pdf_on_rerender": true,
+    "page_errors": [],
+    "approval_source": "explicit user confirmation in chat; not claimed as live UI approvals",
+    "screenshots": [
+      "completed_live_goal.png",
+      "completed_live_table.png"
+    ]
+  },
+  "targeted_tests": {
+    "targeted_verified": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "57",
+      "time": "22.039",
+      "timestamp": "2026-11-25T11:40:18.452767+05:30",
+      "hostname": "Nithesh"
+    },
+    "approval_provenance": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "6",
+      "time": "10.431",
+      "timestamp": "2026-11-25T11:42:52.569807+05:30",
+      "hostname": "Nithesh"
+    },
+    "ui_final": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "2",
+      "time": "4.529",
+      "timestamp": "2026-11-25T11:43:52.237935+05:30",
+      "hostname": "Nithesh"
+    }
+  },
+  "model_integrity": {
+    "artifacts/phase2/bilstm_s2/best.pt": {
+      "before": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "after": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665"
+    },
+    "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt": {
+      "before": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117",
+      "after": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117"
+    }
+  },
+  "scope": "Local fiction is separate from live arXiv. Chat approvals are not claimed as live UI clicks. No original dataset test evaluation or new training."
+}

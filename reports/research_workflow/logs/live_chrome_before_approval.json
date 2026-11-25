@@ -1,0 +1,44 @@
+{
+  "mode": "live_arxiv",
+  "checks": [
+    {
+      "component": "goal_and_plan",
+      "status": "PASS",
+      "browser": "158.0.8127.37",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\goal_plan.png"
+    },
+    {
+      "component": "source_search",
+      "status": "PASS",
+      "selected": 3,
+      "query_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22cnn%22+OR+all%3A%22convolutional+neural+network%22+OR+all%3A%22convolutional+network%22%29+AND+%28all%3A%22image%22%29+AND+%28all%3A%22classification%22%29+AND+submittedDate%3A%5B202511250000+TO+202611252359%5D&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+      "cached": true
+    },
+    {
+      "component": "browser_abstracts",
+      "status": "PASS",
+      "verified": 3,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\abstracts.png"
+    },
+    {
+      "component": "no_download_before_approval",
+      "status": "PASS"
+    },
+    {
+      "component": "external_pdf_approval",
+      "status": "PARTIAL",
+      "reason": "Not approved: no external PDF confirmation was supplied or clicked.",
+      "pending": 3
+    },
+    {
+      "component": "csv_export",
+      "status": "PASS",
+      "rows": 3,
+      "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\sample_output\\collection.csv",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\research_workflow\\runs\\live_chrome_verified\\screenshots\\csv_table.png"
+    }
+  ],
+  "console_errors": [],
+  "failed_requests": [],
+  "scope": "Actual Streamlit UI in isolated installed Chrome; no external PDF approvals"
+}

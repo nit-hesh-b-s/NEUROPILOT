@@ -245,7 +245,7 @@ class AgentExecutor:
         screenshots=[]
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch(headless=self.headless,channel='chrome' if self.browser_channel=='chrome' else None)
+                browser=self._launch_browser(p)
                 self.browser_info={'channel':self.browser_channel or 'chromium','version':browser.version}
                 # Unexpected navigation downloads are disabled; approved PDFs use the scoped request path.
                 context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900})
@@ -327,8 +327,8 @@ class AgentExecutor:
         trace.emit('finished',result=result)
         return result
 
-    def approve_pending(self,pending,on_event=None):
-        # Reached only from an actual UI confirmation action.
+    def approve_pending(self,pending,on_event=None,confirmation_source='explicit UI action'):
+        # Confirmation is required from the UI or an explicitly recorded user decision.
         from playwright.sync_api import sync_playwright
         os.environ['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.tools/browsers')
         started=time.perf_counter()
@@ -338,10 +338,10 @@ class AgentExecutor:
                      'phase_elapsed_seconds':time.perf_counter()-started,**fields}
                 with Path(pending['trace_path']).open('a',encoding='utf-8') as stream:
                     stream.write(json.dumps(row,default=str)+'\n')
-        append('download_confirmed',confirmation='explicit UI action',url=pending['url'],folder=str(self.folder))
+        append('download_confirmed',confirmation=confirmation_source,url=pending['url'],folder=str(self.folder))
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch(headless=self.headless,channel='chrome' if self.browser_channel=='chrome' else None)
+                browser=self._launch_browser(p)
                 self.browser_info={'channel':self.browser_channel or 'chromium','version':browser.version}
                 context=browser.new_context(accept_downloads=False)
                 result=self._download(context,pending,{'confirmed':True,'url':pending['url'],'folder':str(self.folder)})
@@ -352,3 +352,47 @@ class AgentExecutor:
         except Exception as exc:
             append('download_failed',error=type(exc).__name__+': '+str(exc))
             raise
+
+    def _launch_browser(self,p):
+        return p.chromium.launch(headless=self.headless,channel='chrome' if self.browser_channel=='chrome' else None)
+
+    def verify_research_abstract(self,paper,directory):
+        """Navigate for real; API metadata alone is not browser verification."""
+        from .research_sources.arxiv_source import base_id
+        directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+        command='Open '+paper['abstract_url'];raw=self.nlu.predict(command)
+        result={'status':'failed','command':command,'raw_bilstm':raw,'expected_url':paper['abstract_url'],'grounding_method':'direct_navigation'}
+        started=time.perf_counter()
+        try:
+            plan=make_plan(command,raw);result['plan']=plan
+            if len(plan['steps'])!=1 or plan['steps'][0]!={'action':'navigate','url':paper['abstract_url']}:
+                raise ValueError('NLU/planner did not validate the generated abstract navigation')
+            os.environ['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.tools/browsers')
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                browser=self._launch_browser(p)
+                try:
+                    context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900});page=context.new_page()
+                    response=page.goto(safe_url(paper['abstract_url']),wait_until='domcontentloaded',timeout=20000)
+                    result.update(visited_url=page.url,http_status=response.status if response else None,
+                                  browser={'channel':self.browser_channel or 'chromium','version':browser.version,'headless':self.headless})
+                    if not response or response.status>=400:raise ValueError('Abstract page HTTP '+str(result['http_status']))
+                    expected=urlparse(paper['abstract_url']);actual=urlparse(page.url)
+                    ident=actual.path.split('/abs/')[-1] if '/abs/' in actual.path else ''
+                    if actual.netloc!=expected.netloc or base_id(ident)!=base_id(paper['arxiv_id']):
+                        raise ValueError('Loaded abstract URL does not match selected paper ID')
+                    meta=page.locator('meta[name="citation_arxiv_id"]').first
+                    meta_id=(meta.get_attribute('content') or '').replace('arXiv:','') if meta.count() else ''
+                    if meta_id and base_id(meta_id)!=base_id(paper['arxiv_id']):raise ValueError('Abstract page citation ID differs from metadata')
+                    page.locator('h1').first.wait_for(timeout=10000)
+                    norm=lambda t:' '.join(re.findall(r'\w+',t.casefold()))
+                    heading=next((h for h in page.locator('h1').all_inner_texts() if norm(paper['title']) in norm(h)),None)
+                    if heading is None:raise ValueError('Abstract page title differs from source metadata')
+                    abstract=page.locator('blockquote.abstract,blockquote,[data-abstract]').first.inner_text(timeout=10000)
+                    if len(abstract.strip())<20:raise ValueError('No readable abstract on actual page')
+                    shot=directory/'abstract.png';page.screenshot(path=str(shot))
+                    result.update(status='verified',verified_id=paper['arxiv_id'],page_title=heading,screenshot_path=str(shot))
+                finally:browser.close()
+        except Exception as exc:result['error']=type(exc).__name__+': '+str(exc)
+        result['elapsed_seconds']=time.perf_counter()-started
+        return result

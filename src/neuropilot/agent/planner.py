@@ -46,6 +46,12 @@ def validate_plan(plan):
 
 
 def make_plan(command, prediction, current_url=None):
+    from .goal_parser import parse_goal
+    routing=parse_goal(command)
+    if routing['kind']=='research_collection':
+        raise ClarificationNeeded('This is a research collection goal. Use the Research Collection plan rather than a single download action.')
+    if routing['kind']=='clarification_required':
+        raise ClarificationNeeded(routing['reason'])
     intent=prediction['intent']
     if not prediction.get('accepted') or intent=='OUT_OF_SCOPE' or intent not in SUPPORTED:
         raise UnsupportedInstruction(

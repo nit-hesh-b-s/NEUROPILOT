@@ -1,0 +1,10 @@
+{
+  "decision": "Approve these three PDFs",
+  "source": "explicit user confirmation in this chat",
+  "approved_urls": [
+    "https://arxiv.org/pdf/2611.29944v1",
+    "https://arxiv.org/pdf/2611.30593v1",
+    "https://arxiv.org/pdf/2611.29993v2"
+  ],
+  "approved_folder": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5bbe52b7f186464c844ce1e4243a2e33"
+}

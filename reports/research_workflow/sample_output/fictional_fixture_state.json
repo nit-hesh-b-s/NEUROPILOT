@@ -1,0 +1,580 @@
+{
+  "id": "8f6e47e993b845c58518210b33169b1c",
+  "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\state.json",
+  "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\events\\20261125T060624_82a0e4d8\\trace.jsonl",
+  "original_instruction": "Find three research papers about CNN-based image classification published recently, open their abstracts, download the available PDFs, and give me a list of the downloaded papers.",
+  "goal": {
+    "workflow_type": "research_collection",
+    "topic": "CNN-based image classification",
+    "requested_count": 3,
+    "source": "arxiv",
+    "date_constraint": {
+      "type": "relative",
+      "value": "recently",
+      "months": 12,
+      "default_used": true
+    },
+    "date_range": {
+      "start": "2025-11-25",
+      "end": "2026-11-25",
+      "anchored_today": "2026-11-25"
+    },
+    "sort_order": "newest",
+    "open_abstracts": true,
+    "download_pdfs": true,
+    "generate_report": true
+  },
+  "plan": {
+    "id": "8f6e47e993b845c58518210b33169b1c",
+    "workflow_type": "research_collection",
+    "command": "Find three research papers about CNN-based image classification published recently, open their abstracts, download the available PDFs, and give me a list of the downloaded papers.",
+    "goal": {
+      "workflow_type": "research_collection",
+      "topic": "CNN-based image classification",
+      "requested_count": 3,
+      "source": "arxiv",
+      "date_constraint": {
+        "type": "relative",
+        "value": "recently",
+        "months": 12,
+        "default_used": true
+      },
+      "date_range": {
+        "start": "2025-11-25",
+        "end": "2026-11-25",
+        "anchored_today": "2026-11-25"
+      },
+      "sort_order": "newest",
+      "open_abstracts": true,
+      "download_pdfs": true,
+      "generate_report": true
+    },
+    "planner": "deterministic bounded research workflow",
+    "stages": [
+      {
+        "name": "search_metadata",
+        "state": "completed"
+      },
+      {
+        "name": "filter_rank_select",
+        "state": "completed"
+      },
+      {
+        "name": "open_verify_abstracts",
+        "state": "completed"
+      },
+      {
+        "name": "show_exact_pdf_targets",
+        "state": "completed"
+      },
+      {
+        "name": "await_per_paper_approval",
+        "state": "completed"
+      },
+      {
+        "name": "download_verify_approved",
+        "state": "completed"
+      },
+      {
+        "name": "export_collection_report",
+        "state": "completed"
+      }
+    ]
+  },
+  "papers": [
+    {
+      "arxiv_id": "TEST.001",
+      "title": "FICTIONAL LOCAL TEST PAPER 1: CNN-based image classification experiment",
+      "authors": [
+        "Fictional Test Author 1"
+      ],
+      "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+      "published_date": "2026-11-23",
+      "updated_date": "2026-11-23",
+      "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.001",
+      "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.001.pdf",
+      "source": "LOCAL FICTIONAL TEST FIXTURE",
+      "relevance_score": 6,
+      "matched_term_groups": [
+        [
+          "cnn",
+          "convolutional neural network",
+          "convolutional network"
+        ],
+        [
+          "image"
+        ],
+        [
+          "classification"
+        ]
+      ],
+      "approval_status": "approved",
+      "download_status": "verified",
+      "abstract_verification": {
+        "status": "verified",
+        "command": "Open http://127.0.0.1:8766/research/abs/TEST.001",
+        "raw_bilstm": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9236180186271667
+            },
+            {
+              "type": "URL",
+              "text": "8766/research/abs/",
+              "start": 22,
+              "end": 40,
+              "confidence": 0.9199844002723694
+            }
+          ],
+          "confidence": 0.9486292600631714,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:8766/research/abs/TEST.001",
+          "original_input": "Open http://127.0.0.1:8766/research/abs/TEST.001",
+          "elapsed_seconds": 0.003397200009203516
+        },
+        "expected_url": "http://127.0.0.1:8766/research/abs/TEST.001",
+        "grounding_method": "direct_navigation",
+        "plan": {
+          "id": "24f87e23091b",
+          "command": "Open http://127.0.0.1:8766/research/abs/TEST.001",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:8766/research/abs/TEST.001"
+            }
+          ]
+        },
+        "visited_url": "http://127.0.0.1:8766/research/abs/TEST.001",
+        "http_status": 200,
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.37",
+          "headless": true
+        },
+        "verified_id": "TEST.001",
+        "page_title": "FICTIONAL LOCAL TEST PAPER 1: CNN-based image classification experiment",
+        "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\paper_1\\abstract.png",
+        "elapsed_seconds": 1.6082989999995334
+      },
+      "download": {
+        "status": "success",
+        "grounding_method": "source_metadata",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\75fc1f62_TEST.001.pdf",
+        "download_transport": "playwright_context_request",
+        "postcondition": {
+          "name": "Approved, nonempty, valid PDF exists",
+          "passed": true,
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        },
+        "url": "http://127.0.0.1:8766/research/pdf/TEST.001.pdf",
+        "overlay_path": null,
+        "elapsed_seconds": 0.9356166000070516,
+        "sha256": "a3cd1fd1fdad5a38b4ea1366031a1b34dba114a0814e65121285f54ae7c7a673"
+      },
+      "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\75fc1f62_TEST.001.pdf"
+    },
+    {
+      "arxiv_id": "TEST.002",
+      "title": "FICTIONAL LOCAL TEST PAPER 2: CNN-based image classification experiment",
+      "authors": [
+        "Fictional Test Author 2"
+      ],
+      "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+      "published_date": "2026-11-20",
+      "updated_date": "2026-11-20",
+      "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.002",
+      "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.002.pdf",
+      "source": "LOCAL FICTIONAL TEST FIXTURE",
+      "relevance_score": 6,
+      "matched_term_groups": [
+        [
+          "cnn",
+          "convolutional neural network",
+          "convolutional network"
+        ],
+        [
+          "image"
+        ],
+        [
+          "classification"
+        ]
+      ],
+      "approval_status": "approved",
+      "download_status": "verified",
+      "abstract_verification": {
+        "status": "verified",
+        "command": "Open http://127.0.0.1:8766/research/abs/TEST.002",
+        "raw_bilstm": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9236180186271667
+            },
+            {
+              "type": "URL",
+              "text": "8766/research/abs/",
+              "start": 22,
+              "end": 40,
+              "confidence": 0.9199844002723694
+            }
+          ],
+          "confidence": 0.9486292600631714,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:8766/research/abs/TEST.002",
+          "original_input": "Open http://127.0.0.1:8766/research/abs/TEST.002",
+          "elapsed_seconds": 0.004732600005809218
+        },
+        "expected_url": "http://127.0.0.1:8766/research/abs/TEST.002",
+        "grounding_method": "direct_navigation",
+        "plan": {
+          "id": "fd8cee6c5e21",
+          "command": "Open http://127.0.0.1:8766/research/abs/TEST.002",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:8766/research/abs/TEST.002"
+            }
+          ]
+        },
+        "visited_url": "http://127.0.0.1:8766/research/abs/TEST.002",
+        "http_status": 200,
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.37",
+          "headless": true
+        },
+        "verified_id": "TEST.002",
+        "page_title": "FICTIONAL LOCAL TEST PAPER 2: CNN-based image classification experiment",
+        "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\paper_2\\abstract.png",
+        "elapsed_seconds": 1.5626866000093287
+      },
+      "download": {
+        "status": "success",
+        "grounding_method": "source_metadata",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\8c0f65da_TEST.002.pdf",
+        "download_transport": "playwright_context_request",
+        "postcondition": {
+          "name": "Approved, nonempty, valid PDF exists",
+          "passed": true,
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        },
+        "url": "http://127.0.0.1:8766/research/pdf/TEST.002.pdf",
+        "overlay_path": null,
+        "elapsed_seconds": 0.9100384999910602,
+        "sha256": "a3cd1fd1fdad5a38b4ea1366031a1b34dba114a0814e65121285f54ae7c7a673"
+      },
+      "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\8c0f65da_TEST.002.pdf"
+    },
+    {
+      "arxiv_id": "TEST.003",
+      "title": "FICTIONAL LOCAL TEST PAPER 3: CNN-based image classification experiment",
+      "authors": [
+        "Fictional Test Author 3"
+      ],
+      "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+      "published_date": "2026-11-15",
+      "updated_date": "2026-11-15",
+      "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.003",
+      "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.003.pdf",
+      "source": "LOCAL FICTIONAL TEST FIXTURE",
+      "relevance_score": 6,
+      "matched_term_groups": [
+        [
+          "cnn",
+          "convolutional neural network",
+          "convolutional network"
+        ],
+        [
+          "image"
+        ],
+        [
+          "classification"
+        ]
+      ],
+      "approval_status": "approved",
+      "download_status": "verified",
+      "abstract_verification": {
+        "status": "verified",
+        "command": "Open http://127.0.0.1:8766/research/abs/TEST.003",
+        "raw_bilstm": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9236180186271667
+            },
+            {
+              "type": "URL",
+              "text": "8766/research/abs/",
+              "start": 22,
+              "end": 40,
+              "confidence": 0.9199844002723694
+            }
+          ],
+          "confidence": 0.9486292600631714,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:8766/research/abs/TEST.003",
+          "original_input": "Open http://127.0.0.1:8766/research/abs/TEST.003",
+          "elapsed_seconds": 0.003645800010417588
+        },
+        "expected_url": "http://127.0.0.1:8766/research/abs/TEST.003",
+        "grounding_method": "direct_navigation",
+        "plan": {
+          "id": "6fe9e6fd76da",
+          "command": "Open http://127.0.0.1:8766/research/abs/TEST.003",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:8766/research/abs/TEST.003"
+            }
+          ]
+        },
+        "visited_url": "http://127.0.0.1:8766/research/abs/TEST.003",
+        "http_status": 200,
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.37",
+          "headless": true
+        },
+        "verified_id": "TEST.003",
+        "page_title": "FICTIONAL LOCAL TEST PAPER 3: CNN-based image classification experiment",
+        "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\paper_3\\abstract.png",
+        "elapsed_seconds": 1.5649604000063846
+      },
+      "download": {
+        "status": "success",
+        "grounding_method": "source_metadata",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\b5c22ba6_TEST.003.pdf",
+        "download_transport": "playwright_context_request",
+        "postcondition": {
+          "name": "Approved, nonempty, valid PDF exists",
+          "passed": true,
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        },
+        "url": "http://127.0.0.1:8766/research/pdf/TEST.003.pdf",
+        "overlay_path": null,
+        "elapsed_seconds": 0.9008869000099367,
+        "sha256": "a3cd1fd1fdad5a38b4ea1366031a1b34dba114a0814e65121285f54ae7c7a673"
+      },
+      "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\8f6e47e993b845c58518210b33169b1c\\b5c22ba6_TEST.003.pdf"
+    }
+  ],
+  "status": "SUCCESS",
+  "source": "LOCAL FICTIONAL TEST FIXTURE",
+  "browser_channel": "chrome",
+  "headless": true,
+  "_started": 87334.4731465,
+  "updated_at": "2026-11-25T06:06:44.092470+00:00",
+  "reports": {
+    "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\collection.csv",
+    "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\collection.json",
+    "md": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\8f6e47e993b845c58518210b33169b1c\\collection.md"
+  },
+  "source_result": {
+    "source": "LOCAL FICTIONAL TEST FIXTURE",
+    "query_url": "http://127.0.0.1:8766/research/api?search_query=%28all%3A%22cnn%22+OR+all%3A%22convolutional+neural+network%22+OR+all%3A%22convolutional+network%22%29+AND+%28all%3A%22image%22%29+AND+%28all%3A%22classification%22%29+AND+submittedDate%3A%5B202511250000+TO+202611252359%5D&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+    "cached": true,
+    "retrieved_count": 9,
+    "candidates": [
+      {
+        "arxiv_id": "TEST.001",
+        "title": "FICTIONAL LOCAL TEST PAPER 1: CNN-based image classification experiment",
+        "authors": [
+          "Fictional Test Author 1"
+        ],
+        "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+        "published_date": "2026-11-23",
+        "updated_date": "2026-11-23",
+        "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.001",
+        "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.001.pdf",
+        "source": "LOCAL FICTIONAL TEST FIXTURE",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ]
+      },
+      {
+        "arxiv_id": "TEST.002",
+        "title": "FICTIONAL LOCAL TEST PAPER 2: CNN-based image classification experiment",
+        "authors": [
+          "Fictional Test Author 2"
+        ],
+        "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+        "published_date": "2026-11-20",
+        "updated_date": "2026-11-20",
+        "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.002",
+        "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.002.pdf",
+        "source": "LOCAL FICTIONAL TEST FIXTURE",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ]
+      },
+      {
+        "arxiv_id": "TEST.003",
+        "title": "FICTIONAL LOCAL TEST PAPER 3: CNN-based image classification experiment",
+        "authors": [
+          "Fictional Test Author 3"
+        ],
+        "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+        "published_date": "2026-11-15",
+        "updated_date": "2026-11-15",
+        "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.003",
+        "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.003.pdf",
+        "source": "LOCAL FICTIONAL TEST FIXTURE",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ]
+      },
+      {
+        "arxiv_id": "TEST.004",
+        "title": "FICTIONAL LOCAL TEST PAPER 4: CNN-based image classification experiment",
+        "authors": [
+          "Fictional Test Author 4"
+        ],
+        "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+        "published_date": "2026-11-05",
+        "updated_date": "2026-11-05",
+        "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.004",
+        "pdf_url": null,
+        "source": "LOCAL FICTIONAL TEST FIXTURE",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ]
+      },
+      {
+        "arxiv_id": "TEST.005",
+        "title": "FICTIONAL LOCAL TEST PAPER 5: CNN-based image classification experiment",
+        "authors": [
+          "Fictional Test Author 5"
+        ],
+        "abstract": "FICTIONAL LOCAL TEST PAPER. Synthetic CNN convolutional neural network image classification data for software tests only.",
+        "published_date": "2026-10-31",
+        "updated_date": "2026-10-31",
+        "abstract_url": "http://127.0.0.1:8766/research/abs/TEST.005",
+        "pdf_url": "http://127.0.0.1:8766/research/pdf/TEST.005.pdf",
+        "source": "LOCAL FICTIONAL TEST FIXTURE",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "id": "TEST.006",
+        "reason": "Not all explicit topic term groups matched"
+      },
+      {
+        "id": "TEST.007",
+        "reason": "Initial submission date outside displayed window"
+      },
+      {
+        "id": "TEST.008",
+        "reason": "Not all explicit topic term groups matched"
+      },
+      {
+        "id": "TEST.009",
+        "reason": "Not all explicit topic term groups matched"
+      }
+    ],
+    "ranking": "All explicit topic term groups must match title/abstract. Title match=2, abstract-only=1; initial submission date first.",
+    "date_semantics": "published_date is the initial arXiv submission date, not journal publication."
+  },
+  "summary": {
+    "requested": 3,
+    "selected": 3,
+    "abstracts_verified": 3,
+    "approved": 3,
+    "downloaded_verified": 3,
+    "pending": 0
+  }
+}

@@ -2,3 +2,4 @@
 *.pdf binary
 reports/final_chrome_verification/logs/* -text -whitespace
 reports/emergency_debug/logs/* -text -whitespace
+reports/research_workflow/logs/* -text -whitespace

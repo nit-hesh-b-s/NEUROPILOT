@@ -13,6 +13,9 @@ import uuid
 import time
 from neuropilot.agent.voice import SpeechRecognizer,SpeechError,audio_digest,submission_key
 from neuropilot.agent.trace import Trace
+from neuropilot.agent.goal_parser import parse_goal
+from neuropilot.agent.research_planner import make_research_plan
+from neuropilot.agent.research_ui import render_research
 
 st.set_page_config(page_title='NeuroPilot agent demo',layout='wide')
 st.title('NeuroPilot — minimal browser agent')
@@ -32,6 +35,16 @@ def get_speech():
 def prepare_command(command,source,current_url,start_url,mode,forced,visible,channel):
     started=time.perf_counter()
     prediction=get_nlu().predict(command)
+    routing=parse_goal(command,recent_months=st.session_state.get('research_recent_months',12))
+    if routing['kind']=='research_collection':
+        st.session_state['research_prepared']={'id':uuid.uuid4().hex,'command':command,'prediction':prediction,
+            'plan':make_research_plan(command,routing['goal']),'source':st.session_state.get('research_source','arXiv (live)'),
+            'recent_months':st.session_state.get('research_recent_months',12),'channel':channel,'visible':visible}
+        st.session_state.pop('prepared',None)
+        st.session_state.pop('result',None)
+        st.session_state.pop('research_result',None)
+        return False
+    st.session_state.pop('research_prepared',None)
     try:
         plan=make_plan(command,prediction,current_url)
     except (ClarificationNeeded,UnsupportedInstruction,ValueError) as exc:
@@ -129,6 +142,11 @@ with demo:
         st.write('Approved download folder')
         st.code(str(APPROVED_DOWNLOAD_ROOT))
         st.caption('PDF requests require a separate confirmation button after the exact URL is known.')
+        st.subheader('Research settings')
+        recent_months=st.number_input('Recent window (months)',min_value=1,max_value=60,value=12,step=1,key='research_recent_months')
+        research_source=st.selectbox('Research metadata source',['arXiv (live)','Local research fixture (fictional test data)'],key='research_source')
+        st.caption('Recent is anchored to today at preview. arXiv dates are initial submissions. Local fixture records are fictional.')
+
     instruction=st.text_area('Instruction',placeholder='Search for graph neural networks on arxiv.org',height=90)
     if st.session_state.get('history_origin')!=start_url:
         st.session_state['history_origin']=start_url
@@ -137,7 +155,7 @@ with demo:
     history=st.session_state.get('page_history',[start_url])
     current_url=history[-1]
     st.caption('Current page: '+current_url)
-    pending_now=bool(st.session_state.get('result',{}).get('pending_download'))
+    pending_now=bool(st.session_state.get('result',{}).get('pending_download')) or st.session_state.get('research_result',{}).get('status')=='AWAITING_APPROVAL'
     execute_voice=False
     if st.button('Preview prediction and plan',type='primary',disabled=pending_now):
         prepare_command(instruction,'typed',current_url,start_url,mode,forced,visible,channel)
@@ -254,6 +272,7 @@ with demo:
                     st.rerun()
                 except Exception as exc:
                     st.error(type(exc).__name__+': '+str(exc))
+    render_research(browser_worker,channel,visible,research_source,recent_months)
 with metrics:
     st.subheader('Real reports from artifacts')
     choices=list((ROOT/'artifacts/agent_benchmarks').glob('*/report.json')) if (ROOT/'artifacts/agent_benchmarks').exists() else []
