@@ -13,7 +13,18 @@ def main():
     args=p.parse_args()
     request=json.loads(args.request.read_text(encoding='utf-8'))
     action=request.get('action','run')
-    if action in ['research_start','research_decide']:
+    if action in ['discovery_start','discovery_decide','discovery_finish']:
+        from neuropilot.agent.discovery_runner import start,decide,finish
+        event=lambda row:print(json.dumps(row,default=str),flush=True)
+        if action=='discovery_start':
+            result=start(request['goal'],NLU(),channel=request.get('browser_channel','chrome'),headless=request.get('headless',True),
+                mode=request.get('mode','hybrid'),forced=request.get('dom_disabled',False),on_event=event)
+        elif action=='discovery_decide':
+            result=decide(request['state_path'],request['file_id'],request['url'],request['destination'],
+                request['approved'],user_confirmed=request.get('user_confirmed',False),
+                confirmation_source=request.get('confirmation_source','explicit UI action'),on_event=event)
+        else:result=finish(request['state_path'])
+    elif action in ['research_start','research_decide']:
         from neuropilot.agent.research_runner import start_collection,decide_pdf
         event=lambda row:print(json.dumps(row,default=str),flush=True)
         if action=='research_start':

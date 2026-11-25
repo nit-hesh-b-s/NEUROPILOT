@@ -16,6 +16,9 @@ from neuropilot.agent.trace import Trace
 from neuropilot.agent.goal_parser import parse_goal
 from neuropilot.agent.research_planner import make_research_plan
 from neuropilot.agent.research_ui import render_research,action_text,progress_text
+from neuropilot.agent.discovery_parser import parse_discovery
+from neuropilot.agent.discovery_runner import make_plan as make_discovery_plan
+from neuropilot.agent.discovery_ui import render_discovery
 
 st.set_page_config(page_title='NeuroPilot agent demo',layout='wide')
 st.title('NeuroPilot — minimal browser agent')
@@ -32,6 +35,12 @@ def get_speech():
     return SpeechRecognizer()
 
 
+def discovery_settings(start_url,mode,forced,visible,channel):
+    return {'start_url':start_url,'mode':mode,'forced':forced,'visible':visible,'channel':channel,
+        'results':st.session_state.get('search_result_limit',5),'pages':st.session_state.get('search_page_limit',8),
+        'max_mib':st.session_state.get('search_file_limit',50),'fallback':st.session_state.get('search_fallback',True)}
+
+
 def prepare_command(command,source,current_url,start_url,mode,forced,visible,channel):
     started=time.perf_counter()
     prediction=get_nlu().predict(command)
@@ -40,12 +49,26 @@ def prepare_command(command,source,current_url,start_url,mode,forced,visible,cha
         st.session_state['research_prepared']={'id':uuid.uuid4().hex,'command':command,'prediction':prediction,
             'plan':make_research_plan(command,routing['goal']),'source':st.session_state.get('research_source','arXiv (live)'),
             'recent_months':st.session_state.get('research_recent_months',12),'channel':channel,'visible':visible}
+        st.session_state.pop('discovery_prepared',None)
+        st.session_state.pop('discovery_result',None)
         st.session_state.pop('prepared',None)
         st.session_state.pop('result',None)
         st.session_state.pop('research_result',None)
         return False
     st.session_state.pop('research_prepared',None)
     try:
+        search_goal=parse_discovery(command,start_url,
+            default_count=st.session_state.get('search_result_limit',5),
+            inspect_pages=st.session_state.get('search_page_limit',8),
+            max_mib=st.session_state.get('search_file_limit',50),
+            allow_fallback=st.session_state.get('search_fallback',True)) if routing['kind']=='simple' else None
+        if search_goal:
+            settings=discovery_settings(start_url,mode,forced,visible,channel)
+            st.session_state['discovery_prepared']={'id':uuid.uuid4().hex,'goal':search_goal,'plan':make_discovery_plan(search_goal),
+                'prediction':prediction,'channel':channel,'visible':visible,'mode':mode,'forced':forced,'settings':settings,'input_source':source}
+            for key in ['prepared','result','discovery_result']:st.session_state.pop(key,None)
+            return False
+        st.session_state.pop('discovery_prepared',None)
         plan=make_plan(command,prediction,current_url)
     except (ClarificationNeeded,UnsupportedInstruction,ValueError) as exc:
         trace=Trace(ROOT/'artifacts/agent_runs')
@@ -151,6 +174,14 @@ with demo:
         recent_months=st.number_input('Recent window (months)',min_value=1,max_value=60,value=12,step=1,key='research_recent_months')
         research_source=st.selectbox('Research metadata source',['arXiv (live)','Local research fixture (fictional test data)'],key='research_source')
         st.caption('Recent is anchored to today at preview. arXiv dates are initial submissions. Local fixture records are fictional.')
+        st.caption('The research source applies to paper collections. Other search requests use the Starting page URL.')
+        with st.expander('Search and download settings'):
+            st.number_input('Maximum search results',min_value=1,max_value=10,value=5,step=1,key='search_result_limit')
+            st.number_input('Maximum pages to inspect',min_value=1,max_value=10,value=8,step=1,key='search_page_limit')
+            st.number_input('Maximum file size (MiB)',min_value=1,max_value=1024,value=50,step=1,key='search_file_limit')
+            st.checkbox('Allow another source if the starting source is blocked',value=True,key='search_fallback')
+            st.caption('Fallback sources are disclosed. Account restrictions and human-verification checks are never bypassed.')
+
 
     instruction=st.text_area('Instruction',placeholder='Search for graph neural networks on arxiv.org',height=90)
     if st.session_state.get('history_origin')!=start_url:
@@ -285,6 +316,7 @@ with demo:
                 except Exception as exc:
                     st.error(type(exc).__name__+': '+str(exc))
     render_research(browser_worker,channel,visible,research_source,recent_months)
+    render_discovery(browser_worker,discovery_settings(start_url,mode,forced,visible,channel),instruction,transcript)
 with metrics:
     st.subheader('Real reports from artifacts')
     choices=list((ROOT/'artifacts/agent_benchmarks').glob('*/report.json')) if (ROOT/'artifacts/agent_benchmarks').exists() else []

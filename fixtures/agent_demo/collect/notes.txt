@@ -1,0 +1,1 @@
+FICTIONAL LOCAL TEST DOCUMENT: CNN image classification and MCP server projects.

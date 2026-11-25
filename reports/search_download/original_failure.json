@@ -1,0 +1,27 @@
+{
+  "instruction": "give me the top results on MCP server projects",
+  "raw_bilstm": {
+    "intent": "OUT_OF_SCOPE",
+    "slots": [
+      {
+        "type": "WEBSITE",
+        "text": "projects",
+        "start": 38,
+        "end": 46,
+        "confidence": 0.464118093252182
+      }
+    ],
+    "confidence": 0.9303368926048279,
+    "threshold": 0.6505488753318787,
+    "accepted": false,
+    "reason": "Unsupported intent",
+    "invalid_bio_transitions": 0,
+    "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+    "normalized_input": "give me the top results on MCP server projects",
+    "original_input": "give me the top results on MCP server projects",
+    "elapsed_seconds": 0.0037530999979935586
+  },
+  "old_plan_result": {
+    "error": "UnsupportedInstruction: Unsupported intent. Use a short browser command: open a URL, search, find a document, scroll, go back, or download the PDF."
+  }
+}
