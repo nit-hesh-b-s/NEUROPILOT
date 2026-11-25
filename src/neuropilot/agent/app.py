@@ -15,7 +15,7 @@ from neuropilot.agent.voice import SpeechRecognizer,SpeechError,audio_digest,sub
 from neuropilot.agent.trace import Trace
 from neuropilot.agent.goal_parser import parse_goal
 from neuropilot.agent.research_planner import make_research_plan
-from neuropilot.agent.research_ui import render_research
+from neuropilot.agent.research_ui import render_research,action_text,progress_text
 
 st.set_page_config(page_title='NeuroPilot agent demo',layout='wide')
 st.title('NeuroPilot — minimal browser agent')
@@ -99,15 +99,16 @@ def browser_worker(payload,on_event=None):
 
 
 def show_result(result):
+    technical=st.session_state.get('show_technical_details',False)
     st.subheader('Final status')
     st.write(result['status'])
-    if not result.get('plan'):
+    if not result.get('plan') and technical:
         st.json(result['prediction'])
     if result.get('status')=='success':
         for step in result.get('step_results',[]):
             if step.get('file_path'):
                 st.success('Valid PDF saved: '+step['file_path'])
-                st.json(step['postcondition'])
+                if technical:st.json(step['postcondition'])
     if result.get('reason'):
         st.info(result['reason'])
     a,b,c=st.columns(3)
@@ -122,10 +123,13 @@ def show_result(result):
     elif result.get('screenshots'):
         st.image(result['screenshots'][-1],caption='Final browser screenshot; no YOLO was needed',use_container_width=True)
     st.write('Step log')
-    st.json(result.get('step_results',[]))
-    st.caption('Trace: '+result['trace_path'])
-    with st.expander('Execution trace'):
-        st.code(Path(result['trace_path']).read_text(encoding='utf-8'),language='json')
+    for index,step in enumerate(result.get('step_results',[]),1):
+        st.write(str(index)+'. '+step.get('postcondition',{}).get('name','Browser action')+': '+step.get('status',''))
+    if technical:
+        st.json(result.get('step_results',[]))
+        st.caption('Trace: '+result['trace_path'])
+        with st.expander('Execution trace'):
+            st.code(Path(result['trace_path']).read_text(encoding='utf-8'),language='json')
     st.download_button('Download run trace',Path(result['trace_path']).read_bytes(),
                        file_name='neuropilot-trace.jsonl',mime='application/jsonl')
 
@@ -140,7 +144,8 @@ with demo:
         channel=st.selectbox('Automation browser',['chrome','chromium'],help='chrome uses installed Google Chrome in an isolated profile')
         visible=st.checkbox('Show browser window',value=False)
         st.write('Approved download folder')
-        st.code(str(APPROVED_DOWNLOAD_ROOT))
+        st.text(str(APPROVED_DOWNLOAD_ROOT))
+        technical=st.checkbox('Show technical details',value=False,key='show_technical_details')
         st.caption('PDF requests require a separate confirmation button after the exact URL is known.')
         st.subheader('Research settings')
         recent_months=st.number_input('Recent window (months)',min_value=1,max_value=60,value=12,step=1,key='research_recent_months')
@@ -203,11 +208,15 @@ with demo:
         b.metric('Confidence',f'{pred["confidence"]:.4f}')
         c.metric('Validation threshold',f'{pred["threshold"]:.4f}')
         st.write('Slots')
-        st.json(pred['slots'])
-        with st.expander('Raw BiLSTM prediction'):
-            st.json(pred)
+        for slot in pred['slots']:
+            st.write(slot['type'].replace('_',' ').title()+': '+slot['text'])
         st.write('Validated plan — deterministic planner output')
-        st.json(prepared['plan'])
+        for index,step in enumerate(prepared['plan']['steps'],1):
+            st.write(str(index)+'. '+action_text(step))
+        if technical:
+            with st.expander('Raw BiLSTM prediction'):
+                st.json(pred)
+                st.json(prepared['plan'])
         cal=get_nlu().calibration
         st.caption(f'Calibration: silver validation; accepted precision {cal["accepted_precision"]:.4f}, coverage {cal["coverage"]:.4f}.')
         changed=((prepared['source']=='typed' and instruction!=prepared['command']) or start_url!=prepared['start_url']
@@ -224,7 +233,10 @@ with demo:
             live=[]
             def update(event):
                 live.append(event)
-                log_area.code('\n'.join(f'{e["elapsed_seconds"]:.2f}s {e["event"]}: '+str(e.get('result',{}).get('status',e.get('method',''))) for e in live[-30:]))
+                if technical:
+                    log_area.code('\n'.join(f'{e["elapsed_seconds"]:.2f}s {e["event"]}: '+str(e.get('result',{}).get('status',e.get('method',''))) for e in live[-30:]))
+                else:
+                    log_area.info(progress_text(event))
             back=prepared['plan']['steps'][0]['action']=='back'
             context_urls=history[-2:] if back and len(history)>1 else [prepared['current_url']]
             result=browser_worker({'command':prepared['command'],'start_urls':context_urls,
@@ -268,7 +280,7 @@ with demo:
                     result['reason']='Confirmed PDF downloaded and validated'
                     st.session_state['result']=result
                     st.success('Valid PDF saved: '+downloaded['file_path'])
-                    st.json(downloaded['postcondition'])
+                    if technical:st.json(downloaded['postcondition'])
                     st.rerun()
                 except Exception as exc:
                     st.error(type(exc).__name__+': '+str(exc))
