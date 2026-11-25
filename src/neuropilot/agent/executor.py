@@ -35,8 +35,12 @@ def verify_pdf(path):
 
 
 class AgentExecutor:
-    def __init__(self,nlu,mode='hybrid',dom_disabled=False,headless=True,download_folder=None):
+    def __init__(self,nlu,mode='hybrid',dom_disabled=False,headless=True,download_folder=None,browser_channel=None):
         self.nlu=nlu
+        self.browser_channel=browser_channel or os.environ.get('NEUROPILOT_BROWSER_CHANNEL') or None
+        if self.browser_channel not in [None,'chrome','chromium']:
+            raise ValueError('Unsupported browser channel')
+        self.browser_info=None
         self.grounder=Grounder(mode=mode,dom_disabled=dom_disabled)
         self.headless=headless
         self.folder=Path(download_folder or APPROVED_DOWNLOAD_ROOT).resolve()
@@ -99,12 +103,13 @@ class AgentExecutor:
                     page.keyboard.press('Control+A')
                     page.keyboard.type(step['query'])
                     page.keyboard.press('Enter')
-                page.wait_for_function("""q=>(document.body?.innerText||'').toLowerCase().includes(q.toLowerCase()) ||
+                page.wait_for_function(r"""q=>(document.body?.innerText||'').toLowerCase().includes(q.toLowerCase()) ||
                     decodeURIComponent(location.href.replace(/\+/g,' ')).toLowerCase().includes(q.toLowerCase())""",
                     arg=step['query'],timeout=12000)
                 page.wait_for_load_state('domcontentloaded',timeout=12000)
                 self._check_page(page)
-                post={'name':'Search query appears in results or URL','passed':True,'query':step['query'],'url':page.url}
+                candidates=page.locator('[data-result] h2 a,.arxiv-result .list-title a,.mw-search-result-heading a').evaluate_all("es=>es.slice(0,5).map(e=>({text:e.innerText,href:e.href}))")
+                post={'name':'Search query appears in results or URL','passed':True,'query':step['query'],'url':page.url,'result_candidates':candidates}
             elif action=='open_result':
                 if pdf_url(choice.get('href','')):
                     raise ClarificationNeeded('The selected result is a PDF; use an explicitly confirmed download')
@@ -126,10 +131,12 @@ class AgentExecutor:
                                                'plan_id':trace.plan_id,'grounding':choice},approval)
                 return page,result
         elif action=='back':
+            if getattr(self,'seed_history_count',0)<2:
+                raise ClarificationNeeded('No previous public browser history entry; open another page first')
             old=page.url
             response=page.go_back(wait_until='domcontentloaded',timeout=15000)
             if page.url==old:
-                raise ValueError('No previous browser history entry')
+                raise ClarificationNeeded('No previous browser history entry; open another page first')
             post={'name':'Browser history moved back','passed':True,'url':page.url}
         elif action=='scroll':
             direction,amount=step['direction'],step['amount']
@@ -146,7 +153,7 @@ class AgentExecutor:
             boundary=boundary or (direction=='left' and after[0]<=1) or (direction=='right' and after[0]+after[2]>=after[4]-2)
             if not changed and not boundary:
                 raise ValueError('Scrolling did not move the viewport or reach the requested boundary')
-            post={'name':'Viewport moved or requested boundary satisfied','passed':True,'scroll':after[:2]}
+            post={'name':'Viewport moved or requested boundary satisfied','passed':True,'before_scroll':before['scroll'],'scroll':after[:2]}
         else:
             raise ValueError('Unsupported action')
         return page,{'status':'success','grounding_method':choice['method'] if choice else 'direct',
@@ -187,7 +194,7 @@ class AgentExecutor:
                 'postcondition':{'name':'Approved, nonempty, valid PDF exists','passed':True,**checked},
                 'url':url,'overlay_path':pending.get('grounding',{}).get('overlay_path')}
 
-    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None):
+    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None,input_source='typed'):
         trace=Trace(ROOT/'artifacts/agent_runs')
         original_emit=trace.emit
         def emit(event,**fields):
@@ -198,7 +205,7 @@ class AgentExecutor:
         trace.emit=emit
         started=time.perf_counter()
         prediction=self.nlu.predict(command)
-        trace.emit('prediction',command=command,prediction=prediction,mode=self.mode)
+        trace.emit('prediction',command=command,prediction=prediction,mode=self.mode,input_source=input_source)
         completed,retries,records=0,0,[]
         try:
             plan=make_plan(command,prediction,current_url=(start_urls[-1] if start_urls else current_url))
@@ -206,7 +213,7 @@ class AgentExecutor:
             trace.emit('plan',plan=plan)
         except (UnsupportedInstruction,ClarificationNeeded,ValueError) as exc:
             status='rejected' if isinstance(exc,UnsupportedInstruction) else 'clarification_required'
-            result={'status':status,'reason':str(exc),'prediction':prediction,'plan':None,
+            result={'input_source':input_source,'status':status,'reason':str(exc),'prediction':prediction,'plan':None,
                     'steps':0,'retries':0,'interventions':int(status!='rejected'),
                     'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),'screenshots':[]}
             trace.emit('finished',result=result)
@@ -217,7 +224,8 @@ class AgentExecutor:
         screenshots=[]
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch(headless=self.headless)
+                browser=p.chromium.launch(headless=self.headless,channel='chrome' if self.browser_channel=='chrome' else None)
+                self.browser_info={'channel':self.browser_channel or 'chromium','version':browser.version}
                 # Unexpected navigation downloads are disabled; approved PDFs use the scoped request path.
                 context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900})
                 self.http_status={}
@@ -227,11 +235,13 @@ class AgentExecutor:
                 context.on('response',response_seen)
                 page=context.new_page()
                 page.set_default_timeout(10000)
-                for url in start_urls or ([current_url] if current_url and current_url!='about:blank' else []):
+                seed_urls=start_urls or ([current_url] if current_url and current_url!='about:blank' else [])
+                self.seed_history_count=len(seed_urls)
+                for url in seed_urls:
                     response=page.goto(safe_url(url),wait_until='domcontentloaded',timeout=20000)
                     if response and response.status>=400:
                         raise ValueError(f'Start-page HTTP {response.status}: {url}')
-                trace.emit('browser_ready',url=page.url)
+                trace.emit('browser_ready',url=page.url,browser=self.browser_info)
                 for index,step in enumerate(plan['steps'],1):
                     outcome=None
                     for attempt in range(3):
@@ -261,11 +271,12 @@ class AgentExecutor:
                         except Exception as exc:
                             trace.emit('step_error',step=index,attempt=attempt+1,error=type(exc).__name__+': '+str(exc),
                                        elapsed_seconds=time.perf_counter()-t)
-                            if attempt==2:
+                            if attempt==2 or step['action']=='download' or (step['action']=='navigate' and pdf_url(step['url'])):
                                 status,reason='failed',str(exc)
                                 shot=self._capture(page,trace.directory,f'failed_{index}')
                                 if shot:
                                     screenshots.append(shot)
+                                break
                             else:
                                 retries+=1
                                 page.wait_for_timeout(350)
@@ -280,10 +291,11 @@ class AgentExecutor:
             trace.emit('browser_error',error=reason)
         if pending:
             pending['trace_path']=str(trace.path)
-        result={'status':status,'reason':reason,'prediction':prediction,'plan':plan,
+            pending['browser_channel']=self.browser_channel
+        result={'input_source':input_source,'status':status,'reason':reason,'prediction':prediction,'plan':plan,
                 'steps':completed,'retries':retries,'interventions':int(status in ['clarification_required','confirmation_required']),
                 'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),
-                'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
+                'browser':self.browser_info,'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
         trace.emit('finished',result=result)
         return result
 
@@ -301,7 +313,8 @@ class AgentExecutor:
         append('download_confirmed',confirmation='explicit UI action',url=pending['url'],folder=str(self.folder))
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch(headless=self.headless)
+                browser=p.chromium.launch(headless=self.headless,channel='chrome' if self.browser_channel=='chrome' else None)
+                self.browser_info={'channel':self.browser_channel or 'chromium','version':browser.version}
                 context=browser.new_context(accept_downloads=False)
                 result=self._download(context,pending,{'confirmed':True,'url':pending['url'],'folder':str(self.folder)})
                 browser.close()

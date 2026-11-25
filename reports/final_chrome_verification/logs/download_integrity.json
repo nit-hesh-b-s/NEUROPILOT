@@ -1,0 +1,26 @@
+[
+  {
+    "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\f253f283_sample.pdf",
+    "sha256": "a3cd1fd1fdad5a38b4ea1366031a1b34dba114a0814e65121285f54ae7c7a673",
+    "matches_fixture": true,
+    "bytes": 473,
+    "pages": 1,
+    "valid_pdf": true
+  },
+  {
+    "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\113be709_sample.pdf",
+    "sha256": "a3cd1fd1fdad5a38b4ea1366031a1b34dba114a0814e65121285f54ae7c7a673",
+    "matches_fixture": true,
+    "bytes": 473,
+    "pages": 1,
+    "valid_pdf": true
+  },
+  {
+    "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\df5b0eea_sample.pdf",
+    "sha256": "a3cd1fd1fdad5a38b4ea1366031a1b34dba114a0814e65121285f54ae7c7a673",
+    "matches_fixture": true,
+    "bytes": 473,
+    "pages": 1,
+    "valid_pdf": true
+  }
+]

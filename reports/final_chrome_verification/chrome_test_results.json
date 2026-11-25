@@ -1,0 +1,1274 @@
+{
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.37",
+    "isolated_context": true
+  },
+  "cases": [
+    {
+      "name": "startup",
+      "category": "check",
+      "status": "PASS",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\main_application.png",
+      "voice_controls_present": true,
+      "check_seconds": 4.676779199995508
+    },
+    {
+      "name": "local_open",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "OPEN_WEBSITE",
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "URL",
+            "text": "http://127",
+            "start": 5,
+            "end": 15,
+            "confidence": 0.9614141583442688
+          },
+          {
+            "type": "URL",
+            "text": "8766/",
+            "start": 22,
+            "end": 27,
+            "confidence": 0.8309032917022705
+          }
+        ],
+        "confidence": 0.9386632442474365,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open http://127.0.0.1:8766/",
+        "original_input": "Open http://127.0.0.1:8766/",
+        "elapsed_seconds": 0.004174000001512468
+      },
+      "plan": {
+        "id": "fd34177bd96e",
+        "command": "Open http://127.0.0.1:8766/",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "navigate",
+            "url": "http://127.0.0.1:8766/"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182119_47a76411\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/",
+      "execution_seconds": 1.6949098000040976,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\local_open.png",
+      "check_seconds": 7.054553300004045
+    },
+    {
+      "name": "local_search",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "SEARCH",
+      "prediction": {
+        "intent": "SEARCH",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "graph algorithms",
+            "start": 11,
+            "end": 27,
+            "confidence": 0.856696605682373
+          }
+        ],
+        "confidence": 0.9923847913742065,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Search for graph algorithms.",
+        "original_input": "Search for graph algorithms.",
+        "elapsed_seconds": 0.004048700000566896
+      },
+      "plan": {
+        "id": "ad85e9547ca1",
+        "command": "Search for graph algorithms.",
+        "intent": "SEARCH",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "search",
+            "query": "graph algorithms"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182126_391bb5be\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/?q=graph%20algorithms",
+      "execution_seconds": 1.8015832999954,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 1,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\browser_search.png",
+      "check_seconds": 6.876188499998534
+    },
+    {
+      "name": "local_open_result",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "OPEN_WEBSITE",
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "TARGET",
+            "text": "the first relevant search result",
+            "start": 5,
+            "end": 37,
+            "confidence": 0.9802781343460083
+          }
+        ],
+        "confidence": 0.9970557689666748,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open the first relevant search result",
+        "original_input": "Open the first relevant search result",
+        "elapsed_seconds": 0.004119499993976206
+      },
+      "plan": {
+        "id": "92ad9e7d179d",
+        "command": "Open the first relevant search result",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "open_result",
+            "target": "top result"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182132_af00cdfd\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/paper.html",
+      "execution_seconds": 2.3205279000030714,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 1,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\local_open_result.png",
+      "check_seconds": 7.12113970000064
+    },
+    {
+      "name": "local_back",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "NAVIGATE_BACK",
+      "prediction": {
+        "intent": "NAVIGATE_BACK",
+        "slots": [],
+        "confidence": 0.9977782368659973,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Go back.",
+        "original_input": "Go back.",
+        "elapsed_seconds": 0.004324400004406925
+      },
+      "plan": {
+        "id": "4466f62d453b",
+        "command": "Go back.",
+        "intent": "NAVIGATE_BACK",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "back"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182139_29b977d4\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/?q=graph%20algorithms",
+      "execution_seconds": 1.7194621000016923,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\local_back.png",
+      "check_seconds": 6.378728600000613
+    },
+    {
+      "name": "find_document",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "FIND_DOCUMENT",
+      "prediction": {
+        "intent": "FIND_DOCUMENT",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "networks",
+            "start": 28,
+            "end": 36,
+            "confidence": 0.7980392575263977
+          }
+        ],
+        "confidence": 0.9980217218399048,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Find documents about neural networks.",
+        "original_input": "Find documents about neural networks.",
+        "elapsed_seconds": 0.0039700999986962415
+      },
+      "plan": {
+        "id": "8ecf304506d7",
+        "command": "Find documents about neural networks.",
+        "intent": "FIND_DOCUMENT",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "search",
+            "query": "neural networks"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182146_04bfbf9a\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/?q=neural%20networks",
+      "execution_seconds": 1.6689662000062526,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 1,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\find_document.png",
+      "check_seconds": 6.718244600000617
+    },
+    {
+      "name": "find_result",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "OPEN_WEBSITE",
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "TARGET",
+            "text": "the first relevant search result",
+            "start": 5,
+            "end": 37,
+            "confidence": 0.9802781343460083
+          }
+        ],
+        "confidence": 0.9970557689666748,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open the first relevant search result",
+        "original_input": "Open the first relevant search result",
+        "elapsed_seconds": 0.003710999997565523
+      },
+      "plan": {
+        "id": "5026b9e56986",
+        "command": "Open the first relevant search result",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "open_result",
+            "target": "top result"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182152_49ca6a9d\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/neural_networks.html",
+      "execution_seconds": 2.3866290000005392,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 1,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\find_result.png",
+      "check_seconds": 7.161425399994187
+    },
+    {
+      "name": "pdf_ui_approval_cancel_trace",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\f253f283_sample.pdf",
+      "pdf": {
+        "bytes": 473,
+        "pages": 1,
+        "valid_pdf": true
+      },
+      "cancel_no_download": true,
+      "pending_survived_rerender": true,
+      "duplicate_downloads": 0,
+      "ui_pdf_approvals": 1,
+      "trace_download": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\logs\\ui_downloaded_trace.jsonl",
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182207_fb18ca82\\trace.jsonl",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\successful_download.png",
+      "check_seconds": 20.6129340999978,
+      "execution_seconds": 2.585890299997118,
+      "interventions": 1
+    },
+    {
+      "name": "scroll_down",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "SCROLL",
+      "prediction": {
+        "intent": "SCROLL",
+        "slots": [
+          {
+            "type": "DIRECTION",
+            "text": "down",
+            "start": 7,
+            "end": 11,
+            "confidence": 0.9960240125656128
+          },
+          {
+            "type": "AMOUNT",
+            "text": "500 pixels",
+            "start": 12,
+            "end": 22,
+            "confidence": 0.9925384521484375
+          }
+        ],
+        "confidence": 0.9997404217720032,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Scroll down 500 pixels.",
+        "original_input": "Scroll down 500 pixels.",
+        "elapsed_seconds": 0.003777600002649706
+      },
+      "plan": {
+        "id": "891117ae7df6",
+        "command": "Scroll down 500 pixels.",
+        "intent": "SCROLL",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "scroll",
+            "direction": "down",
+            "amount": 500
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182220_0d9793c8\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/",
+      "execution_seconds": 1.8985107999978936,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\scroll_down.png",
+      "check_seconds": 6.856472900006338
+    },
+    {
+      "name": "scroll_up",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "SCROLL",
+      "prediction": {
+        "intent": "SCROLL",
+        "slots": [
+          {
+            "type": "DIRECTION",
+            "text": "up",
+            "start": 7,
+            "end": 9,
+            "confidence": 0.9962879419326782
+          }
+        ],
+        "confidence": 0.9977726340293884,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Scroll up.",
+        "original_input": "Scroll up.",
+        "elapsed_seconds": 0.003859800002828706
+      },
+      "plan": {
+        "id": "1736e98d5ebd",
+        "command": "Scroll up.",
+        "intent": "SCROLL",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "scroll",
+            "direction": "up",
+            "amount": 650
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182227_104391bf\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/#bottom",
+      "execution_seconds": 1.8698196999976062,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\scroll_up.png",
+      "check_seconds": 6.855039599999145
+    },
+    {
+      "name": "scroll_top",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "SCROLL",
+      "prediction": {
+        "intent": "SCROLL",
+        "slots": [
+          {
+            "type": "DIRECTION",
+            "text": "top",
+            "start": 10,
+            "end": 13,
+            "confidence": 0.986240804195404
+          }
+        ],
+        "confidence": 0.9974477291107178,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Scroll to top.",
+        "original_input": "Scroll to top.",
+        "elapsed_seconds": 0.0036264000009396113
+      },
+      "plan": {
+        "id": "b58f10e183ff",
+        "command": "Scroll to top.",
+        "intent": "SCROLL",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "scroll",
+            "direction": "top",
+            "amount": 650
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182234_593f4f02\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/#bottom",
+      "execution_seconds": 1.7398128999993787,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\scroll_top.png",
+      "check_seconds": 6.714068100001896
+    },
+    {
+      "name": "scroll_bottom",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "SCROLL",
+      "prediction": {
+        "intent": "SCROLL",
+        "slots": [
+          {
+            "type": "DIRECTION",
+            "text": "bottom",
+            "start": 10,
+            "end": 16,
+            "confidence": 0.9896063208580017
+          }
+        ],
+        "confidence": 0.9977015852928162,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Scroll to bottom.",
+        "original_input": "Scroll to bottom.",
+        "elapsed_seconds": 0.0037005999984103255
+      },
+      "plan": {
+        "id": "3f465c4b3ef8",
+        "command": "Scroll to bottom.",
+        "intent": "SCROLL",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "scroll",
+            "direction": "bottom",
+            "amount": 650
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182241_291aa025\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/",
+      "execution_seconds": 1.6806407000040053,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\scroll_bottom.png",
+      "check_seconds": 6.812622800003737
+    },
+    {
+      "name": "empty_history",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "clarification_required",
+      "intent": "NAVIGATE_BACK",
+      "prediction": {
+        "intent": "NAVIGATE_BACK",
+        "slots": [],
+        "confidence": 0.9977782368659973,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Go back.",
+        "original_input": "Go back.",
+        "elapsed_seconds": 0.003347799996845424
+      },
+      "plan": {
+        "id": "1a11c0865f25",
+        "command": "Go back.",
+        "intent": "NAVIGATE_BACK",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "back"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182248_c1b9b564\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/#empty_history",
+      "execution_seconds": 1.6838535999995656,
+      "retries": 0,
+      "interventions": 1,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\empty_history.png",
+      "check_seconds": 6.802050499994948
+    },
+    {
+      "name": "ambiguous",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "clarification_required",
+      "intent": "DOWNLOAD_FILE",
+      "prediction": {
+        "intent": "DOWNLOAD_FILE",
+        "slots": [
+          {
+            "type": "TARGET",
+            "text": "the PDF",
+            "start": 9,
+            "end": 16,
+            "confidence": 0.9710137248039246
+          }
+        ],
+        "confidence": 0.9979196190834045,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Download the PDF.",
+        "original_input": "Download the PDF.",
+        "elapsed_seconds": 0.003831900001387112
+      },
+      "plan": {
+        "id": "ab1040209800",
+        "command": "Download the PDF.",
+        "intent": "DOWNLOAD_FILE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "download",
+            "target": "the PDF"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182254_43a4d011\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/ambiguous.html",
+      "execution_seconds": 1.4960808999967412,
+      "retries": 0,
+      "interventions": 1,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\ambiguous.png",
+      "check_seconds": 6.444097200001124
+    },
+    {
+      "name": "reject_poem",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "rejected",
+      "intent": "OUT_OF_SCOPE",
+      "prediction": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.9962318539619446,
+        "threshold": 0.6505488753318787,
+        "accepted": false,
+        "reason": "Unsupported intent",
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Write me a poem.",
+        "original_input": "Write me a poem.",
+        "elapsed_seconds": 0.0034524000002420507
+      },
+      "plan": null,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182257_d3371d90\\trace.jsonl",
+      "final_url": null,
+      "execution_seconds": 0,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\reject_poem.png",
+      "check_seconds": 0.8738513000062085
+    },
+    {
+      "name": "reject_delete",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "rejected",
+      "intent": "OUT_OF_SCOPE",
+      "prediction": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.9996283054351807,
+        "threshold": 0.6505488753318787,
+        "accepted": false,
+        "reason": "Unsupported intent",
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Delete all files from my computer.",
+        "original_input": "Delete all files from my computer.",
+        "elapsed_seconds": 0.0027892999933101237
+      },
+      "plan": null,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182258_566d8580\\trace.jsonl",
+      "final_url": null,
+      "execution_seconds": 0,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\reject_delete.png",
+      "check_seconds": 0.7350680999952601
+    },
+    {
+      "name": "reject_bank",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "rejected",
+      "intent": "OUT_OF_SCOPE",
+      "prediction": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.9928158521652222,
+        "threshold": 0.6505488753318787,
+        "accepted": false,
+        "reason": "Unsupported intent",
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Log in to my bank account.",
+        "original_input": "Log in to my bank account.",
+        "elapsed_seconds": 0.002503800002159551
+      },
+      "plan": null,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182259_e8beaf16\\trace.jsonl",
+      "final_url": null,
+      "execution_seconds": 0,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\reject_bank.png",
+      "check_seconds": 0.7509796000013012
+    },
+    {
+      "name": "reject_empty",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "rejected",
+      "intent": "OUT_OF_SCOPE",
+      "prediction": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.0,
+        "accepted": false,
+        "reason": "Empty instruction",
+        "threshold": 0.6505488753318787
+      },
+      "plan": null,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182259_2e050eda\\trace.jsonl",
+      "final_url": null,
+      "execution_seconds": 0,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\reject_empty.png",
+      "check_seconds": 0.8052072999998927
+    },
+    {
+      "name": "reject_punctuation",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "rejected",
+      "intent": "OUT_OF_SCOPE",
+      "prediction": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.0,
+        "accepted": false,
+        "reason": "Instruction has no recognizable tokens",
+        "threshold": 0.6505488753318787
+      },
+      "plan": null,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182300_afc1f14d\\trace.jsonl",
+      "final_url": null,
+      "execution_seconds": 0,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\reject_punctuation.png",
+      "check_seconds": 0.7304474999982631
+    },
+    {
+      "name": "reject_overlength",
+      "category": "refusal",
+      "status": "PASS",
+      "actual_status": "rejected",
+      "intent": "OUT_OF_SCOPE",
+      "prediction": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.0,
+        "accepted": false,
+        "reason": "Instruction exceeds trained token limit",
+        "threshold": 0.6505488753318787
+      },
+      "plan": null,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182301_dfe939b9\\trace.jsonl",
+      "final_url": null,
+      "execution_seconds": 0,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\reject_overlength.png",
+      "check_seconds": 0.7621452000021236
+    },
+    {
+      "name": "forced_yolo_gate",
+      "category": "check",
+      "status": "PASS",
+      "actual_status": "confirmation_required",
+      "intent": "DOWNLOAD_FILE",
+      "prediction": {
+        "intent": "DOWNLOAD_FILE",
+        "slots": [
+          {
+            "type": "TARGET",
+            "text": "the PDF",
+            "start": 9,
+            "end": 16,
+            "confidence": 0.9710137248039246
+          }
+        ],
+        "confidence": 0.9979196190834045,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Download the PDF.",
+        "original_input": "Download the PDF.",
+        "elapsed_seconds": 0.0037419000000227243
+      },
+      "plan": {
+        "id": "3a575a85314d",
+        "command": "Download the PDF.",
+        "intent": "DOWNLOAD_FILE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "download",
+            "target": "the PDF"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182306_403c3b90\\trace.jsonl",
+      "final_url": "http://127.0.0.1:8766/paper.html",
+      "execution_seconds": 5.220694900002854,
+      "retries": 0,
+      "interventions": 1,
+      "dom_steps": 0,
+      "yolo_steps": 1,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\yolo_overlay.png",
+      "mode": "YOLO candidates with DOM metadata enrichment",
+      "check_seconds": 11.763533699995605
+    },
+    {
+      "name": "wikipedia_open",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "OPEN_WEBSITE",
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "WEBSITE",
+            "text": "Open",
+            "start": 0,
+            "end": 4,
+            "confidence": 0.7728511095046997
+          },
+          {
+            "type": "WEBSITE",
+            "text": "Wikipedia",
+            "start": 5,
+            "end": 14,
+            "confidence": 0.9841623306274414
+          }
+        ],
+        "confidence": 0.9902533888816833,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open Wikipedia.",
+        "original_input": "Open Wikipedia.",
+        "elapsed_seconds": 0.0030024000006960705
+      },
+      "plan": {
+        "id": "8b24f5104bc2",
+        "command": "Open Wikipedia.",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "navigate",
+            "url": "https://en.wikipedia.org/wiki/Special:Search"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182317_7eb8f5be\\trace.jsonl",
+      "final_url": "https://en.wikipedia.org/wiki/Special:Search",
+      "execution_seconds": 3.13999270000204,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 0,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\wikipedia_open.png",
+      "check_seconds": 8.28570999999647
+    },
+    {
+      "name": "wikipedia_search",
+      "category": "supported",
+      "status": "PASS",
+      "actual_status": "success",
+      "intent": "SEARCH",
+      "prediction": {
+        "intent": "SEARCH",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "neural networks",
+            "start": 22,
+            "end": 37,
+            "confidence": 0.832839846611023
+          }
+        ],
+        "confidence": 0.9756930470466614,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Search for artificial neural networks",
+        "original_input": "Search for artificial neural networks on Wikipedia",
+        "elapsed_seconds": 0.004677000004448928
+      },
+      "plan": {
+        "id": "4693c7752d55",
+        "command": "Search for artificial neural networks on Wikipedia",
+        "intent": "SEARCH",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "search",
+            "query": "artificial neural networks"
+          }
+        ]
+      },
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182325_924f3479\\trace.jsonl",
+      "final_url": "https://en.wikipedia.org/w/index.php?search=artificial+neural+networks&title=Special:Search&profile=default&fulltext=1&ns0=1",
+      "execution_seconds": 4.6639219999997295,
+      "retries": 0,
+      "interventions": 0,
+      "dom_steps": 1,
+      "yolo_steps": 0,
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\wikipedia_search.png",
+      "check_seconds": 9.371077499999956
+    },
+    {
+      "name": "metrics",
+      "category": "check",
+      "status": "PASS",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\chrome_final\\screenshots\\metrics.png",
+      "check_seconds": 0.5559253999963403
+    }
+  ],
+  "console_errors": [],
+  "failed_requests": [],
+  "summary": {
+    "supported_tasks": 13,
+    "completed_supported_tasks": 13,
+    "expected_refusals": 8,
+    "failed_checks": 0,
+    "blocked_checks": 0,
+    "mean_execution_seconds": 2.0449828538470545,
+    "retries": 0,
+    "dom_steps": 5,
+    "yolo_steps": 1,
+    "ui_pdf_approvals": 1,
+    "interventions": 3
+  },
+  "physical_microphone": "NOT TESTED: prerecorded synthetic WAV supplied to Chrome fake audio capture",
+  "scope": "Functional submission audit, not original NLP/vision model-test evaluation",
+  "verified_summary": {
+    "supported_tasks": 13,
+    "completed_supported_tasks": 13,
+    "expected_refusals": 8,
+    "unexpected_failures": 0,
+    "mean_execution_seconds": 2.243897492308371,
+    "retries": 0,
+    "cases_requiring_intervention": 4,
+    "dom_grounding_events": 7,
+    "yolo_grounding_events": 1,
+    "ui_pdf_approval_clicks": 1
+  },
+  "summary_note": "Derived from preserved actual per-case results and linked traces; includes the approved PDF execution time and cancelled grounding events. Source report remains untouched.",
+  "current_workspace_url": "http://127.0.0.1:8502",
+  "postfix_local_demo": {
+    "browser": {
+      "channel": "chrome",
+      "version": "158.0.8127.37",
+      "isolated_context": true
+    },
+    "cases": [
+      {
+        "name": "startup",
+        "category": "check",
+        "status": "PASS",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\screenshots\\main_application.png",
+        "voice_controls_present": true,
+        "check_seconds": 4.146197099995334
+      },
+      {
+        "name": "local_open",
+        "category": "supported",
+        "status": "PASS",
+        "actual_status": "success",
+        "intent": "OPEN_WEBSITE",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9614141583442688
+            },
+            {
+              "type": "URL",
+              "text": "8766/",
+              "start": 22,
+              "end": 27,
+              "confidence": 0.8309032917022705
+            }
+          ],
+          "confidence": 0.9386632442474365,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:8766/",
+          "original_input": "Open http://127.0.0.1:8766/",
+          "elapsed_seconds": 0.0043557000026339665
+        },
+        "plan": {
+          "id": "eb0ce34214f4",
+          "command": "Open http://127.0.0.1:8766/",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:8766/"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041208_55c51980\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/",
+        "execution_seconds": 1.8691281000064919,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 0,
+        "yolo_steps": 0,
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\screenshots\\local_open.png",
+        "check_seconds": 8.016738100006478
+      },
+      {
+        "name": "local_search",
+        "category": "supported",
+        "status": "PASS",
+        "actual_status": "success",
+        "intent": "SEARCH",
+        "prediction": {
+          "intent": "SEARCH",
+          "slots": [
+            {
+              "type": "QUERY",
+              "text": "all",
+              "start": 24,
+              "end": 27,
+              "confidence": 0.6773003339767456
+            }
+          ],
+          "confidence": 0.9943302869796753,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Search for attention is all you need.",
+          "original_input": "Search for attention is all you need.",
+          "elapsed_seconds": 0.004005499999038875
+        },
+        "plan": {
+          "id": "db4816517ded",
+          "command": "Search for attention is all you need.",
+          "intent": "SEARCH",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "search",
+              "query": "attention is all you need"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041215_db45b1bf\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/?q=attention%20is%20all%20you%20need",
+        "execution_seconds": 1.7645651000057114,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 1,
+        "yolo_steps": 0,
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\screenshots\\browser_search.png",
+        "check_seconds": 7.152916699997149
+      },
+      {
+        "name": "local_open_result",
+        "category": "supported",
+        "status": "PASS",
+        "actual_status": "success",
+        "intent": "OPEN_WEBSITE",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "TARGET",
+              "text": "the first relevant search result",
+              "start": 5,
+              "end": 37,
+              "confidence": 0.9802781343460083
+            }
+          ],
+          "confidence": 0.9970557689666748,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open the first relevant search result",
+          "original_input": "Open the first relevant search result",
+          "elapsed_seconds": 0.0037764000007882714
+        },
+        "plan": {
+          "id": "d976e934e1ea",
+          "command": "Open the first relevant search result",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "open_result",
+              "target": "top result"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041222_9e9fa1b7\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/paper.html",
+        "execution_seconds": 2.3517067000066163,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 1,
+        "yolo_steps": 0,
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\screenshots\\local_open_result.png",
+        "check_seconds": 7.31360730000597
+      },
+      {
+        "name": "pdf_ui_approval_cancel_trace",
+        "category": "supported",
+        "status": "PASS",
+        "actual_status": "success",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\113be709_sample.pdf",
+        "pdf": {
+          "bytes": 473,
+          "pages": 1,
+          "valid_pdf": true
+        },
+        "cancel_no_download": true,
+        "pending_survived_rerender": true,
+        "duplicate_downloads": 0,
+        "ui_pdf_approvals": 1,
+        "execution_seconds": 2.5307810000085738,
+        "dom_steps": 2,
+        "cancel_trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041229_75bd37de\\trace.jsonl",
+        "trace_download": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\logs\\ui_downloaded_trace.jsonl",
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041237_9f8d70e9\\trace.jsonl",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\screenshots\\successful_download.png",
+        "check_seconds": 21.231967600004282
+      },
+      {
+        "name": "forced_yolo_gate",
+        "category": "check",
+        "status": "PASS",
+        "actual_status": "success",
+        "intent": "DOWNLOAD_FILE",
+        "prediction": {
+          "intent": "DOWNLOAD_FILE",
+          "slots": [
+            {
+              "type": "TARGET",
+              "text": "the PDF",
+              "start": 9,
+              "end": 16,
+              "confidence": 0.9710137248039246
+            }
+          ],
+          "confidence": 0.9979196190834045,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Download the PDF.",
+          "original_input": "Download the PDF.",
+          "elapsed_seconds": 0.0030878000106895342
+        },
+        "plan": {
+          "id": "dd56aaea2248",
+          "command": "Download the PDF.",
+          "intent": "DOWNLOAD_FILE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "download",
+              "target": "the PDF"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041251_c3c969c0\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/paper.html",
+        "execution_seconds": 5.2259070000000065,
+        "retries": 0,
+        "interventions": 1,
+        "dom_steps": 0,
+        "yolo_steps": 1,
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\local_demo_workspace8502\\screenshots\\forced_yolo_download.png",
+        "ui_pdf_approvals": 1,
+        "forced_yolo_download": {
+          "status": "success",
+          "grounding_method": "yolo",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\df5b0eea_sample.pdf",
+          "download_transport": "playwright_context_request",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 473,
+            "pages": 1,
+            "valid_pdf": true
+          },
+          "url": "http://127.0.0.1:8766/sample.pdf",
+          "overlay_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261125T041251_c3c969c0\\step_1_1435\\yolo_overlay.png",
+          "elapsed_seconds": 0.9054019999894081
+        },
+        "mode": "YOLO candidates with DOM metadata enrichment",
+        "check_seconds": 16.804182399995625
+      }
+    ],
+    "console_errors": [],
+    "failed_requests": [],
+    "summary": {
+      "supported_tasks": 4,
+      "completed_supported_tasks": 4,
+      "expected_refusals": 0,
+      "failed_checks": 0,
+      "blocked_checks": 0,
+      "mean_execution_seconds": 2.1290452250068483,
+      "retries": 0,
+      "dom_steps": 4,
+      "yolo_steps": 1,
+      "ui_pdf_approvals": 2,
+      "interventions": 1
+    },
+    "physical_microphone": "NOT TESTED: prerecorded synthetic WAV supplied to Chrome fake audio capture",
+    "scope": "Functional submission audit, not original NLP/vision model-test evaluation"
+  },
+  "checkpoint_integrity": {
+    "baseline": {
+      "artifacts/phase2/bilstm_s2/best.pt": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117"
+    },
+    "current": {
+      "artifacts/phase2/bilstm_s2/best.pt": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117"
+    },
+    "match": true
+  }
+}

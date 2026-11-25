@@ -1,0 +1,36 @@
+{
+  "chrome_console_errors": [],
+  "chrome_failed_requests": [],
+  "voice_console_errors": [],
+  "voice_failed_requests": [
+    {
+      "url": "http://127.0.0.1:8501/media/688cc757298d6272c488cf5d5c21923dd64487c25541badfc2f10a62.wav",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8501/media/81da0d92db8279524e664ce84a6a951e4bdaa45683c6364b5bbe0667.wav",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8501/media/50d5c9ae1b3ea430b5f9c1dc779db433f7d7a041f9675501f0ca31f7.wav",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8501/media/a5992fe28841869f7392a006f25da9131fed364102a3e8ff0484ff09.wav",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8501/media/f552f2e11efed0be362cf69ad50b9e4236d8225bfe64bb2256fca5fe.wav",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8501/media/4f19f9827ad02ab0396b9eac2a05c47a3c1580236fff3a0ab0e18ffd.wav",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8501/media/17f938d6ea9a36bcd35f081f488067ef72d18b11c1da691c08525ce0.wav",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "note": "The prerecorded suite recorded WAV media ERR_ABORTED requests; recording/transcription/execution still passed. They are preserved, not hidden."
+}

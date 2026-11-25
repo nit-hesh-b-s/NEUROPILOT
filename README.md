@@ -73,7 +73,9 @@ Minimal integrated agent: see [the measured S1 report](docs/S1_REPORT.md) for be
 
 ```powershell
 .\.venv-gpu\Scripts\python.exe scripts/serve_agent_fixture.py --port 8766
-.\.venv-gpu\Scripts\python.exe -m streamlit run src/neuropilot/agent/app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --server.fileWatcherType none --browser.gatherUsageStats false
+.\.venv-gpu\Scripts\python.exe -m streamlit run src/neuropilot/agent/app.py --server.address 127.0.0.1 --server.port 8502 --server.headless true --server.fileWatcherType none --browser.gatherUsageStats false
 ```
 
-Open http://127.0.0.1:8501. Every PDF requires explicit URL/destination confirmation. The annotation review server remains separate on port 8765.
+Open http://127.0.0.1:8502. Every PDF requires explicit URL/destination confirmation. The annotation review server remains separate on port 8765.
+
+Voice commands: [recording, local transcription, execution and privacy guide](docs/VOICE_COMMANDS.md). Use the verified working-copy app on port 8502; port 8501 may serve a separate copied project. [Final functional audit](reports/final_chrome_verification/FINAL_FUNCTIONAL_AUDIT.md) records actual Chrome, voice, model and regression evidence.

@@ -17,11 +17,11 @@ def main():
         if request.get('user_confirmed') is not True:
             raise ValueError('Explicit download confirmation is required')
         pending=request['pending']
-        result=AgentExecutor(None,download_folder=pending['folder']).approve_pending(pending)
+        result=AgentExecutor(None,download_folder=pending['folder'],browser_channel=pending.get('browser_channel')).approve_pending(pending)
     else:
         agent=AgentExecutor(NLU(),mode=request.get('mode','hybrid'),dom_disabled=request.get('dom_disabled',False),
-                            headless=request.get('headless',True))
-        result=agent.run(request['command'],current_url=request.get('current_url'),start_urls=request.get('start_urls'),
+                            headless=request.get('headless',True),browser_channel=request.get('browser_channel'))
+        result=agent.run(request['command'],current_url=request.get('current_url'),start_urls=request.get('start_urls'),input_source=request.get('input_source','typed'),
                          on_event=lambda row:print(json.dumps(row,default=str),flush=True))
     Path(request['result_path']).write_text(json.dumps(result,indent=2,default=str),encoding='utf-8')
 

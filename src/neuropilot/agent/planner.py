@@ -68,10 +68,10 @@ def make_plan(command, prediction, current_url=None):
         website=site or website
     query=first('QUERY','FILE_NAME')
     # Preserve the complete explicit query even when the token head misses a boundary.
-    literal=re.match(r'^\s*search\s+for\s+(.+)$',command,re.I)
+    literal=re.match(r'^\s*(?:search\s+for|find\s+(?:documents?|papers?|files?)\s+(?:about|on|for))\s+(.+)$',command,re.I)
     followup=re.search(r'\bopen\s+(?:the\s+)?(?:top|first)(?:\s+relevant)?(?:\s+search)?\s+result\b.*\bdownload\b.*\bpdf\b',command,re.I)
     if literal and not followup:
-        query=re.sub(r'\s+on\s+(?:arxiv(?:\.org)?|wikipedia)\.?\s*$','',literal.group(1),flags=re.I).strip()
+        query=re.sub(r'\s+on\s+(?:arxiv(?:\.org)?|wikipedia)\.?\s*$','',literal.group(1),flags=re.I).strip().rstrip('.')
     workflow=bool(re.search(r'\bsearch\b',command,re.I) and followup)
     steps=[]
     if workflow:
@@ -112,9 +112,24 @@ def make_plan(command, prediction, current_url=None):
         direction=(first('DIRECTION') or '').lower()
         if direction not in ['up','down','left','right','top','bottom']:
             raise ClarificationNeeded('Which direction should I scroll?')
-        amount_text=(first('AMOUNT') or '650 pixels').lower()
-        match=re.search(r'\d+',amount_text)
-        number=int(match.group()) if match else next((n for word,n in [('one',1),('two',2),('three',3)] if word in amount_text),650)
+        explicit_amount=re.search(r'\b(?:up|down|left|right)\s+(.+?\s+(?:pixels?|pages?|screens?))\b',command,re.I)
+        amount_text=(explicit_amount.group(1) if explicit_amount else first('AMOUNT') or '650 pixels').lower()
+        numeric=re.search(r'(?<!\w)-?\d+',amount_text)
+        if numeric:
+            number=int(numeric.group())
+        else:
+            words=re.findall(r'[a-z]+',amount_text)
+            values=dict(zip('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(),range(20)))
+            values.update(dict(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(),range(20,100,10))))
+            number=0
+            for word in words:
+                if word in values: number+=values[word]
+                elif word=='hundred': number=max(1,number)*100
+                elif word=='thousand': number=max(1,number)*1000
+                elif word not in ['and','pixel','pixels','page','pages','screen','screens']:
+                    raise ClarificationNeeded('Specify an exact positive scroll amount in pixels or pages')
+        if number<=0:
+            raise ClarificationNeeded('Scroll amount must be positive')
         amount=number*(750 if 'page' in amount_text or 'screen' in amount_text else 1)
         steps=[{'action':'scroll','direction':direction,'amount':min(5000,max(1,amount))}]
     plan={'id':uuid.uuid4().hex[:12],'command':command,'intent':intent,

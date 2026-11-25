@@ -10,6 +10,9 @@ import json
 import os
 import subprocess
 import uuid
+import time
+from neuropilot.agent.voice import SpeechRecognizer,SpeechError,audio_digest,submission_key
+from neuropilot.agent.trace import Trace
 
 st.set_page_config(page_title='NeuroPilot agent demo',layout='wide')
 st.title('NeuroPilot — minimal browser agent')
@@ -19,6 +22,40 @@ st.caption('CPU inference · DOM/accessibility first · provisional-label models
 @st.cache_resource
 def get_nlu():
     return NLU()
+
+
+@st.cache_resource
+def get_speech():
+    return SpeechRecognizer()
+
+
+def prepare_command(command,source,current_url,start_url,mode,forced,visible,channel):
+    prediction=get_nlu().predict(command)
+    try:
+        plan=make_plan(command,prediction,current_url)
+    except (ClarificationNeeded,UnsupportedInstruction,ValueError) as exc:
+        trace=Trace(ROOT/'artifacts/agent_runs')
+        trace.emit('prediction',command=command,prediction=prediction,input_source=source)
+        result={'status':'rejected' if isinstance(exc,UnsupportedInstruction) else 'clarification_required',
+            'reason':str(exc),'prediction':prediction,'plan':None,'steps':0,'retries':0,
+            'elapsed_seconds':0,'trace_path':str(trace.path),'screenshots':[],'step_results':[]}
+        trace.emit('finished',result=result)
+        st.session_state.pop('prepared',None)
+        st.session_state['result']=result
+        return False
+    st.session_state['prepared']={'id':uuid.uuid4().hex,'command':command,'prediction':prediction,
+        'plan':plan,'source':source,'start_url':start_url,'current_url':current_url,
+        'mode':mode,'forced':forced,'visible':visible,'channel':channel}
+    st.session_state.pop('result',None)
+    return True
+
+
+def clear_voice():
+    generation=st.session_state.get('voice_generation',0)
+    st.session_state.pop('voice_recording_'+str(generation),None)
+    st.session_state['voice_generation']=generation+1
+    for key in ['voice_recognized','voice_transcript','voice_transcribed_sha','voice_metadata']:
+        st.session_state.pop(key,None)
 
 
 def browser_worker(payload,on_event=None):
@@ -50,6 +87,13 @@ def browser_worker(payload,on_event=None):
 def show_result(result):
     st.subheader('Final status')
     st.write(result['status'])
+    if not result.get('plan'):
+        st.json(result['prediction'])
+    if result.get('status')=='success':
+        for step in result.get('step_results',[]):
+            if step.get('file_path'):
+                st.success('Valid PDF saved: '+step['file_path'])
+                st.json(step['postcondition'])
     if result.get('reason'):
         st.info(result['reason'])
     a,b,c=st.columns(3)
@@ -66,6 +110,8 @@ def show_result(result):
     st.write('Step log')
     st.json(result.get('step_results',[]))
     st.caption('Trace: '+result['trace_path'])
+    with st.expander('Execution trace'):
+        st.code(Path(result['trace_path']).read_text(encoding='utf-8'),language='json')
     st.download_button('Download run trace',Path(result['trace_path']).read_bytes(),
                        file_name='neuropilot-trace.jsonl',mime='application/jsonl')
 
@@ -77,7 +123,8 @@ with demo:
         start_url=st.text_input('Starting page URL',value='https://arxiv.org')
         mode=st.selectbox('Grounding mode',['hybrid','dom'])
         forced=st.checkbox('Force YOLO (--dom-disabled)',value=False)
-        visible=st.checkbox('Show Chromium window',value=False)
+        channel=st.selectbox('Automation browser',['chrome','chromium'],help='chrome uses installed Google Chrome in an isolated profile')
+        visible=st.checkbox('Show browser window',value=False)
         st.write('Approved download folder')
         st.code(str(APPROVED_DOWNLOAD_ROOT))
         st.caption('PDF requests require a separate confirmation button after the exact URL is known.')
@@ -88,36 +135,70 @@ with demo:
     history=st.session_state.get('page_history',[start_url])
     current_url=history[-1]
     st.caption('Current page: '+current_url)
-    if st.button('Preview prediction and plan',type='primary'):
-        st.session_state.pop('prepared',None)
-        st.session_state.pop('result',None)
-        try:
-            nlu=get_nlu()
-            prediction=nlu.predict(instruction)
-            plan=make_plan(instruction,prediction,current_url)
-            st.session_state['prepared']={'command':instruction,'prediction':prediction,'plan':plan,
-                                         'start_url':start_url,'current_url':current_url,'mode':mode,'forced':forced,'visible':visible}
-            st.session_state.pop('result',None)
-        except (ClarificationNeeded,UnsupportedInstruction,ValueError) as exc:
-            st.error(str(exc))
-            if 'nlu' in locals():
-                st.json(nlu.predict(instruction))
+    pending_now=bool(st.session_state.get('result',{}).get('pending_download'))
+    execute_voice=False
+    if st.button('Preview prediction and plan',type='primary',disabled=pending_now):
+        prepare_command(instruction,'typed',current_url,start_url,mode,forced,visible,channel)
+    with st.expander('Voice Commands',expanded=True):
+        st.caption('Record → transcribe locally → edit → explicitly execute. English, CPU INT8; audio is not saved to disk.')
+        st.caption('If Chrome denies access or no microphone is found, allow Microphone in site settings, reconnect it, or keep using typed input.')
+        generation=st.session_state.get('voice_generation',0)
+        recording=st.audio_input('Record a voice instruction',key='voice_recording_'+str(generation))
+        data=recording.getvalue() if recording else b''
+        digest=audio_digest(data) if data else None
+        if data:
+            st.audio(data,format='audio/wav')
+        if st.button('Transcribe recording',disabled=not data or digest==st.session_state.get('voice_transcribed_sha')):
+            try:
+                with st.spinner('Transcribing on CPU…'):
+                    recognized=get_speech().transcribe(data)
+                st.session_state['voice_recognized']=recognized['text']
+                st.session_state['voice_transcript']=recognized['text']
+                st.session_state['voice_transcribed_sha']=digest
+                st.session_state['voice_metadata']={k:v for k,v in recognized.items() if k!='text'}
+            except Exception as exc:
+                st.error(str(exc) if isinstance(exc,SpeechError) else 'Speech recognition unavailable. Typed commands still work. '+type(exc).__name__)
+        if st.session_state.get('voice_recognized'):
+            st.write('Recognized text:',st.session_state['voice_recognized'])
+        transcript=st.text_area('Editable voice transcript',key='voice_transcript',
+                               placeholder='Recognized words appear here; correct them before executing.')
+        fresh=bool(digest and digest==st.session_state.get('voice_transcribed_sha'))
+        context={'url':start_url,'mode':mode,'forced':forced,'channel':channel}
+        voice_key=submission_key(digest,transcript,context)
+        consumed=voice_key in st.session_state.get('voice_submitted',[])
+        if st.button('Execute Voice Command',disabled=not fresh or not transcript.strip() or consumed or pending_now):
+            st.session_state.setdefault('voice_submitted',[]).append(voice_key)
+            execute_voice=prepare_command(transcript.strip(),'voice',current_url,start_url,mode,forced,visible,channel)
+        st.button('Clear voice recording and transcript',on_click=clear_voice)
+        if consumed:
+            st.caption('This voice submission was already handled. Edit the transcript or clear and record again.')
+    if pending_now:
+        st.info('Confirm or cancel the pending PDF before submitting another instruction.')
     prepared=st.session_state.get('prepared')
     if prepared:
         pred=prepared['prediction']
+        st.caption('Input source: '+prepared['source'])
         a,b,c=st.columns(3)
         a.metric('Intent',pred['intent'])
         b.metric('Confidence',f'{pred["confidence"]:.4f}')
         c.metric('Validation threshold',f'{pred["threshold"]:.4f}')
         st.write('Slots')
         st.json(pred['slots'])
-        st.write('Validated plan')
+        with st.expander('Raw BiLSTM prediction'):
+            st.json(pred)
+        st.write('Validated plan — deterministic planner output')
         st.json(prepared['plan'])
         cal=get_nlu().calibration
         st.caption(f'Calibration: silver validation; accepted precision {cal["accepted_precision"]:.4f}, coverage {cal["coverage"]:.4f}.')
-        changed=(instruction!=prepared['command'] or start_url!=prepared['start_url']
-                 or mode!=prepared['mode'] or forced!=prepared['forced'] or visible!=prepared['visible'])
-        if st.button('Run plan',disabled=changed):
+        changed=((prepared['source']=='typed' and instruction!=prepared['command']) or start_url!=prepared['start_url']
+                 or mode!=prepared['mode'] or forced!=prepared['forced'] or visible!=prepared['visible']
+                 or channel!=prepared['channel']) if prepared['source']=='typed' else (
+                 transcript.strip()!=prepared['command'] or start_url!=prepared['start_url']
+                 or mode!=prepared['mode'] or forced!=prepared['forced'] or channel!=prepared['channel'])
+        consumed=prepared['id'] in st.session_state.get('executed_requests',[])
+        run_clicked=st.button('Run plan',disabled=changed or consumed or pending_now)
+        if (run_clicked or execute_voice) and not consumed:
+            st.session_state.setdefault('executed_requests',[]).append(prepared['id'])
             log_area=st.empty()
             live=[]
             def update(event):
@@ -127,7 +208,8 @@ with demo:
             context_urls=history[-2:] if back and len(history)>1 else [prepared['current_url']]
             result=browser_worker({'command':prepared['command'],'start_urls':context_urls,
                                    'mode':prepared['mode'],'dom_disabled':prepared['forced'],
-                                   'headless':not prepared['visible']},on_event=update)
+                                   'headless':not prepared['visible'],'browser_channel':prepared['channel'],'input_source':prepared['source']},on_event=update)
+            result['input_source']=prepared['source']
             st.session_state['result']=result
             if result.get('final_url') and result['status'] in ['success','confirmation_required']:
                 if back and result['status']=='success' and len(history)>1:
@@ -144,6 +226,15 @@ with demo:
             st.warning('Download requires your explicit confirmation.')
             st.write('PDF URL:',pending['url'])
             st.write('Destination:',pending['folder'])
+            if st.button('Cancel this PDF download'):
+                trace_path=Path(result['trace_path'])
+                with trace_path.open('a',encoding='utf-8') as stream:
+                    stream.write(json.dumps({'event':'download_cancelled','url':pending['url'],
+                        'confirmation':'explicit UI cancellation'})+'\n')
+                result['pending_download']=None
+                result['status']='cancelled'
+                result['reason']='PDF download cancelled; no request sent'
+                st.rerun()
             if st.button('Confirm this PDF download'):
                 try:
                     downloaded=browser_worker({'action':'approve_download','pending':pending,'user_confirmed':True})

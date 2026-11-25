@@ -15,3 +15,7 @@ checkpoints/
 *.ckpt
 *.safetensors
 reports/validation/*.log
+
+reports/final_chrome_verification/runs/
+
+reports/final_chrome_verification/current_run.txt

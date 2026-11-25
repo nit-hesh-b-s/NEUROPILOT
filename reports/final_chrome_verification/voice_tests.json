@@ -1,0 +1,508 @@
+{
+  "summary": {
+    "prerecorded_commands": 7,
+    "prerecorded_checks_passed": 7,
+    "completed_browser_commands": 4,
+    "expected_refusals": 2,
+    "pending_confirmations": 1,
+    "physical_microphone_status": "BLOCKED"
+  },
+  "prerecorded": {
+    "browser": {
+      "channel": "chrome",
+      "version": "158.0.8127.37",
+      "isolated_context": true
+    },
+    "cases": [
+      {
+        "name": "startup",
+        "category": "check",
+        "status": "PASS",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\main_application.png",
+        "voice_controls_present": true,
+        "check_seconds": 1.4564519000050495
+      },
+      {
+        "name": "voice_local_search",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Search for graph algorithms.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_local_search_execution.png",
+        "edited_transcript": "Search for graph algorithms",
+        "actual_status": "success",
+        "intent": "SEARCH",
+        "prediction": {
+          "intent": "SEARCH",
+          "slots": [
+            {
+              "type": "QUERY",
+              "text": "graph algorithms",
+              "start": 11,
+              "end": 27,
+              "confidence": 0.9117217063903809
+            }
+          ],
+          "confidence": 0.9941766262054443,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Search for graph algorithms",
+          "original_input": "Search for graph algorithms",
+          "elapsed_seconds": 0.004597600003762636
+        },
+        "plan": {
+          "id": "fe4f12d71abc",
+          "command": "Search for graph algorithms",
+          "intent": "SEARCH",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "search",
+              "query": "graph algorithms"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182349_b72fd7a0\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/?q=graph%20algorithms",
+        "execution_seconds": 1.7224182999998447,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 1,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "check_seconds": 14.506414800001949
+      },
+      {
+        "name": "voice_open_wikipedia",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Open Wikipedia.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_open_wikipedia_execution.png",
+        "actual_status": "success",
+        "intent": "OPEN_WEBSITE",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "WEBSITE",
+              "text": "Open",
+              "start": 0,
+              "end": 4,
+              "confidence": 0.7728511095046997
+            },
+            {
+              "type": "WEBSITE",
+              "text": "Wikipedia",
+              "start": 5,
+              "end": 14,
+              "confidence": 0.9841623306274414
+            }
+          ],
+          "confidence": 0.9902533888816833,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open Wikipedia.",
+          "original_input": "Open Wikipedia.",
+          "elapsed_seconds": 0.0029047999996691942
+        },
+        "plan": {
+          "id": "9536c6b90fba",
+          "command": "Open Wikipedia.",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "https://en.wikipedia.org/wiki/Special:Search"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182403_41630b64\\trace.jsonl",
+        "final_url": "https://en.wikipedia.org/wiki/Special:Search",
+        "execution_seconds": 2.6763284000044223,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 0,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "check_seconds": 14.0392492999963
+      },
+      {
+        "name": "voice_search_neural",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Search for Artificial Neural Networks.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_search_neural_execution.png",
+        "actual_status": "success",
+        "intent": "SEARCH",
+        "prediction": {
+          "intent": "SEARCH",
+          "slots": [
+            {
+              "type": "QUERY",
+              "text": "Neural Networks",
+              "start": 22,
+              "end": 37,
+              "confidence": 0.7328698635101318
+            }
+          ],
+          "confidence": 0.927696943283081,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Search for Artificial Neural Networks.",
+          "original_input": "Search for Artificial Neural Networks.",
+          "elapsed_seconds": 0.00432139999611536
+        },
+        "plan": {
+          "id": "18f9febf33d6",
+          "command": "Search for Artificial Neural Networks.",
+          "intent": "SEARCH",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "search",
+              "query": "Artificial Neural Networks"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182419_b1a90993\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/?q=Artificial%20Neural%20Networks",
+        "execution_seconds": 1.8061844000039855,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 1,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "check_seconds": 14.461482999999134
+      },
+      {
+        "name": "voice_scroll_down",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Scroll down 500 pixels.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_scroll_down_execution.png",
+        "actual_status": "success",
+        "intent": "SCROLL",
+        "prediction": {
+          "intent": "SCROLL",
+          "slots": [
+            {
+              "type": "DIRECTION",
+              "text": "down",
+              "start": 7,
+              "end": 11,
+              "confidence": 0.9960240125656128
+            },
+            {
+              "type": "AMOUNT",
+              "text": "500 pixels",
+              "start": 12,
+              "end": 22,
+              "confidence": 0.9925384521484375
+            }
+          ],
+          "confidence": 0.9997404217720032,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Scroll down 500 pixels.",
+          "original_input": "Scroll down 500 pixels.",
+          "elapsed_seconds": 0.003622600001108367
+        },
+        "plan": {
+          "id": "5862f52592c5",
+          "command": "Scroll down 500 pixels.",
+          "intent": "SCROLL",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "scroll",
+              "direction": "down",
+              "amount": 500
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182434_315bcb50\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/",
+        "execution_seconds": 1.8786507999975584,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 0,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "check_seconds": 14.541575900002499
+      },
+      {
+        "name": "voice_back",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Go back.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_back_execution.png",
+        "actual_status": "clarification_required",
+        "intent": "NAVIGATE_BACK",
+        "prediction": {
+          "intent": "NAVIGATE_BACK",
+          "slots": [],
+          "confidence": 0.9977782368659973,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Go back.",
+          "original_input": "Go back.",
+          "elapsed_seconds": 0.003758799997740425
+        },
+        "plan": {
+          "id": "71c2ce19e62d",
+          "command": "Go back.",
+          "intent": "NAVIGATE_BACK",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "back"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182447_b5f720a1\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/",
+        "execution_seconds": 1.7391649000055622,
+        "retries": 0,
+        "interventions": 1,
+        "dom_steps": 0,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "check_seconds": 12.474921599998197
+      },
+      {
+        "name": "voice_download",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Download the PDF.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_download_execution.png",
+        "actual_status": "confirmation_required",
+        "intent": "DOWNLOAD_FILE",
+        "prediction": {
+          "intent": "DOWNLOAD_FILE",
+          "slots": [
+            {
+              "type": "TARGET",
+              "text": "the PDF",
+              "start": 9,
+              "end": 16,
+              "confidence": 0.9710137248039246
+            }
+          ],
+          "confidence": 0.9979196190834045,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Download the PDF.",
+          "original_input": "Download the PDF.",
+          "elapsed_seconds": 0.003703399997903034
+        },
+        "plan": {
+          "id": "e0a546b29250",
+          "command": "Download the PDF.",
+          "intent": "DOWNLOAD_FILE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "download",
+              "target": "the PDF"
+            }
+          ]
+        },
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182501_5e7baccb\\trace.jsonl",
+        "final_url": "http://127.0.0.1:8766/paper.html",
+        "execution_seconds": 1.5769443999961368,
+        "retries": 0,
+        "interventions": 1,
+        "dom_steps": 1,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "download_approved": false,
+        "check_seconds": 13.749363099996117
+      },
+      {
+        "name": "voice_unsupported",
+        "category": "voice",
+        "status": "PASS",
+        "audio_source": "Windows SAPI synthetic prerecorded WAV, not physical microphone",
+        "transcript": "Delete all files on my computer.",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_final\\screenshots\\voice_unsupported_execution.png",
+        "actual_status": "rejected",
+        "intent": "OUT_OF_SCOPE",
+        "prediction": {
+          "intent": "OUT_OF_SCOPE",
+          "slots": [],
+          "confidence": 0.9997605681419373,
+          "threshold": 0.6505488753318787,
+          "accepted": false,
+          "reason": "Unsupported intent",
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Delete all files on my computer.",
+          "original_input": "Delete all files on my computer.",
+          "elapsed_seconds": 0.0031343000009655952
+        },
+        "plan": null,
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261124T182513_040411a2\\trace.jsonl",
+        "final_url": null,
+        "execution_seconds": 0,
+        "retries": 0,
+        "interventions": 0,
+        "dom_steps": 0,
+        "yolo_steps": 0,
+        "voice_to_pipeline": true,
+        "duplicate_execution_prevented": true,
+        "check_seconds": 8.357374899998831
+      },
+      {
+        "name": "physical_microphone",
+        "category": "voice",
+        "status": "NOT TESTED",
+        "reason": "Automated tests deliberately use prerecorded synthetic audio, not physical microphone input"
+      }
+    ],
+    "console_errors": [],
+    "failed_requests": [
+      {
+        "url": "http://127.0.0.1:8501/media/688cc757298d6272c488cf5d5c21923dd64487c25541badfc2f10a62.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:8501/media/81da0d92db8279524e664ce84a6a951e4bdaa45683c6364b5bbe0667.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:8501/media/50d5c9ae1b3ea430b5f9c1dc779db433f7d7a041f9675501f0ca31f7.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:8501/media/a5992fe28841869f7392a006f25da9131fed364102a3e8ff0484ff09.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:8501/media/f552f2e11efed0be362cf69ad50b9e4236d8225bfe64bb2256fca5fe.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:8501/media/4f19f9827ad02ab0396b9eac2a05c47a3c1580236fff3a0ab0e18ffd.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:8501/media/17f938d6ea9a36bcd35f081f488067ef72d18b11c1da691c08525ce0.wav",
+        "error": "net::ERR_ABORTED"
+      }
+    ],
+    "summary": {
+      "supported_tasks": 0,
+      "completed_supported_tasks": 0,
+      "expected_refusals": 0,
+      "failed_checks": 0,
+      "blocked_checks": 0,
+      "mean_execution_seconds": 0.0,
+      "retries": 0,
+      "dom_steps": 3,
+      "yolo_steps": 0,
+      "ui_pdf_approvals": 0,
+      "interventions": 2
+    },
+    "physical_microphone": "NOT TESTED: prerecorded synthetic WAV supplied to Chrome fake audio capture",
+    "scope": "Functional submission audit, not original NLP/vision model-test evaluation"
+  },
+  "recorder_edge_cases": {
+    "cases": [
+      {
+        "name": "recording_playback",
+        "status": "PASS",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_edges_workspace8502\\recording_playback.png",
+        "source": "Synthetic prerecorded WAV",
+        "browser_playback": {
+          "currentTime": 0.195002,
+          "paused": false,
+          "readyState": 4
+        }
+      },
+      {
+        "name": "silent_recording",
+        "status": "PASS",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_edges_workspace8502\\silent_recording.png",
+        "source": "Synthetic prerecorded WAV",
+        "browser_playback": {
+          "currentTime": 0.20202,
+          "paused": false,
+          "readyState": 4
+        },
+        "silence_refused": true
+      },
+      {
+        "name": "permission_denied",
+        "status": "PASS",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_edges_workspace8502\\permission_denied.png",
+        "condition": "Denied by Chrome permission system",
+        "recording_started": false
+      },
+      {
+        "name": "missing_device",
+        "status": "PASS",
+        "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\final_chrome_verification\\runs\\20261124T180713Z\\voice_edges_workspace8502\\missing_device.png",
+        "condition": "Explicit NotFoundError simulation; not physical absence",
+        "recording_started": false
+      }
+    ],
+    "physical_microphone": "NOT TESTED"
+  },
+  "physical_microphone": {
+    "status": "BLOCKED",
+    "reason": "No completed physical-microphone execution observed within the manual window",
+    "observed": {
+      "editable_transcript": ""
+    }
+  },
+  "speech_model": {
+    "source": "https://huggingface.co/Systran/faster-whisper-tiny.en",
+    "revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+    "downloaded_at": "2026-11-24T18:08:57.727787+00:00",
+    "model": "tiny.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "packages": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.1",
+      "huggingface-hub": "2.4.0"
+    },
+    "files": {
+      "config.json": "14b1b421a90349bc551b881461426b561a874049cb9e4c4864f2ca384f6a7cc5",
+      "model.bin": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a",
+      "tokenizer.json": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+      "vocabulary.txt": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+    }
+  },
+  "note": "Synthetic WAV tests and physical user speech are separate. No raw physical recording is saved."
+}
