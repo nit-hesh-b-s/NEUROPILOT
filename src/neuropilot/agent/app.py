@@ -92,7 +92,7 @@ def show_result(result):
     if result.get('status')=='success':
         for step in result.get('step_results',[]):
             if step.get('file_path'):
-                st.success('Valid PDF saved: '+step['file_path'])
+                st.success(('Valid dataset archive saved: ' if step.get('kind')=='zip' else 'Valid PDF saved: ')+step['file_path'])
                 st.json(step['postcondition'])
     if result.get('reason'):
         st.info(result['reason'])
@@ -107,6 +107,13 @@ def show_result(result):
         st.image(str(overlays[-1]),caption='Actual YOLO detections and confidence',use_container_width=True)
     elif result.get('screenshots'):
         st.image(result['screenshots'][-1],caption='Final browser screenshot; no YOLO was needed',use_container_width=True)
+    if result.get('dataset_candidates'):
+        st.write('Matching datasets')
+        st.dataframe([{k:r.get(k) for k in ['title','bytes','license','page_url']} for r in result['dataset_candidates']],use_container_width=True)
+    if result.get('pending_download',{}):
+        pending=result['pending_download']
+        if pending.get('total'):
+            st.write(f"Datasets saved: {pending.get('approved_count',0)} / {pending['total']}")
     st.write('Step log')
     st.json(result.get('step_results',[]))
     st.caption('Trace: '+result['trace_path'])
@@ -127,11 +134,12 @@ with demo:
         visible=st.checkbox('Show browser window',value=False)
         st.write('Approved download folder')
         st.code(str(APPROVED_DOWNLOAD_ROOT))
-        st.caption('PDF requests require a separate confirmation button after the exact URL is known.')
+        st.caption('File downloads require a separate confirmation button after the exact URL is known.')
     instruction=st.text_area('Instruction',placeholder='Search for graph neural networks on arxiv.org',height=90)
     if st.session_state.get('history_origin')!=start_url:
         st.session_state['history_origin']=start_url
         st.session_state['page_history']=[start_url]
+        st.session_state.pop('viewport_state',None)
     history=st.session_state.get('page_history',[start_url])
     current_url=history[-1]
     st.caption('Current page: '+current_url)
@@ -173,10 +181,15 @@ with demo:
         if consumed:
             st.caption('This voice submission was already handled. Edit the transcript or clear and record again.')
     if pending_now:
-        st.info('Confirm or cancel the pending PDF before submitting another instruction.')
+        st.info('Confirm or cancel the pending download before submitting another instruction.')
     prepared=st.session_state.get('prepared')
     if prepared:
         pred=prepared['prediction']
+        interpretation=prepared['plan'].get('interpretation')
+        if interpretation:
+            st.info(('Plan source: BiLSTM intent with explicit command arguments.' if interpretation['source']=='neural_with_explicit_arguments' else 'The BiLSTM abstained or disagreed; this plan uses explicit supported browser syntax.')+' Raw model output and confidence are shown separately.')
+            st.write('Planned intent:',prepared['plan']['intent'])
+
         st.caption('Input source: '+prepared['source'])
         a,b,c=st.columns(3)
         a.metric('Intent',pred['intent'])
@@ -208,8 +221,9 @@ with demo:
             context_urls=history[-2:] if back and len(history)>1 else [prepared['current_url']]
             result=browser_worker({'command':prepared['command'],'start_urls':context_urls,
                                    'mode':prepared['mode'],'dom_disabled':prepared['forced'],
-                                   'headless':not prepared['visible'],'browser_channel':prepared['channel'],'input_source':prepared['source']},on_event=update)
+                                   'headless':not prepared['visible'],'browser_channel':prepared['channel'],'input_source':prepared['source'],'viewport_state':st.session_state.get('viewport_state')},on_event=update)
             result['input_source']=prepared['source']
+            if result.get('viewport_state'):st.session_state['viewport_state']=result['viewport_state']
             st.session_state['result']=result
             if result.get('final_url') and result['status'] in ['success','confirmation_required']:
                 if back and result['status']=='success' and len(history)>1:
@@ -224,28 +238,41 @@ with demo:
         pending=result.get('pending_download')
         if result['status']=='confirmation_required' and pending:
             st.warning('Download requires your explicit confirmation.')
-            st.write('PDF URL:',pending['url'])
+            is_dataset=pending.get('kind')=='zip'
+            st.write('Dataset URL:' if is_dataset else 'PDF URL:',pending['url'])
+            if is_dataset:
+                st.write('Dataset:',pending.get('title','Dataset archive'))
+                st.write('Published size (bytes):',pending.get('expected_bytes',0),'License:',pending.get('license','Not specified'))
             st.write('Destination:',pending['folder'])
-            if st.button('Cancel this PDF download'):
+            if st.button('Cancel remaining dataset downloads' if is_dataset else 'Cancel this PDF download'):
                 trace_path=Path(result['trace_path'])
                 with trace_path.open('a',encoding='utf-8') as stream:
                     stream.write(json.dumps({'event':'download_cancelled','url':pending['url'],
                         'confirmation':'explicit UI cancellation'})+'\n')
                 result['pending_download']=None
-                result['status']='cancelled'
-                result['reason']='PDF download cancelled; no request sent'
+                result['status']='partially_completed' if pending.get('approved_count',0) else 'cancelled'
+                result['reason']=f"Cancelled remaining dataset downloads; {pending.get('approved_count',0)} files already saved" if is_dataset else 'PDF download cancelled; no request sent'
                 st.rerun()
-            if st.button('Confirm this PDF download'):
+            if st.button('Confirm this dataset download' if is_dataset else 'Confirm this PDF download'):
                 try:
                     downloaded=browser_worker({'action':'approve_download','pending':pending,'user_confirmed':True})
-                    result['status']='success'
-                    result['steps']+=1
                     result['elapsed_seconds']+=downloaded.get('elapsed_seconds',0)
-                    result['pending_download']=None
                     result['step_results'].append(downloaded)
-                    result['reason']='Confirmed PDF downloaded and validated'
+                    queue=pending.get('queue',[])
+                    approved_count=pending.get('approved_count',0)+1
+                    if queue:
+                        result['status']='confirmation_required'
+                        result['pending_download']={**queue[0],'queue':queue[1:],'total':pending['total'],
+                            'approved_count':approved_count,'trace_path':pending['trace_path'],
+                            'browser_channel':pending.get('browser_channel'),'plan_id':pending.get('plan_id')}
+                        result['reason']=f"{approved_count} of {pending['total']} datasets saved. Confirm the next archive."
+                    else:
+                        result['status']='success'
+                        result['steps']+=1
+                        result['pending_download']=None
+                        result['reason']=f"{approved_count} dataset archive(s) downloaded and verified" if is_dataset else 'Confirmed PDF downloaded and validated'
                     st.session_state['result']=result
-                    st.success('Valid PDF saved: '+downloaded['file_path'])
+                    st.success(('Valid dataset archive saved: ' if is_dataset else 'Valid PDF saved: ')+downloaded['file_path'])
                     st.json(downloaded['postcondition'])
                     st.rerun()
                 except Exception as exc:

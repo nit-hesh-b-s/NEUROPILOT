@@ -12,6 +12,8 @@ from .nlu import ROOT
 from .planner import make_plan,validate_plan,safe_url,ClarificationNeeded,UnsupportedInstruction
 from .grounding import Grounder,CONTROLS
 from .trace import Trace
+from .datasets import search_kaggle,collect_current,pending_dataset
+from .downloads import stream_zip
 
 APPROVED_DOWNLOAD_ROOT=ROOT/'artifacts/downloads'
 
@@ -77,7 +79,26 @@ class AgentExecutor:
         action=step['action']
         before={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
         choice=None
-        if action=='navigate':
+        if action=='dataset_search':
+            if step['provider']=='kaggle':
+                candidates,source=search_kaggle(page,step['query'],step['count'])
+                self._check_page(page)
+            else:
+                page,searched=self._step(page,context,{'action':'search','query':step['query']},trace,index,approval)
+                candidates,source=collect_current(page,step['count'])
+            self.dataset_candidates=candidates
+            return page,{'status':'success','grounding_method':source['method'],
+                'dataset_candidates':candidates,'postcondition':{'name':'Actual matching dataset archives found',
+                'passed':True,'query':step['query'],'count':len(candidates),'source':source},'url':page.url}
+        elif action=='request_datasets':
+            candidates=getattr(self,'dataset_candidates',[])
+            if len(candidates)<step['count']:
+                raise ClarificationNeeded('Search for matching datasets before requesting downloads.')
+            items=[pending_dataset(r,self.folder) for r in candidates[:step['count']]]
+            pending={**items[0],'queue':items[1:],'total':len(items),'approved_count':0,'plan_id':trace.plan_id}
+            return page,{'status':'confirmation_required','grounding_method':'dataset_metadata',
+                'pending_download':pending,'reason':f'Found {len(items)} datasets. Confirm each exact archive URL and destination before downloading.'}
+        elif action=='navigate':
             url=safe_url(step['url'])
             if pdf_url(url):
                 return page,self._download(context,{'url':url,'folder':str(self.folder),'plan_id':trace.plan_id},approval)
@@ -171,6 +192,11 @@ class AgentExecutor:
                     'reason':'Confirm this PDF URL and approved destination before any download request',
                     'grounding_method':pending.get('grounding',{}).get('method','direct')}
         url=safe_url(pending['url'])
+        if pending.get('kind')=='zip' or url.lower().split('?')[0].endswith('.zip'):
+            path,checked=stream_zip({**pending,'url':url},self.folder)
+            return {'status':'success','grounding_method':pending.get('grounding',{}).get('method','dataset_metadata'),
+                'file_path':path,'download_transport':'bounded_zip_stream','kind':'zip',
+                'postcondition':{'name':'Approved nonempty ZIP exists and validates','passed':True,**checked},'url':url}
         self.folder.mkdir(parents=True,exist_ok=True)
         response=context.request.get(url,timeout=30000)
         if not response.ok:
@@ -194,7 +220,7 @@ class AgentExecutor:
                 'postcondition':{'name':'Approved, nonempty, valid PDF exists','passed':True,**checked},
                 'url':url,'overlay_path':pending.get('grounding',{}).get('overlay_path')}
 
-    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None,input_source='typed'):
+    def run(self,command,current_url=None,start_urls=None,approval=None,on_event=None,input_source='typed',viewport_state=None):
         trace=Trace(ROOT/'artifacts/agent_runs')
         original_emit=trace.emit
         def emit(event,**fields):
@@ -241,6 +267,10 @@ class AgentExecutor:
                     response=page.goto(safe_url(url),wait_until='domcontentloaded',timeout=20000)
                     if response and response.status>=400:
                         raise ValueError(f'Start-page HTTP {response.status}: {url}')
+                if viewport_state and viewport_state.get('url')==page.url:
+                    position=viewport_state.get('scroll',[0,0])
+                    page.evaluate('p=>scrollTo(p[0],p[1])',position)
+                    page.wait_for_timeout(100)
                 trace.emit('browser_ready',url=page.url,browser=self.browser_info)
                 for index,step in enumerate(plan['steps'],1):
                     outcome=None
@@ -283,6 +313,7 @@ class AgentExecutor:
                     if status!='success':
                         break
                 final_url=page.url
+                viewport_state={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
                 browser.close()
         except Exception as exc:
             status=('clarification_required' if isinstance(exc,ClarificationNeeded) else 'failed')
@@ -295,7 +326,7 @@ class AgentExecutor:
         result={'input_source':input_source,'status':status,'reason':reason,'prediction':prediction,'plan':plan,
                 'steps':completed,'retries':retries,'interventions':int(status in ['clarification_required','confirmation_required']),
                 'elapsed_seconds':time.perf_counter()-started,'trace_path':str(trace.path),
-                'browser':self.browser_info,'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
+                'viewport_state':viewport_state,'dataset_candidates':getattr(self,'dataset_candidates',[]),'browser':self.browser_info,'screenshots':screenshots,'step_results':records,'final_url':final_url,'pending_download':pending}
         trace.emit('finished',result=result)
         return result
 
