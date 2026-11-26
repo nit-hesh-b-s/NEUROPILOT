@@ -14,7 +14,7 @@ STEP_SCHEMAS=[
  {'type':'object','properties':{'action':{'const':'scroll'},'direction':{'enum':['up','down','left','right','top','bottom']},'amount':{'type':'integer','minimum':1,'maximum':5000}},'required':['action','direction','amount'],'additionalProperties':False},
 ]
 PLAN_SCHEMA={'type':'object','properties':{'id':{'type':'string'},'command':{'type':'string'},
- 'intent':{'enum':SUPPORTED},'workflow':{'enum':['single','arxiv_pdf']},
+ 'intent':{'enum':SUPPORTED},'workflow':{'enum':['single','arxiv_pdf','browser_sequence']},'routing':{'const':'deterministic_browser_sequence'},
  'steps':{'type':'array','minItems':1,'maxItems':8,'items':{'oneOf':STEP_SCHEMAS}}},
  'required':['id','command','intent','workflow','steps'],'additionalProperties':False}
 
@@ -47,6 +47,9 @@ def validate_plan(plan):
 
 def make_plan(command, prediction, current_url=None):
     from .goal_parser import parse_goal
+    from .browser_sequence import browser_sequence
+    sequence=browser_sequence(command,current_url)
+    if sequence:return validate_plan(sequence)
     routing=parse_goal(command)
     if routing['kind']=='research_collection':
         raise ClarificationNeeded('This is a research collection goal. Use the Research Collection plan rather than a single download action.')

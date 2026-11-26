@@ -132,7 +132,7 @@ def validate_file(path,expected=None):
     return details
 
 
-def approved_download(pending,approval):
+def _download_once(pending,approval):
     """Approval is bound to the exact URL, full destination and byte budget."""
     destination=Path(pending['destination']).resolve();root=APPROVED_DOWNLOAD_ROOT.resolve()
     if root not in destination.parents:raise ValueError('Destination is outside the approved download root')
@@ -172,3 +172,19 @@ def approved_download(pending,approval):
         if exc.code in [401,403]:raise ValueError(f'Source requires authorization or denied access (HTTP {exc.code}); configure the source account if required') from exc
         raise ValueError(f'File request failed: HTTP {exc.code}') from exc
     finally:part.unlink(missing_ok=True)
+
+
+def approved_download(pending,approval):
+    """Retry a transient/truncated transfer once; URL, destination and budget stay identical."""
+    errors=[]
+    for attempt in range(2):
+        try:
+            result=_download_once(pending,approval)
+            result['transfer_attempts']=attempt+1
+            result['previous_transfer_errors']=errors
+            return result
+        except Exception as exc:
+            transient=isinstance(exc,(urllib.error.URLError,TimeoutError,ConnectionError)) or str(exc)=='Incomplete download'
+            if attempt or not transient or Path(pending['destination']).exists():raise
+            errors.append(type(exc).__name__+': '+str(exc))
+            import time;time.sleep(1)

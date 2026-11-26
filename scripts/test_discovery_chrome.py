@@ -15,7 +15,7 @@ def main():
     args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     (out/'screenshots').mkdir()
     commands={
-    'local':('http://127.0.0.1:8766/collect/index.html','Find files related to CNN image classification and download the top result'),
+    'local':('http://127.0.0.1:8766/collect/index.html','Find files related to CNN image classification and download the available files'),
     'google':('https://www.google.com','give me the top results on MCP server projects'),
     'github':('https://github.com','Show me the top 3 results about MCP server projects'),
     'kaggle':('https://www.kaggle.com/datasets','find datasets related to Convolutional Neural networks and download the top result'),

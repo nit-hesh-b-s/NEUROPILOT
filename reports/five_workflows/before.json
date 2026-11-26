@@ -1,0 +1,214 @@
+{
+  "arxiv": {
+    "url": "https://arxiv.org",
+    "instruction": "Find two recent papers about transformer architectures, open their abstract pages, and download the available PDFs after asking for my approval.",
+    "raw_bilstm": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9033552408218384,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find two recent papers about transformer architectures, open their abstract pages, and download the available PDFs after asking for my approval.",
+      "original_input": "Find two recent papers about transformer architectures, open their abstract pages, and download the available PDFs after asking for my approval.",
+      "elapsed_seconds": 0.006011299992678687
+    },
+    "research_routing": {
+      "kind": "clarification_required",
+      "parser": "deterministic",
+      "reason": "An action or date constraint is unsupported. Use explicit abstract, PDF and report clauses."
+    },
+    "search_routing": null,
+    "simple_plan": {
+      "error": "An action or date constraint is unsupported. Use explicit abstract, PDF and report clauses."
+    }
+  },
+  "huggingface": {
+    "url": "https://huggingface.co/datasets",
+    "instruction": "Search for sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval.",
+    "raw_bilstm": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9907354712486267,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Search for sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval.",
+      "original_input": "Search for sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval.",
+      "elapsed_seconds": 0.00411369999346789
+    },
+    "research_routing": {
+      "kind": "simple",
+      "parser": "deterministic"
+    },
+    "search_routing": {
+      "workflow_type": "search_collect",
+      "original_instruction": "Search for sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval.",
+      "query": "sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval",
+      "starting_url": "https://huggingface.co/datasets",
+      "provider": "huggingface",
+      "resource_kind": "dataset",
+      "result_limit": 5,
+      "count_explicit": false,
+      "inspect_pages": 8,
+      "max_mib": 50,
+      "allow_fallback": true,
+      "download_requested": true,
+      "find_files": true,
+      "extensions": [
+        ".csv",
+        ".parquet"
+      ],
+      "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+    },
+    "simple_plan": {
+      "error": "Multiple dataset downloads are not supported by this prototype. Use short browser commands and confirmed PDF downloads; no action was executed."
+    }
+  },
+  "github": {
+    "url": "https://github.com",
+    "instruction": "Find three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files.",
+    "raw_bilstm": {
+      "intent": "FIND_DOCUMENT",
+      "slots": [
+        {
+          "type": "QUERY",
+          "text": "any PDF",
+          "start": 108,
+          "end": 115,
+          "confidence": 0.4723898768424988
+        }
+      ],
+      "confidence": 0.987461507320404,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 1,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files.",
+      "original_input": "Find three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files.",
+      "elapsed_seconds": 0.002580200001830235
+    },
+    "research_routing": {
+      "kind": "simple",
+      "parser": "deterministic"
+    },
+    "search_routing": {
+      "workflow_type": "search_collect",
+      "original_instruction": "Find three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files.",
+      "query": "three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files",
+      "starting_url": "https://github.com",
+      "provider": "github",
+      "resource_kind": "pdf",
+      "result_limit": 5,
+      "count_explicit": false,
+      "inspect_pages": 8,
+      "max_mib": 50,
+      "allow_fallback": true,
+      "download_requested": false,
+      "find_files": true,
+      "extensions": [
+        ".pdf"
+      ],
+      "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+    },
+    "simple_plan": {
+      "id": "897fbf77122d",
+      "command": "Find three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files.",
+      "intent": "FIND_DOCUMENT",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "search",
+          "query": "any PDF"
+        }
+      ]
+    }
+  },
+  "kaggle": {
+    "url": "https://www.kaggle.com/datasets",
+    "instruction": "Find two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval.",
+    "raw_bilstm": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9998063445091248,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval.",
+      "original_input": "Find two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval.",
+      "elapsed_seconds": 0.002814599996781908
+    },
+    "research_routing": {
+      "kind": "simple",
+      "parser": "deterministic"
+    },
+    "search_routing": {
+      "workflow_type": "search_collect",
+      "original_instruction": "Find two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval.",
+      "query": "two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval",
+      "starting_url": "https://www.kaggle.com/datasets",
+      "provider": "kaggle",
+      "resource_kind": "dataset",
+      "result_limit": 5,
+      "count_explicit": false,
+      "inspect_pages": 8,
+      "max_mib": 50,
+      "allow_fallback": true,
+      "download_requested": false,
+      "find_files": true,
+      "extensions": [
+        ".csv",
+        ".tsv",
+        ".json",
+        ".jsonl",
+        ".parquet",
+        ".zip",
+        ".gz"
+      ],
+      "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+    },
+    "simple_plan": {
+      "error": "Unsupported intent. Use a short browser command: open a URL, search, find a document, scroll, go back, or download the PDF."
+    }
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org",
+    "instruction": "Search for convolutional neural networks, open the article, scroll down, and navigate back to the previous page.",
+    "raw_bilstm": {
+      "intent": "NAVIGATE_BACK",
+      "slots": [],
+      "confidence": 0.9975088834762573,
+      "threshold": 0.6505488753318787,
+      "accepted": true,
+      "reason": null,
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Search for convolutional neural networks, open the article, scroll down, and navigate back to the previous page.",
+      "original_input": "Search for convolutional neural networks, open the article, scroll down, and navigate back to the previous page.",
+      "elapsed_seconds": 0.002346099994610995
+    },
+    "research_routing": {
+      "kind": "simple",
+      "parser": "deterministic"
+    },
+    "search_routing": null,
+    "simple_plan": {
+      "id": "fa63949d8853",
+      "command": "Search for convolutional neural networks, open the article, scroll down, and navigate back to the previous page.",
+      "intent": "NAVIGATE_BACK",
+      "workflow": "single",
+      "steps": [
+        {
+          "action": "back"
+        }
+      ]
+    }
+  }
+}

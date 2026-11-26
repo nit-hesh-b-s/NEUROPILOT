@@ -19,6 +19,7 @@ from neuropilot.agent.research_ui import render_research,action_text,progress_te
 from neuropilot.agent.discovery_parser import parse_discovery
 from neuropilot.agent.discovery_runner import make_plan as make_discovery_plan
 from neuropilot.agent.discovery_ui import render_discovery
+from neuropilot.agent.instruction_guide import render_instruction_guide
 
 st.set_page_config(page_title='NeuroPilot agent demo',layout='wide')
 st.title('NeuroPilot — minimal browser agent')
@@ -183,6 +184,7 @@ with demo:
             st.caption('Fallback sources are disclosed. Account restrictions and human-verification checks are never bypassed.')
 
 
+    render_instruction_guide()
     instruction=st.text_area('Instruction',placeholder='Search for graph neural networks on arxiv.org',height=90)
     if st.session_state.get('history_origin')!=start_url:
         st.session_state['history_origin']=start_url
@@ -195,7 +197,7 @@ with demo:
     execute_voice=False
     if st.button('Preview prediction and plan',type='primary',disabled=pending_now):
         prepare_command(instruction,'typed',current_url,start_url,mode,forced,visible,channel)
-    with st.expander('Voice Commands',expanded=True):
+    with st.expander('Voice Commands',expanded=False):
         st.caption('Record → transcribe locally → edit → explicitly execute. English, CPU INT8; audio is not saved to disk.')
         st.caption('If Chrome denies access or no microphone is found, allow Microphone in site settings, reconnect it, or keep using typed input.')
         generation=st.session_state.get('voice_generation',0)
@@ -235,9 +237,14 @@ with demo:
         pred=prepared['prediction']
         st.caption('Input source: '+prepared['source'])
         a,b,c=st.columns(3)
-        a.metric('Intent',pred['intent'])
-        b.metric('Confidence',f'{pred["confidence"]:.4f}')
-        c.metric('Validation threshold',f'{pred["threshold"]:.4f}')
+        if prepared['plan'].get('routing')=='deterministic_browser_sequence':
+            a.metric('Workflow','Browser sequence')
+            b.metric('Actions',len(prepared['plan']['steps']))
+            c.metric('Routing','Deterministic')
+        else:
+            a.metric('Intent',pred['intent'])
+            b.metric('Confidence',f'{pred["confidence"]:.4f}')
+            c.metric('Validation threshold',f'{pred["threshold"]:.4f}')
         st.write('Slots')
         for slot in pred['slots']:
             st.write(slot['type'].replace('_',' ').title()+': '+slot['text'])

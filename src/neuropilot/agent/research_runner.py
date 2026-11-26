@@ -135,7 +135,7 @@ def decide_pdf(state_path,paper_id,url,folder,approved,user_confirmed=False,nlu=
             emit(state,'research_pdf_approved',on_event,paper_id=paper_id,url=url,folder=folder,confirmation_source=confirmation_source)
             try:
                 agent=AgentExecutor(nlu,download_folder=folder,browser_channel=state['browser_channel'],headless=state['headless'])
-                downloaded=agent.approve_pending(pending,confirmation_source=confirmation_source)
+                downloaded=agent.approve_pending({**pending,'stream_download':True},confirmation_source=confirmation_source)
                 downloaded['sha256']=hashlib.sha256(Path(downloaded['file_path']).read_bytes()).hexdigest()
                 paper.update(download_status='verified',download=downloaded,file_path=downloaded['file_path'])
                 emit(state,'research_pdf_verified',on_event,paper_id=paper_id,download=downloaded)

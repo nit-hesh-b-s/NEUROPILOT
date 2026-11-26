@@ -7,6 +7,7 @@ import re
 import time
 from urllib.parse import urlencode,urlparse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 
 ATOM={'a':'http://www.w3.org/2005/Atom'}
@@ -119,6 +120,9 @@ class ArxivSource:
         if target.exists() and time.time()-target.stat().st_mtime<900:
             body=json.loads(target.read_text(encoding='utf-8'))['body'].encode('utf-8');cached=True
         if body is None:
+            cooldown=self.cache/'rate_limit_until.txt'
+            if cooldown.exists() and float(cooldown.read_text())>time.time():
+                raise SourceError('arXiv is in a rate-limit cooldown. Retry after '+str(int(float(cooldown.read_text())-time.time())+1)+' seconds.')
             lock=self.cache/'api.lock'
             try:stream=lock.open('x')
             except FileExistsError as exc:raise SourceError('Another metadata request is in progress; retry after it finishes') from exc
@@ -132,6 +136,14 @@ class ArxivSource:
                     with urllib.request.urlopen(request,timeout=20) as response:
                         body=response.read(2*1024*1024+1)
                         if len(body)>2*1024*1024:raise SourceError('Metadata response exceeded the 2 MiB limit')
+                except urllib.error.HTTPError as exc:
+                    if exc.code==429:
+                        retry=exc.headers.get('Retry-After','60')
+                        try:seconds=max(60,int(retry))
+                        except ValueError:seconds=60
+                        (self.cache/'rate_limit_until.txt').write_text(str(time.time()+seconds))
+                        raise SourceError(f'arXiv temporarily rate-limited metadata requests (HTTP 429). Retry after {seconds} seconds; no paper records were invented.') from exc
+                    raise SourceError(f'arXiv metadata request failed: HTTP {exc.code}; URL: {url}') from exc
                 except (OSError,TimeoutError) as exc:raise SourceError(f'arXiv metadata request failed: {type(exc).__name__}: {exc}; URL: {url}') from exc
                 # Validate before caching; failed service responses must not become a paper list.
                 parse_atom(body,fixture=self.fixture)

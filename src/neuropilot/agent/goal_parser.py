@@ -32,7 +32,7 @@ def parse_goal(text,recent_months=12,today=None):
     if not 1<=count<=5:return fail('Choose between 1 and 5 papers.')
     body=m[2].rstrip('. ')
     # Split only outside quoted titles/topics.
-    pattern=r'"[^"]*"|\'[^\']*\'|\bpublished\b|\bsince\b|,\s*(?:and\s+)?(?=open|download|give|generate)|\s+(?:and\s+)?(?=open their abstracts|download (?:their|the|available)|give me|generate a)'
+    pattern=r'"[^"]*"|\'[^\']*\'|\bpublished\b|\bsince\b|,\s*(?:and\s+)?(?=open|download|give|generate)|\s+(?:and\s+)?(?=open their abstracts|open their abstract pages|download (?:their|the|available)|give me|generate a)'
     boundary=None
     for token in re.finditer(pattern,body,re.I):
         if not token.group().startswith(('"',"'")):
@@ -68,8 +68,9 @@ def parse_goal(text,recent_months=12,today=None):
     rest=tail
     rest=re.sub(r'\bpublished\s+(?:recently|recent|in\s+\d{4}|(?:in\s+)?the\s+last\s+\d+\s+months?)\b','',rest,flags=re.I)
     rest=re.sub(r'\bsince\s+\d{4}-\d{2}-\d{2}\b','',rest,flags=re.I)
-    rest=re.sub(r'\bopen\s+(?:their|the)\s+abstracts?\b','',rest,flags=re.I)
+    rest=re.sub(r'\bopen\s+(?:their|the)\s+abstracts?(?:\s+pages?)?\b','',rest,flags=re.I)
     rest=re.sub(r'\bdownload\s+(?:(?:the|their|available)\s+)*pdfs?\b','',rest,flags=re.I)
+    rest=re.sub(r'\b(?:after\s+(?:asking\s+for|receiving)|with)\s+(?:my|user)\s+approval\b','',rest,flags=re.I)
     rest=re.sub(r'\bgive\s+me\s+a\s+list\s+of\s+(?:(?:the|downloaded|selected)\s+)*papers\b','',rest,flags=re.I)
     rest=re.sub(r'\bgenerate\s+(?:a\s+)?(?:collection\s+)?report\b','',rest,flags=re.I)
     if re.sub(r'\band\b|[\s,.]','',rest,flags=re.I):return fail('An action or date constraint is unsupported. Use explicit abstract, PDF and report clauses.')

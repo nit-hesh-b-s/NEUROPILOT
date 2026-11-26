@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "case": "arxiv",
+      "status": "PASS",
+      "exact_instruction_preview": true,
+      "run_control": "Run research collection"
+    },
+    {
+      "case": "huggingface",
+      "status": "PASS",
+      "exact_instruction_preview": true,
+      "run_control": "Run search and collect"
+    },
+    {
+      "case": "github",
+      "status": "PASS",
+      "exact_instruction_preview": true,
+      "run_control": "Run search and collect"
+    },
+    {
+      "case": "kaggle",
+      "status": "PASS",
+      "exact_instruction_preview": true,
+      "run_control": "Run search and collect"
+    },
+    {
+      "case": "wikipedia",
+      "status": "PASS",
+      "exact_instruction_preview": true,
+      "run_control": "Run plan"
+    }
+  ],
+  "page_errors": []
+}

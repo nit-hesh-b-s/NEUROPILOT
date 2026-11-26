@@ -77,6 +77,17 @@ class AgentExecutor:
         action=step['action']
         before={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
         choice=None
+        if action=='search' and getattr(self,'workflow',None)=='browser_sequence' and urlparse(page.url).hostname=='en.wikipedia.org':
+            from urllib.parse import urlencode
+            url='https://en.wikipedia.org/w/index.php?'+urlencode({'search':step['query'],'title':'Special:Search','fulltext':1})
+            response=page.goto(url,wait_until='domcontentloaded',timeout=25000)
+            self._check_page(page)
+            links=page.locator('.mw-search-exists a,.mw-search-result-heading a')
+            links.first.wait_for(timeout=15000)
+            candidates=links.evaluate_all('es=>es.slice(0,5).map(e=>({text:e.innerText,href:e.href}))')
+            if not candidates:raise ClarificationNeeded('Wikipedia returned no article results')
+            return page,{'status':'success','grounding_method':'direct_source_search','url':page.url,
+                'postcondition':{'name':'Wikipedia full-text search returned article links','passed':True,'query':step['query'],'url':page.url,'result_candidates':candidates}}
         if action=='navigate':
             url=safe_url(step['url'])
             if pdf_url(url):
@@ -134,11 +145,15 @@ class AgentExecutor:
                 if pdf_url(choice.get('href','')):
                     raise ClarificationNeeded('The selected result is a PDF; use an explicitly confirmed download')
                 old=page.url
-                self._click(page,choice)
-                page.wait_for_timeout(500)
-                if context.pages[-1]!=page:
-                    page=context.pages[-1]
-                page.wait_for_load_state('domcontentloaded',timeout=15000)
+                if getattr(self,'workflow',None)=='browser_sequence' and urlparse(page.url).hostname=='en.wikipedia.org' and choice.get('href'):
+                    page.goto(safe_url(choice['href']),wait_until='domcontentloaded',timeout=25000)
+                    trace.emit('browser_navigation',method='navigate_to_selected_dom_link',url=page.url)
+                else:
+                    self._click(page,choice)
+                    page.wait_for_timeout(500)
+                    if context.pages[-1]!=page:
+                        page=context.pages[-1]
+                    page.wait_for_load_state('domcontentloaded',timeout=15000)
                 if page.url==old:
                     raise ValueError('Opening the result did not change the page URL')
                 self._check_page(page)
@@ -191,6 +206,16 @@ class AgentExecutor:
                     'reason':'Confirm this PDF URL and approved destination before any download request',
                     'grounding_method':pending.get('grounding',{}).get('method','direct')}
         url=safe_url(pending['url'])
+        if pending.get('stream_download'):
+            from .file_downloads import approved_download
+            name=Path(unquote(urlparse(url).path)).name or 'document'
+            name=re.sub(r'[^A-Za-z0-9._-]','_',name)
+            if not name.lower().endswith('.pdf'):name+='.pdf'
+            destination=str((self.folder/(uuid.uuid4().hex[:8]+'_'+name)).resolve())
+            result=approved_download({'url':url,'destination':destination,'extension':'.pdf','max_bytes':50*1024**2},
+                {'confirmed':True,'url':url,'destination':destination})
+            return {'status':'success','file_path':result['file_path'],'url':url,'grounding_method':pending.get('grounding',{}).get('method','direct'),
+                'download_transport':result['download_transport'],'postcondition':{'name':'Approved, nonempty, valid PDF exists','passed':True,**result['verification']}}
         self.folder.mkdir(parents=True,exist_ok=True)
         response=context.request.get(url,timeout=30000)
         if not response.ok:
@@ -231,6 +256,7 @@ class AgentExecutor:
             plan=make_plan(command,prediction,current_url=(start_urls[-1] if start_urls else current_url))
             trace.plan_id=plan['id']
             trace.intent=plan['intent']
+            self.workflow=plan.get('workflow')
             trace.emit('plan',plan=plan)
         except (UnsupportedInstruction,ClarificationNeeded,ValueError) as exc:
             status='rejected' if isinstance(exc,UnsupportedInstruction) else 'clarification_required'
@@ -275,7 +301,27 @@ class AgentExecutor:
                         t=time.perf_counter()
                         trace.emit('step_started',step=index,action=step,attempt=attempt+1,url=page.url)
                         try:
+                            if plan.get('workflow')=='browser_sequence':
+                                commands={'search':'Search for '+step.get('query','')+'.','open_result':'Open the first relevant search result',
+                                    'scroll':'Scroll '+step.get('direction','down')+' '+str(step.get('amount',650))+' pixels.','back':'Go back.'}
+                                generated=commands[step['action']]
+                                raw=self.nlu.predict(generated)
+                                # The explicit compound grammar supplies this action; never rewrite raw model output.
+                                validate_plan(plan)
+                                checked=None
+                                if raw.get('accepted'):
+                                    try:
+                                        proposed=make_plan(generated,raw,page.url)
+                                        if proposed['steps'][-1]['action']==step['action']:checked=proposed
+                                    except (ValueError,ClarificationNeeded,UnsupportedInstruction):pass
+                                trace.emit('generated_browser_command',command=generated,raw_bilstm=raw,
+                                    neural_action_plan=checked,action=step,
+                                    action_authority='accepted single-intent model' if checked else 'explicit deterministic browser-sequence grammar')
+                            step_start_url=page.url
                             page,outcome=self._step(page,context,step,trace,index,approval)
+                            if plan.get('workflow')=='browser_sequence':
+                                if step['action']=='back':self.seed_history_count=max(1,self.seed_history_count-1)
+                                elif outcome.get('postcondition',{}).get('url') and outcome['postcondition']['url']!=step_start_url:self.seed_history_count+=1
                             outcome['elapsed_seconds']=time.perf_counter()-t
                             shot=self._capture(page,trace.directory,f'step_{index}_attempt_{attempt+1}')
                             if shot:
@@ -373,7 +419,17 @@ class AgentExecutor:
                 browser=self._launch_browser(p)
                 try:
                     context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900});page=context.new_page()
-                    response=page.goto(safe_url(paper['abstract_url']),wait_until='domcontentloaded',timeout=20000)
+                    from playwright.sync_api import TimeoutError as BrowserTimeout
+                    result['navigation_errors']=[]
+                    for navigation_attempt in range(1,3):
+                        result['navigation_attempts']=navigation_attempt
+                        try:
+                            response=page.goto(safe_url(paper['abstract_url']),wait_until='domcontentloaded',timeout=30000)
+                            break
+                        except BrowserTimeout as exc:
+                            result['navigation_errors'].append(str(exc))
+                            if navigation_attempt==2:raise
+                            page.wait_for_timeout(1000)
                     result.update(visited_url=page.url,http_status=response.status if response else None,
                                   browser={'channel':self.browser_channel or 'chromium','version':browser.version,'headless':self.headless})
                     if not response or response.status>=400:raise ValueError('Abstract page HTTP '+str(result['http_status']))

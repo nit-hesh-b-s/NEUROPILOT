@@ -64,9 +64,27 @@ def render_discovery(worker,settings,instruction,transcript):
             st.write(row['url']);st.write(row.get('snippet','')[:1500])
             st.caption('Source: '+row['source']+' | Resource: '+row.get('resource_type','web result'))
             if row.get('license'):st.write('Reported license:',row['license'])
+            if row.get('readme_url'):st.write('README:',row['readme_url'])
+            if row.get('readme_error'):st.warning('README unavailable: '+row['readme_error'])
+            if row.get('documentation_scan_status')=='completed':
+                pdfs=[f for f in row.get('documentation_files',[]) if f['extension']=='.pdf']
+                if pdfs:
+                    st.write('PDF documentation:')
+                    for document in pdfs:st.write(document['title']+': '+document['url'])
+                else:st.caption('No PDF documentation found in '+('the inspected part of the repository tree.' if row.get('tree_truncated') else 'the complete returned repository tree.'))
+            if row.get('file_formats'):st.write('File formats:',', '.join(row['file_formats']))
+            if row.get('source_reported_bytes') is not None:st.write('Source-reported dataset size:',str(row['source_reported_bytes'])+' bytes')
+            if row.get('dataset_file_inventory'):
+                with st.container():
+                    st.dataframe(row['dataset_file_inventory'][:20],use_container_width=True)
+
             inspection=row.get('inspection',{})
             if inspection.get('status')=='failed':st.caption('Page inspection unavailable: '+inspection['error'])
             elif inspection:st.caption('Page inspection: '+inspection['status'])
+    if state.get('comparison'):
+        st.write('Dataset comparison')
+        st.dataframe(state['comparison'],use_container_width=True)
+        st.caption('Source-reported dataset size and summed listed-file sizes can differ. The actual transfer limit is checked before and during download.')
     if state['files']:
         st.write('Downloadable files')
         st.caption('No file is saved until you confirm its exact URL and destination. Downloaded content is never executed or extracted.')
@@ -75,6 +93,7 @@ def render_discovery(worker,settings,instruction,transcript):
             st.write('Source page:',f['source_page']);st.write('Download URL:',f['url'])
             st.text('Destination: '+f['destination'])
             st.write('Type:',f['extension'],'Maximum:',str(f['max_bytes']//1024**2)+' MiB')
+            if f.get('size_bytes') is not None:st.write('Source-reported file size:',str(f['size_bytes'])+' bytes')
             st.write('Approval:',f['approval_status'],'Download:',f['download_status'])
             if f.get('error'):st.error(f['error'])
             if f.get('file_path'):st.success('Verified file saved: '+f['file_path'])
@@ -82,7 +101,9 @@ def render_discovery(worker,settings,instruction,transcript):
                 st.caption('Validation: '+f['verification'].get('validation','format validation'))
                 if technical:st.json(f['verification'])
             if f['approval_status']=='available':
-                yes=st.button('Confirm file '+str(i),key=state['id']+f['id']+'_yes')
+                too_large=isinstance(f.get('size_bytes'),int) and f['size_bytes']>f['max_bytes']
+                if too_large:st.warning('The source-reported size exceeds this runâ€™s limit. Increase the file-size setting and preview a new run before approving.')
+                yes=st.button('Confirm file '+str(i),disabled=too_large,key=state['id']+f['id']+'_yes')
                 no=st.button('Skip file '+str(i),key=state['id']+f['id']+'_no')
                 if yes or no:
                     try:

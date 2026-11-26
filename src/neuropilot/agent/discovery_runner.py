@@ -11,7 +11,7 @@ from .nlu import ROOT
 from .executor import AgentExecutor,APPROVED_DOWNLOAD_ROOT
 from .trace import Trace
 from .discovery_parser import parse_discovery
-from .discovery_sources import api_search,browser_search,ranked,dataset_files,inspect_page
+from .discovery_sources import api_search,browser_search,ranked,dataset_files,inspect_page,enrich_source,relevance
 from .file_downloads import approved_download,SUPPORTED
 
 RUNS=ROOT/'artifacts/discovery_runs'
@@ -53,8 +53,9 @@ def refresh(state,finished=False):
     if state.get('error') and not state['results']:status='FAILED'
     elif not state['results']:status='FAILED'
     elif not state['goal']['download_requested']:
-        status='PARTIAL_SUCCESS' if state['goal']['count_explicit'] and len(state['results'])<target else 'SUCCESS'
-    elif verified>=target:status='SUCCESS'
+        missing_metadata=state['goal'].get('include_readme') and any(r.get('readme_status')!='found' or r.get('documentation_scan_status')!='completed' for r in state['results'])
+        status='PARTIAL_SUCCESS' if missing_metadata or state['goal']['count_explicit'] and len(state['results'])<target else 'SUCCESS'
+    elif verified>=(state['goal'].get('file_limit') or target):status='SUCCESS'
     elif available and not finished:status='AWAITING_APPROVAL'
     else:status='PARTIAL_SUCCESS' if verified or state['results'] else 'FAILED'
     state['status']=status
@@ -70,6 +71,10 @@ def provider_queue(goal):
     if initial=='google':
         extra=['github'] if goal['resource_kind']=='project' else ['kaggle','huggingface'] if goal['resource_kind']=='dataset' else []
         return [initial]+extra+['bing','duckduckgo']
+    if initial=='website':
+        from urllib.parse import urlparse
+        if (urlparse(goal['starting_url']).hostname or '').lower() in ['localhost','127.0.0.1','::1']:return [initial]
+        return [initial,'bing','duckduckgo']
     if initial=='kaggle':return [initial,'huggingface']
     if initial in ['bing','duckduckgo']:return [initial]+(['github'] if goal['resource_kind']=='project' else ['kaggle','huggingface'] if goal['resource_kind']=='dataset' else [])+([p for p in ['bing','duckduckgo'] if p!=initial])
     return [initial]
@@ -115,10 +120,22 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                         found=ranked(result['rows'],goal)
                         state['attempts'].append({'provider':provider,'status':'success' if found else 'no_qualifying_results',
                             'retrieved':result['retrieved'],'request_url':result['request_url'],'search_submitted':result.get('search_submitted')})
+                        if result.get('search_error'):
+                            state['warnings'].append(provider+': site search unavailable: '+result['search_error'])
                         if not found:continue
                         chosen=result;best=found;state['actual_provider']=provider
+                        if provider=='kaggle' and goal.get('file_limit'):
+                            fitting=[r for r in best if isinstance(r.get('source_reported_bytes'),int) and r['source_reported_bytes']<=goal['max_mib']*1024**2]
+                            if fitting:
+                                best=fitting+[r for r in best if r not in fitting]
+                                state['warnings'].append('Archive selection prioritizes matching datasets whose source-reported size fits the configured '+str(goal['max_mib'])+' MiB limit. Actual transfer size is still checked.')
                         if result.get('search_submitted') is False:state['warnings'].append('The site search did not submit successfully. Results are matching links inspected on the starting page, not claimed search submissions.')
                         state['retrieved_candidates']=result['retrieved']
+                        state['metadata_evidence']=result.get('metadata_evidence',{})
+                        if state['metadata_evidence'].get('stale_fallback'):
+                            from datetime import datetime,timezone
+                            acquired=datetime.fromtimestamp(state['metadata_evidence']['fetched_at'],timezone.utc).isoformat()
+                            state['warnings'].append('Live metadata request unavailable. Using official metadata previously acquired for this exact query at '+acquired+'. Live freshness is not claimed.')
                         if provider!=goal['provider']:
                             state['warnings'].append('Starting source '+goal['provider']+' did not return usable results. Used '+provider+' because search fallback is enabled.')
                         break
@@ -133,13 +150,21 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                     state['results']=best[:goal['result_limit']]
                     state['candidates']=best
                     emit(state,'discovery_ranked',on_event,results=len(state['results']),candidates=len(best))
-                    candidates=best[:goal['inspect_pages']]
+                    budget=max(goal['result_limit'],min(goal['inspect_pages'],goal['result_limit']+3)) if goal.get('file_limit') else goal['inspect_pages']
+                    if goal.get('include_readme') or goal.get('compare_files'):budget=min(budget,goal['result_limit'])
+                    candidates=best[:budget]
                     discovered=[]
                     for index,row in enumerate(candidates,1):
                         emit(state,'discovery_inspecting',on_event,index=index,url=row['url'])
                         if goal['find_files']:
                             try:
-                                for f in dataset_files(row,goal['extensions']) if row['source'] in ['Kaggle API','Hugging Face API','GitHub API'] else row.get('files',[]):
+                                enrich_source(row,goal)
+                                source_files=dataset_files(row,goal['extensions']) if row['source'] in ['Kaggle API','Hugging Face API','GitHub API'] else row.get('files',[])
+                                row['supported_files']=source_files
+                                if row.get('readme_status')=='found':
+                                    score,coverage,matched=relevance(row,goal)
+                                    row.update(relevance_score=score,term_coverage=coverage,matched_groups=matched)
+                                for f in source_files:
                                     if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score']})
                             except Exception as exc:row['file_listing_error']=str(exc)
                         # Inspect public HTML through the existing real browser; direct files are never navigated.
@@ -152,6 +177,14 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                                     if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score']})
                         except Exception as exc:row['inspection']={'status':'failed','error':str(exc)}
                         save(state)
+                    if goal.get('file_limit'):
+                        within=[f for f in discovered if f.get('size_bytes') is None or int(f['size_bytes'])<=goal['max_mib']*1024**2]
+                        if within:discovered=within
+                        else:state['warnings'].append('Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.')
+                        if goal['provider']=='huggingface' and discovered:
+                            chosen_url=discovered[0]['source_page']
+                            chosen=next((r for r in candidates if r['url']==chosen_url),None)
+                            if chosen:state['results']=[chosen]
                     seen=set()
                     for f in discovered:
                         if f['url'] in seen or f['extension'] not in SUPPORTED:continue
@@ -161,7 +194,15 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                         dest=(APPROVED_DOWNLOAD_ROOT/'discovery'/ident/(fid+'_'+stem)).resolve()
                         state['files'].append({**f,'id':fid,'destination':str(dest),'max_bytes':goal['max_mib']*1024**2,
                             'approval_status':'available','download_status':'not_downloaded'})
-                        if len(state['files'])>=30:break
+                        if len(state['files'])>=min(30,goal.get('file_limit') or 30):break
+                    for row in state['results']:
+                        if row.get('file_listing_error'):state['warnings'].append(row['title']+': file listing unavailable: '+row['file_listing_error'])
+                        if row.get('documentation_scan_status')=='failed':state['warnings'].append(row['title']+': documentation scan failed: '+row['documentation_scan_error'])
+                    if goal.get('compare_files'):
+                        state['comparison']=[{'title':r['title'],'source_reported_bytes':r.get('source_reported_bytes'),
+                            'listed_file_count':r.get('listed_file_count'),'listed_file_bytes':r.get('listed_file_bytes'),
+                            'formats':', '.join(r.get('file_formats',[])),'complete_file_listing':r.get('file_listing_complete',False)}
+                            for r in state['results']]
                     if goal['download_requested'] and not state['files']:
                         state['warnings'].append('Matching results were found, but no permitted downloadable files could be verified from the inspected pages/source listings. No substitute file was invented.')
                 refresh(state);emit(state,'discovery_result',on_event,status=state['status'],summary=state['summary'])

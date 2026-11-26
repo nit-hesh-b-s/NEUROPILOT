@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.343" timestamp="2026-11-25T13:19:50.445499+05:30" hostname="Nithesh"><testcase classname="tests.test_five_workflows" name="test_arxiv_abstract_pages_and_approval_clause" time="0.003"><failure message="AssertionError: {'kind': 'clarification_required', 'parser': 'deterministic', 'reason': 'An action or date constraint is unsupported. Use explicit abstract, PDF and report clauses.'}&#10;assert 'clarification_required' == 'research_collection'&#10;  &#10;  - research_collection&#10;  + clarification_required">def test_arxiv_abstract_pages_and_approval_clause():
+        url,text=SCENARIOS['arxiv'];parsed=parse_goal(text)
+&gt;       assert parsed['kind']=='research_collection',parsed
+E       AssertionError: {'kind': 'clarification_required', 'parser': 'deterministic', 'reason': 'An action or date constraint is unsupported. Use explicit abstract, PDF and report clauses.'}
+E       assert 'clarification_required' == 'research_collection'
+E         
+E         - research_collection
+E         + clarification_required
+
+tests\test_five_workflows.py:13: AssertionError</failure></testcase><testcase classname="tests.test_five_workflows" name="test_hub_query_does_not_include_followup_instructions" time="0.005"><failure message="AssertionError: assert 'sentiment-an...load approval' == 'sentiment-analysis'&#10;  &#10;  - sentiment-analysis&#10;  + sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval">def test_hub_query_does_not_include_followup_instructions():
+        url,text=SCENARIOS['huggingface'];g=parse_discovery(text,url)
+&gt;       assert g['query']=='sentiment-analysis'
+E       AssertionError: assert 'sentiment-an...load approval' == 'sentiment-analysis'
+E         
+E         - sentiment-analysis
+E         + sentiment-analysis datasets, find one public dataset with a CSV or Parquet file, and prepare that file for download approval
+
+tests\test_five_workflows.py:22: AssertionError</failure></testcase><testcase classname="tests.test_five_workflows" name="test_repository_task_keeps_resource_type_and_readme_request" time="0.001"><failure message="AssertionError: assert 'three public...ntation files' == 'LSTM text classification'&#10;  &#10;  - LSTM text classification&#10;  + three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files">def test_repository_task_keeps_resource_type_and_readme_request():
+        url,text=SCENARIOS['github'];g=parse_discovery(text,url)
+&gt;       assert g['query']=='LSTM text classification'
+E       AssertionError: assert 'three public...ntation files' == 'LSTM text classification'
+E         
+E         - LSTM text classification
+E         + three public repositories implementing LSTM text classification, list their README links, and identify any PDF documentation files
+
+tests\test_five_workflows.py:29: AssertionError</failure></testcase><testcase classname="tests.test_five_workflows" name="test_dataset_comparison_and_prepare_one_archive" time="0.001"><failure message="AssertionError: assert 'two public i... for approval' == 'image-classification'&#10;  &#10;  - image-classification&#10;  + two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval">def test_dataset_comparison_and_prepare_one_archive():
+        url,text=SCENARIOS['kaggle'];g=parse_discovery(text,url)
+&gt;       assert g['query']=='image-classification'
+E       AssertionError: assert 'two public i... for approval' == 'image-classification'
+E         
+E         - image-classification
+E         + two public image-classification datasets, compare their file formats and sizes, and prepare one supported dataset archive for approval
+
+tests\test_five_workflows.py:36: AssertionError</failure></testcase><testcase classname="tests.test_five_workflows" name="test_wikipedia_compound_is_not_reduced_to_back" time="0.013"><failure message="AssertionError: assert ['back'] == ['search', 'o...roll', 'back']&#10;  &#10;  At index 0 diff: 'back' != 'search'&#10;  Right contains 3 more items, first extra item: 'open_result'&#10;  Use -v to get more diff">def test_wikipedia_compound_is_not_reduced_to_back():
+        url,text=SCENARIOS['wikipedia']
+        plan=make_plan(text,{'intent':'NAVIGATE_BACK','slots':[],'accepted':True,'confidence':.99},url)
+&gt;       assert [s['action'] for s in plan['steps']]==['search','open_result','scroll','back']
+E       AssertionError: assert ['back'] == ['search', 'o...roll', 'back']
+E         
+E         At index 0 diff: 'back' != 'search'
+E         Right contains 3 more items, first extra item: 'open_result'
+E         Use -v to get more diff
+
+tests\test_five_workflows.py:44: AssertionError</failure></testcase></testsuite></testsuites>

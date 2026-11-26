@@ -7,24 +7,61 @@ from .file_downloads import open_url,extension
 from .discovery_parser import provider_for
 
 
+SOURCE_EVIDENCE={}
+
 def get_json(url):
+    import hashlib
+    from pathlib import Path
+    cache=Path(__file__).resolve().parents[3]/'artifacts/discovery_metadata'
+    target=cache/(hashlib.sha256(url.encode()).hexdigest()+'.json')
+    old=None;acquired=None
+    if target.is_file():
+        record=json.loads(target.read_text(encoding='utf-8'))
+        if isinstance(record,dict) and record.get('_neuropilot_metadata_cache') is True:
+            old=record['data'];acquired=record['fetched_at']
+        else:old=record;acquired=target.stat().st_mtime
+        if time.time()-acquired<600:
+            SOURCE_EVIDENCE[url]={'cached':True,'fetched_at':acquired,'stale_fallback':False}
+            return old
+    cooldown=target.with_suffix('.cooldown')
+    if old is not None and time.time()-acquired<86400 and cooldown.exists() and float(cooldown.read_text())>time.time():
+        SOURCE_EVIDENCE[url]={'cached':True,'fetched_at':acquired,'stale_fallback':True,'reason':'Recent source timeout; using previously acquired metadata for the exact same query'}
+        return old
     try:
-        with open_url(url,timeout=20) as response:
-            body=response.read(6*1024*1024+1)
-            if len(body)>6*1024*1024:raise ValueError('Metadata response exceeded 6 MiB')
-            return json.loads(body)
-    except Exception as exc:raise ValueError(f'Metadata request failed ({type(exc).__name__}: {exc}); {url}') from exc
+        started=time.monotonic()
+        with open_url(url,timeout=12) as response:
+            chunks=[];total=0;read=getattr(response,'read1',response.read)
+            while True:
+                if time.monotonic()-started>35:raise ValueError('Metadata request exceeded the 35-second total deadline')
+                chunk=read(65536)
+                if not chunk:break
+                total+=len(chunk)
+                if total>6*1024*1024:raise ValueError('Metadata response exceeded 6 MiB')
+                chunks.append(chunk)
+            result=json.loads(b''.join(chunks))
+        acquired=time.time();cache.mkdir(parents=True,exist_ok=True)
+        target.write_text(json.dumps({'_neuropilot_metadata_cache':True,'url':url,'fetched_at':acquired,'data':result}),encoding='utf-8')
+        SOURCE_EVIDENCE[url]={'cached':False,'fetched_at':acquired,'stale_fallback':False}
+        return result
+    except Exception as exc:
+        cache.mkdir(parents=True,exist_ok=True);cooldown.write_text(str(time.time()+300))
+        if old is not None and time.time()-acquired<86400:
+            SOURCE_EVIDENCE[url]={'cached':True,'fetched_at':acquired,'stale_fallback':True,'reason':str(exc)}
+            return old
+        raise ValueError(f'Metadata request failed ({type(exc).__name__}: {exc}); {url}') from exc
 
 
 def groups(query,kind='any'):
     query=re.sub(r'convolutional\s+neural\s+networks?','cnn',query,flags=re.I)
+    query=re.sub(r'sentiment[-_ ]analysis','sentiment',query,flags=re.I)
     words=re.findall(r'[a-z0-9]+',query.casefold())
     noise={'a','an','the','of','on','in','to','for','and','or','about','related','relevant','based','top','best','result','results',
            'project','projects','repository','repositories','repo','repos','dataset','datasets','document','documents','docs','pdf','pdfs','file','files','report','reports'}
     result=[]
     for w in words:
         if w in noise:continue
-        if w=='mcp':g=['mcp','model context protocol']
+        if w=='sentiment':g=['sentiment','sentiment-analysis','sentiment_analysis','sentiment classification']
+        elif w=='mcp':g=['mcp','model context protocol']
         elif w=='cnn':
             g=['cnn','convolutional neural network','convolutional network']
             if kind=='dataset':g+=['image classification','computer vision','image']
@@ -35,7 +72,8 @@ def groups(query,kind='any'):
 
 def relevance(row,goal):
     title=row.get('title','').casefold()
-    body=' '.join([title,row.get('snippet',''),row.get('evidence_text','')]).casefold()
+    evidence=' '.join([row.get('title',''),row.get('snippet',''),row.get('evidence_text','')])
+    body=re.sub(r'[_/-]+',' ',re.sub(r'([a-z])([A-Z])',r'\1 \2',evidence).casefold())
     wanted=groups(goal['query'],goal['resource_kind'])
     matched=[g for g in wanted if any(re.search(r'(?<!\w)'+re.escape(t)+r's?(?!\w)',body) for t in g)]
     ratio=len(matched)/max(1,len(wanted))
@@ -61,6 +99,7 @@ def api_search(provider,goal):
         url='https://api.github.com/search/repositories?'+urlencode({'q':q,'per_page':30})
         data=get_json(url)
         for i,r in enumerate(data.get('items',[])):
+            if r.get('private'):continue
             full=r.get('full_name','')
             if not re.fullmatch(r'[\w.-]+/[\w.-]+',full):continue
             branch=r.get('default_branch','main')
@@ -74,15 +113,16 @@ def api_search(provider,goal):
         data=get_json(url)
         if not isinstance(data,list):raise ValueError('Kaggle did not return a dataset list')
         for i,r in enumerate(data):
+            if r.get('isPrivate'):continue
             ref=r.get('ref','')
             if not re.fullmatch(r'[\w.-]+/[\w.-]+',ref):continue
             tags=' '.join(t.get('name','') for t in r.get('tags',[]))
             page=r.get('url') or 'https://www.kaggle.com/datasets/'+ref
             rows.append({'title':r.get('title') or ref,'url':page,'snippet':r.get('subtitle') or r.get('description') or '',
                 'evidence_text':tags,'source':'Kaggle API','source_rank':i,'resource_type':'dataset',
-                'dataset_ref':ref,'license':r.get('licenseName'),'reported_uncompressed_bytes':r.get('totalBytes'),
+                'dataset_ref':ref,'license':r.get('licenseName'),'source_reported_bytes':r.get('totalBytes'),
                 'files':[{'url':'https://www.kaggle.com/api/v1/datasets/download/'+ref,
-                    'title':r.get('title') or ref,'extension':'.zip','source_page':page,'size_bytes':None}]})
+                    'title':r.get('title') or ref,'extension':'.zip','source_page':page,'size_bytes':r.get('totalBytes')}]})
     elif provider=='huggingface':
         # Hub search indexes repository names; try a second explicit topic term if the full phrase has no hits.
         queries=[q]
@@ -91,37 +131,45 @@ def api_search(provider,goal):
         if meaningful:queries.append('image-classification' if meaningful[0].lower()=='cnn' else meaningful[0])
         data=[]
         for term in dict.fromkeys(queries):
-            url='https://huggingface.co/api/datasets?'+urlencode({'search':term,'limit':30,'sort':'downloads','direction':-1,'full':'true'})
+            url='https://huggingface.co/api/datasets?'+urlencode({'search':term,'limit':max(5,min(20,goal['result_limit']*2)),'full':'true'})
             part=get_json(url)
             if not isinstance(part,list):raise ValueError('Hub did not return a dataset list')
             data.extend(part)
             if data:break
         for i,r in enumerate(data):
+            if r.get('private') or goal.get('public_only') and r.get('gated') not in [False,None,'false']:continue
             ident=r.get('id','')
             if not re.fullmatch(r'[\w.-]+/[\w.-]+',ident):continue
             page='https://huggingface.co/datasets/'+ident
             rows.append({'title':ident,'url':page,'snippet':str(r.get('description') or '')[:3000],
                 'evidence_text':' '.join(r.get('tags',[])),'source':'Hugging Face API','source_rank':i,'resource_type':'dataset',
-                'dataset_ref':ident,'gated':r.get('gated',False),'files':[]})
+                'dataset_ref':ident,'dataset_revision':r.get('sha'),'gated':r.get('gated',False),'files':[]})
     else:raise ValueError('Unknown metadata adapter')
     return {'provider':provider,'request_url':url,'rows':rows[:30],'retrieved':len(rows),
-        'incomplete_results':data.get('incomplete_results',False) if isinstance(data,dict) else False}
+        'incomplete_results':data.get('incomplete_results',False) if isinstance(data,dict) else False,'metadata_evidence':SOURCE_EVIDENCE.get(url,{})}
 
 
 def dataset_files(row,extensions):
     if row['source']=='Hugging Face API':
-        ident=row['dataset_ref']
-        info=get_json('https://huggingface.co/api/datasets/'+quote(ident,safe='/'))
-        sha=info.get('sha')
+        ident=row['dataset_ref'];sha=row.get('dataset_revision')
+        if not sha:
+            info=get_json('https://huggingface.co/api/datasets/'+quote(ident,safe='/'))
+            sha=info.get('sha')
         if not sha:raise ValueError('Hub dataset revision is missing')
+        row['dataset_revision']=sha
+        listing=get_json('https://huggingface.co/api/datasets/'+quote(ident,safe='/')+'/tree/'+quote(sha,safe='')+'?recursive=true&limit=1000')
+        if not isinstance(listing,list):raise ValueError('Hub file tree did not return a file list')
         files=[]
-        for sibling in info.get('siblings',[])[:300]:
-            name=sibling.get('rfilename','')
-            ext=extension(name)
-            if ext not in extensions:continue
+        for entry in listing[:1000]:
+            name=entry.get('path','');ext=extension(name)
+            if entry.get('type')!='file' or ext not in extensions:continue
             files.append({'url':'https://huggingface.co/datasets/'+quote(ident,safe='/')+'/resolve/'+sha+'/'+quote(name,safe='/')+'?download=true',
-                'title':name,'extension':ext,'source_page':row['url'],'revision':sha,'size_bytes':sibling.get('size')})
-        return files[:20]
+                'title':name,'extension':ext,'source_page':row['url'],'revision':sha,
+                'size_bytes':entry.get('size') or (entry.get('lfs') or {}).get('size')})
+        row.update(file_listing_scope='First file-tree page, up to 1,000 entries',dataset_file_inventory=[
+            {'name':f['title'],'bytes':f['size_bytes'],'extension':f['extension']} for f in files],
+            file_formats=sorted({f['extension'] for f in files}))
+        return sorted(files,key=lambda f:f['size_bytes'] if isinstance(f['size_bytes'],int) else float('inf'))[:30]
     return row.get('files',[])
 
 
@@ -146,7 +194,7 @@ def result_links(page,provider):
     elif provider=='bing':selector='li.b_algo h2 a'
     elif provider=='duckduckgo':selector='a.result__a'
     elif provider=='wikipedia':selector='.mw-search-exists a,.mw-search-result-heading a'
-    else:selector='[data-result] h2 a,[data-search-result] a,.search-result h2 a,.search-result h3 a,main h2 a,main h3 a'
+    else:selector='[data-result] h2 a,[data-search-result] a,.search-result h2 a,.search-result h3 a,#search-results li a,.search li a,main h2 a,main h3 a'
     rows=page.locator(selector).evaluate_all("""es=>es.slice(0,40).map((a,i)=>{
         const box=a.closest('[data-result],[data-search-result],.b_algo,.result,.mw-search-result,.search-result,article')||a.parentElement?.parentElement;
         return {title:(a.innerText||'').trim(),url:a.href,snippet:(box?.innerText||'').slice(0,1800),source_rank:i};
@@ -165,8 +213,15 @@ def result_links(page,provider):
     return [r for r in rows if r['title'] and urlparse(r['url']).scheme in ['http','https']]
 
 
-def browser_search(page,goal,provider,agent,trace):
+def scoped_query(goal,provider):
     query=goal['query']+(' filetype:pdf' if goal['resource_kind']=='pdf' else '')
+    if goal['provider']=='website' and provider in ['bing','duckduckgo']:
+        query='site:'+urlparse(goal['starting_url']).hostname+' '+query
+    return query
+
+
+def browser_search(page,goal,provider,agent,trace):
+    query=scoped_query(goal,provider)
     rows=[];shots=[]
     if provider in ['google','bing','duckduckgo','wikipedia']:
         for index in range(2 if provider in ['google','bing'] else 1):
@@ -181,6 +236,9 @@ def browser_search(page,goal,provider,agent,trace):
             if shot:shots.append(shot)
             if reason:raise ValueError(provider+': '+reason)
             found=result_links(page,provider)
+            if goal['provider']=='website':
+                host=(urlparse(goal['starting_url']).hostname or '').lower().removeprefix('www.')
+                found=[r for r in found if (urlparse(r['url']).hostname or '').lower().removeprefix('www.')==host or (urlparse(r['url']).hostname or '').lower().endswith('.'+host)]
             if not found:raise ValueError(provider+': no readable search results were returned')
             rows.extend(found)
             if len(rows)>=goal['result_limit']*2:break
@@ -189,9 +247,15 @@ def browser_search(page,goal,provider,agent,trace):
         reason=blocked(page,response.status if response else 0)
         if reason:raise ValueError(reason)
         before_url=page.url;before_body=page.locator('body').inner_text()[:50000]
-        search_submitted=False
+        search_submitted=False;search_error=None
         try:
-            choice=agent.grounder.ground(page,'search',query,trace.directory)
+            # Many documentation sites duplicate a hidden mobile search input.
+            # Use a unique visible, editable field; preserve ambiguity refusal otherwise.
+            fields=page.locator('input[type="search"],input[name="q"],input[name="query"],[role="searchbox"]')
+            visible=[i for i in range(fields.count()) if fields.nth(i).is_visible() and fields.nth(i).is_editable()]
+            if len(visible)==1:
+                choice={'method':'dom','selector_query':'input[type="search"],input[name="q"],input[name="query"],[role="searchbox"]','index':visible[0]}
+            else:choice=agent.grounder.ground(page,'search',query,trace.directory)
             trace.emit('grounding',method=choice['method'],selection=choice)
             if choice['method']=='dom':
                 control=page.locator(choice['selector']) if choice.get('selector') else page.locator(choice['selector_query']).nth(choice['index'])
@@ -201,8 +265,11 @@ def browser_search(page,goal,provider,agent,trace):
             page.wait_for_function('s=>location.href!==s.url||(document.body.innerText||"").slice(0,50000)!==s.body',arg={'url':before_url,'body':before_body},timeout=8000)
             page.wait_for_load_state('domcontentloaded',timeout=15000)
             search_submitted=True
+            try:page.locator('#search-results li a,.search li a,[data-result] h2 a,.search-result h2 a,main h2 a').first.wait_for(timeout=8000)
+            except Exception:pass
         except Exception as exc:
-            trace.emit('site_search_unavailable',error=str(exc))
+            search_error=str(exc)
+            trace.emit('site_search_unavailable',error=search_error)
         rows=result_links(page,'website')
         # Document directories can be useful even when they have no dedicated result wrapper.
         if not rows:
@@ -210,7 +277,7 @@ def browser_search(page,goal,provider,agent,trace):
             for r in rows:r.update(source='starting website',resource_type='web result',files=[])
         shot=agent._capture(page,trace.directory,'website_search')
         if shot:shots.append(shot)
-    return {'provider':provider,'request_url':page.url,'rows':rows[:30],'retrieved':len(rows),'screenshots':shots,'search_submitted':search_submitted if provider=='website' else True}
+    return {'provider':provider,'request_url':page.url,'rows':rows[:30],'retrieved':len(rows),'screenshots':shots,'search_submitted':search_submitted if provider=='website' else True,'search_error':search_error if provider=='website' else None}
 
 
 def inspect_page(page,row,goal,agent,trace,index):
@@ -250,3 +317,44 @@ def inspect_page(page,row,goal,agent,trace,index):
     shot=agent._capture(page,trace.directory,'inspected_'+str(index))
     return {'status':'verified_html','visited_url':page.url,'title':page.title(),'matched_groups':matched,
             'snippet':text[:500],'files':files,'screenshot_path':shot,'relevance_score':score}
+
+def enrich_source(row,goal):
+    """Attach observed README/file metadata; never synthesize missing documentation."""
+    if row['source']=='GitHub API' and (goal.get('include_readme') or goal['find_files']):
+        repo=row['repo'];branch=row['branch']
+        if goal.get('include_readme'):
+            try:
+                info=get_json('https://api.github.com/repos/'+repo+'/readme')
+                row.update(readme_url=info.get('html_url'),readme_download_url=info.get('download_url'),readme_status='found')
+                if info.get('encoding')=='base64' and int(info.get('size',0))<1024*1024:
+                    import base64
+                    content=base64.b64decode(info.get('content','')).decode('utf-8',errors='replace')
+                    row['evidence_text']=row.get('evidence_text','')+' '+content[:30000]
+            except Exception as exc:row.update(readme_status='unavailable',readme_error=str(exc))
+        if goal['find_files']:
+            try:
+                tree=get_json('https://api.github.com/repos/'+repo+'/git/trees/'+quote(branch,safe='')+'?recursive=1')
+                entries=tree.get('tree',[])[:50000];files=[]
+                for item in entries:
+                    name=item.get('path','');ext=extension(name)
+                    if item.get('type')=='blob' and ext in goal['extensions']:
+                        files.append({'url':'https://raw.githubusercontent.com/'+repo+'/'+quote(branch,safe='')+'/'+quote(name,safe='/'),
+                            'title':name,'extension':ext,'source_page':row['url'],'size_bytes':item.get('size')})
+                row.update(documentation_files=files[:30],tree_truncated=bool(tree.get('truncated')) or len(tree.get('tree',[]))>50000,
+                    documentation_scan_status='completed',repository_tree_url='https://api.github.com/repos/'+repo+'/git/trees/'+quote(branch,safe='')+'?recursive=1')
+                row['files']=row.get('files',[])+files[:30]
+            except Exception as exc:row.update(documentation_scan_status='failed',documentation_scan_error=str(exc))
+    elif row['source']=='Kaggle API' and (goal.get('compare_files') or goal['find_files']):
+        ref=row['dataset_ref']
+        try:
+            data=get_json('https://www.kaggle.com/api/v1/datasets/list/'+ref)
+            if data.get('errorMessage'):raise ValueError(data['errorMessage'])
+            listed=[{'name':r.get('name'),'bytes':r.get('totalBytes'),'extension':extension(r.get('name','')) or __import__('pathlib').Path(r.get('name','')).suffix.lower()}
+                    for r in data.get('datasetFiles',[])[:500]]
+            row.update(dataset_file_inventory=listed,listed_file_count=len(listed),
+                listed_file_bytes=sum(r['bytes'] for r in listed if isinstance(r['bytes'],int)),
+                file_formats=sorted({r['extension'] or '(no extension)' for r in listed}),
+                file_listing_complete=not bool(data.get('nextPageToken')),
+                file_listing_url='https://www.kaggle.com/api/v1/datasets/list/'+ref)
+        except Exception as exc:row.update(file_listing_error=str(exc),file_formats=[],file_listing_complete=False)
+    return row
