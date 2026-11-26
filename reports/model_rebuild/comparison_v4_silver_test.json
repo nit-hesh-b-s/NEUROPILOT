@@ -1,0 +1,1719 @@
+{
+  "split": "new_family_heldout_silver_diagnostic",
+  "gold": false,
+  "selection_frozen_before_test": true,
+  "old": {
+    "metrics": {
+      "examples": 116,
+      "intent_accuracy": 0.6896551724137931,
+      "intent_macro_f1": 0.6795726379530578,
+      "intent_per_class": {
+        "OPEN_WEBSITE": {
+          "support": 24,
+          "precision": 1.0,
+          "recall": 0.4166666666666667,
+          "f1": 0.5882352941176471
+        },
+        "SEARCH": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "FIND_DOCUMENT": {
+          "support": 14,
+          "precision": 0.7777777777777778,
+          "recall": 0.5,
+          "f1": 0.6086956521739131
+        },
+        "DOWNLOAD_FILE": {
+          "support": 14,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "NAVIGATE_BACK": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "SCROLL": {
+          "support": 22,
+          "precision": 1.0,
+          "recall": 0.9545454545454546,
+          "f1": 0.9767441860465117
+        },
+        "OUT_OF_SCOPE": {
+          "support": 14,
+          "precision": 0.4117647058823529,
+          "recall": 1.0,
+          "f1": 0.5833333333333334
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          1,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      ],
+      "slot_entity_precision": 0.19101123595505617,
+      "slot_entity_recall": 0.13709677419354838,
+      "slot_entity_f1": 0.1596244131455399,
+      "gold_entities": 124,
+      "predicted_entities": 89,
+      "slot_token_accuracy": 0.84,
+      "invalid_predicted_bio_transitions": 40,
+      "slot_character_span_f1": 0.1596244131455399
+    },
+    "errors": [
+      {
+        "id": "r1_a_3_05_014",
+        "text": "Store federated_learning.csv in the folder Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            43,
+            51
+          ],
+          [
+            "FILE_NAME",
+            6,
+            28
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_027",
+        "text": "Store numerical_optimization.zip in the folder ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            47,
+            63
+          ],
+          [
+            "FILE_NAME",
+            6,
+            32
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_033",
+        "text": "Store LSTM_text_classification.zip in the folder Documents.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            49,
+            58
+          ],
+          [
+            "FILE_NAME",
+            6,
+            34
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_034",
+        "text": "Store multimodal_learning.json in the folder Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            45,
+            53
+          ],
+          [
+            "FILE_NAME",
+            6,
+            30
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_036",
+        "text": "Store document_retrieval.pdf in the folder Research.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            43,
+            51
+          ],
+          [
+            "FILE_NAME",
+            6,
+            28
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            36,
+            51
+          ],
+          [
+            "FILE_NAME",
+            0,
+            5
+          ],
+          [
+            "FILE_NAME",
+            6,
+            28
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_3_05_043",
+        "text": "Store gesture_recognition.docx in the folder ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            45,
+            61
+          ],
+          [
+            "FILE_NAME",
+            6,
+            30
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_054",
+        "text": "Store asyncio_concurrency.pdf in the folder Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            44,
+            52
+          ],
+          [
+            "FILE_NAME",
+            6,
+            29
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            37,
+            52
+          ],
+          [
+            "FILE_NAME",
+            0,
+            5
+          ],
+          [
+            "FILE_NAME",
+            6,
+            29
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_3_10_001",
+        "text": "Put the remote file document_retrieval.docx in Documents.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            47,
+            56
+          ],
+          [
+            "FILE_NAME",
+            20,
+            43
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            39,
+            43
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_3_10_008",
+        "text": "Put the remote file gesture_recognition.csv in Research.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            47,
+            55
+          ],
+          [
+            "FILE_NAME",
+            20,
+            43
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_10_019",
+        "text": "Put the remote file asyncio_concurrency.docx in ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            48,
+            64
+          ],
+          [
+            "FILE_NAME",
+            20,
+            44
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_10_059",
+        "text": "Put the remote file federated_learning.parquet in ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            50,
+            66
+          ],
+          [
+            "FILE_NAME",
+            20,
+            46
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_10_072",
+        "text": "Put the remote file numerical_optimization.pdf in Research.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            50,
+            58
+          ],
+          [
+            "FILE_NAME",
+            20,
+            46
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            50,
+            58
+          ],
+          [
+            "FILE_NAME",
+            20,
+            42
+          ],
+          [
+            "FILE_NAME",
+            43,
+            46
+          ]
+        ],
+        "invalid_bio_transitions": 2
+      },
+      {
+        "id": "r1_a_3_10_078",
+        "text": "Put the remote file LSTM_text_classification.pdf in Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            52,
+            60
+          ],
+          [
+            "FILE_NAME",
+            20,
+            48
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            20,
+            44
+          ],
+          [
+            "FILE_NAME",
+            45,
+            48
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_3_10_079",
+        "text": "Put the remote file multimodal_learning.docx in ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            48,
+            64
+          ],
+          [
+            "FILE_NAME",
+            20,
+            44
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_01_002",
+        "text": "Locate a reference document on asyncio concurrency.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            39,
+            50
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_01_042",
+        "text": "Locate a reference document on federated learning.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            49
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            31,
+            49
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_01_055",
+        "text": "Locate a reference document on numerical optimization.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            53
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            41,
+            53
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_01_061",
+        "text": "Locate a reference document on LSTM text classification.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            55
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            36,
+            55
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_01_062",
+        "text": "Locate a reference document on multimodal learning.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            31,
+            50
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_01_064",
+        "text": "Locate a reference document on document retrieval.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            49
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            40,
+            49
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_01_071",
+        "text": "Locate a reference document on gesture recognition.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "FILE_NAME",
+            39,
+            50
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_05_014",
+        "text": "Please identify a manual about federated learning.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            49
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "QUERY",
+            41,
+            49
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_05_027",
+        "text": "Please identify a manual about numerical optimization.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            53
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_033",
+        "text": "Please identify a manual about LSTM text classification.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            55
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_034",
+        "text": "Please identify a manual about multimodal learning.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "QUERY",
+            42,
+            50
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_2_05_036",
+        "text": "Please identify a manual about document retrieval.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            49
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_043",
+        "text": "Please identify a manual about gesture recognition.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_054",
+        "text": "Please identify a manual about asyncio concurrency.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_006",
+        "text": "Move back a page in this browsing session about numerical optimization.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_012",
+        "text": "Move back a page in this browsing session about LSTM text classification.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_013",
+        "text": "Move back a page in this browsing session about multimodal learning.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_015",
+        "text": "Move back a page in this browsing session about document retrieval.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_022",
+        "text": "Move back a page in this browsing session about gesture recognition.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_033",
+        "text": "Move back a page in this browsing session about asyncio concurrency.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_4_08_073",
+        "text": "Move back a page in this browsing session about federated learning.",
+        "actual_intent": "NAVIGATE_BACK",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_015",
+        "text": "Load the webpage whose address is https://www.kaggle.com/datasets/?topic=15.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            75
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            66
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_022",
+        "text": "Load the webpage whose address is https://pytorch.org/docs/stable//?topic=22.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            76
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            67
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_027",
+        "text": "Load the webpage whose address is https://www.kaggle.com/datasets/?topic=27.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            75
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            66
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_035",
+        "text": "Load the webpage whose address is https://docs.scipy.org/doc//?topic=35.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            71
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            62
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_036",
+        "text": "Load the webpage whose address is https://arxiv.org/?topic=36.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            61
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            52
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_037",
+        "text": "Load the webpage whose address is https://github.com/?topic=37.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            62
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            53
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_042",
+        "text": "Load the webpage whose address is https://developer.mozilla.org/?topic=42.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            73
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            64
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_059",
+        "text": "Load the webpage whose address is https://docs.scipy.org/doc//?topic=59.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            71
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            62
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_063",
+        "text": "Load the webpage whose address is https://www.kaggle.com/datasets/?topic=63.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            75
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            66
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_076",
+        "text": "Load the webpage whose address is https://en.wikipedia.org/?topic=76.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            68
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            59
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_078",
+        "text": "Load the webpage whose address is https://developer.mozilla.org/?topic=78.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            73
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            64
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_15_006",
+        "text": "Display the site located at https://developer.mozilla.org.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "URL",
+            28,
+            57
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            28,
+            57
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_15_015",
+        "text": "Display the site located at https://www.kaggle.com/datasets/?topic=15.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "URL",
+            28,
+            69
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            28,
+            60
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_15_022",
+        "text": "Display the site located at https://pytorch.org/docs/stable//?topic=22.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "URL",
+            28,
+            70
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            28,
+            61
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_15_027",
+        "text": "Display the site located at https://www.kaggle.com/datasets/?topic=27.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "URL",
+            28,
+            69
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            28,
+            60
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      }
+    ],
+    "error_count": 94,
+    "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+    "cohorts": {
+      "generated_rebuild_v1": 116
+    }
+  },
+  "new": {
+    "metrics": {
+      "examples": 116,
+      "intent_accuracy": 0.9310344827586207,
+      "intent_macro_f1": 0.9141895141895142,
+      "intent_per_class": {
+        "OPEN_WEBSITE": {
+          "support": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SEARCH": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "f1": 0.962962962962963
+        },
+        "FIND_DOCUMENT": {
+          "support": 14,
+          "precision": 0.875,
+          "recall": 0.5,
+          "f1": 0.6363636363636364
+        },
+        "DOWNLOAD_FILE": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAVIGATE_BACK": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SCROLL": {
+          "support": 22,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "OUT_OF_SCOPE": {
+          "support": 14,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        }
+      },
+      "confusion_matrix": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      ],
+      "slot_entity_precision": 0.9523809523809523,
+      "slot_entity_recall": 0.8064516129032258,
+      "slot_entity_f1": 0.8733624454148472,
+      "gold_entities": 124,
+      "predicted_entities": 105,
+      "slot_token_accuracy": 0.9628571428571429,
+      "invalid_predicted_bio_transitions": 2,
+      "slot_character_span_f1": 0.8733624454148472
+    },
+    "errors": [
+      {
+        "id": "r1_a_3_05_014",
+        "text": "Store federated_learning.csv in the folder Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            43,
+            51
+          ],
+          [
+            "FILE_NAME",
+            6,
+            28
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            43,
+            51
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_027",
+        "text": "Store numerical_optimization.zip in the folder ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            47,
+            63
+          ],
+          [
+            "FILE_NAME",
+            6,
+            32
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            47,
+            63
+          ],
+          [
+            "FILE_NAME",
+            29,
+            32
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_3_05_033",
+        "text": "Store LSTM_text_classification.zip in the folder Documents.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            49,
+            58
+          ],
+          [
+            "FILE_NAME",
+            6,
+            34
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            49,
+            58
+          ],
+          [
+            "FILE_NAME",
+            31,
+            34
+          ]
+        ],
+        "invalid_bio_transitions": 1
+      },
+      {
+        "id": "r1_a_3_05_034",
+        "text": "Store multimodal_learning.json in the folder Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            45,
+            53
+          ],
+          [
+            "FILE_NAME",
+            6,
+            30
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            45,
+            53
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_036",
+        "text": "Store document_retrieval.pdf in the folder Research.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            43,
+            51
+          ],
+          [
+            "FILE_NAME",
+            6,
+            28
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            43,
+            51
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_043",
+        "text": "Store gesture_recognition.docx in the folder ProjectDownloads.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            45,
+            61
+          ],
+          [
+            "FILE_NAME",
+            6,
+            30
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            45,
+            61
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_3_05_054",
+        "text": "Store asyncio_concurrency.pdf in the folder Datasets.",
+        "actual_intent": "DOWNLOAD_FILE",
+        "predicted_intent": "DOWNLOAD_FILE",
+        "actual_char_spans": [
+          [
+            "DESTINATION",
+            44,
+            52
+          ],
+          [
+            "FILE_NAME",
+            6,
+            29
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "DESTINATION",
+            44,
+            52
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_014",
+        "text": "Please identify a manual about federated learning.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            49
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_027",
+        "text": "Please identify a manual about numerical optimization.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            53
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_033",
+        "text": "Please identify a manual about LSTM text classification.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            55
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_034",
+        "text": "Please identify a manual about multimodal learning.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_036",
+        "text": "Please identify a manual about document retrieval.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            49
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_043",
+        "text": "Please identify a manual about gesture recognition.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_2_05_054",
+        "text": "Please identify a manual about asyncio concurrency.",
+        "actual_intent": "FIND_DOCUMENT",
+        "predicted_intent": "OUT_OF_SCOPE",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            31,
+            50
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_015",
+        "text": "Load the webpage whose address is https://www.kaggle.com/datasets/?topic=15.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            75
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            73
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_027",
+        "text": "Load the webpage whose address is https://www.kaggle.com/datasets/?topic=27.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            75
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            73
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_0_13_063",
+        "text": "Load the webpage whose address is https://www.kaggle.com/datasets/?topic=63.",
+        "actual_intent": "OPEN_WEBSITE",
+        "predicted_intent": "OPEN_WEBSITE",
+        "actual_char_spans": [
+          [
+            "URL",
+            34,
+            75
+          ]
+        ],
+        "predicted_char_spans": [
+          [
+            "URL",
+            34,
+            73
+          ]
+        ],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_002",
+        "text": "Look up asyncio concurrency using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "SEARCH",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            27
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_042",
+        "text": "Look up federated learning using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "SEARCH",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            26
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_055",
+        "text": "Look up numerical optimization using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "SEARCH",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            30
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_061",
+        "text": "Look up LSTM text classification using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "SEARCH",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            32
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_062",
+        "text": "Look up multimodal learning using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "SEARCH",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            27
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_064",
+        "text": "Look up document retrieval using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "FIND_DOCUMENT",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            26
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      },
+      {
+        "id": "r1_a_1_01_071",
+        "text": "Look up gesture recognition using this site's search.",
+        "actual_intent": "SEARCH",
+        "predicted_intent": "SEARCH",
+        "actual_char_spans": [
+          [
+            "QUERY",
+            8,
+            27
+          ]
+        ],
+        "predicted_char_spans": [],
+        "invalid_bio_transitions": 0
+      }
+    ],
+    "error_count": 24,
+    "checkpoint_sha256": "a27a3ad22dd12e6e7e5de071ba11a4111f92698b7cb1b9ad25e863c5652f6621",
+    "cohorts": {
+      "generated_rebuild_v1": 116
+    }
+  }
+}

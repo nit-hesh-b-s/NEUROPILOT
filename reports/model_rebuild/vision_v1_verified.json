@@ -1,0 +1,39 @@
+{
+  "images": 48,
+  "unique_image_sha256": 47,
+  "geometry_errors": [],
+  "exact_duplicate_image_groups": [
+    [
+      "rv1_mkdocs_0_1600_0",
+      "rv1_mkdocs_0_1600_550"
+    ]
+  ],
+  "per_split_class_counts": {
+    "train": {
+      "LINK": 581,
+      "BUTTON": 30,
+      "DOWNLOAD_CONTROL": 6
+    },
+    "val": {
+      "LINK": 484,
+      "BUTTON": 6
+    },
+    "test": {
+      "LINK": 125,
+      "BUTTON": 6
+    }
+  },
+  "domain_overlap": 0,
+  "human_approved": 0,
+  "ready_for_training": false,
+  "missing_classes": [
+    "SEARCH_INPUT",
+    "TAB",
+    "MENU"
+  ],
+  "blockers": [
+    "Unreviewed proposals and incomplete controls; search text fields need annotation coverage",
+    "Missing TAB/MENU examples",
+    "Exact duplicate and cross-split perceptual similarity flags require review; assignments must remain frozen"
+  ]
+}

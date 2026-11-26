@@ -83,3 +83,10 @@ Voice commands: [recording, local transcription, execution and privacy guide](do
 Emergency repair evidence: [current debug report](reports/emergency_debug/FINAL_DEBUG_REPORT.md) and [raw Chrome results](reports/emergency_debug/chrome_results.json). Use the original workspace at http://127.0.0.1:8502. With starting page http://127.0.0.1:8766/, preview and run each command separately: "Open the website.", "Search for attention is all you need", "Open the first relevant search result", then "Download the PDF." Confirm the displayed local PDF URL and destination to complete the download. The three-dataset Kaggle request is outside the existing prototype; "Go to Kaggle" only navigates to its dataset page. No dataset-download feature or model retraining was added during emergency repairs.
 
 Research collection: [implementation](docs/RESEARCH_WORKFLOW_IMPLEMENTATION.md) and [verified local/live results](reports/research_workflow/FINAL_TEST_REPORT.md). The exact three-paper research instruction now uses a deterministic collection plan, official arXiv metadata, actual Chrome abstract verification, sequential PDF confirmation and CSV export. Existing BiLSTM/YOLO checkpoints are preserved. Recent means an editable calendar-month window, initially 12. Reopen the completed real collection at http://127.0.0.1:8502/?collection=5bbe52b7f186464c844ce1e4243a2e33.
+
+
+## Model rebuild experiment, 2026-11-26
+
+Actual training/data results: [Rebuild v4 delivery](docs/REBUILD_V4_DELIVERY.md). Reproduction and free-GPU workflow: [commands](docs/REBUILD_V4_COMMANDS.md).
+
+The selected experimental BiLSTM improves the new silver diagnostic but regresses on legacy/safety cohorts; the working app model is preserved. Qwen GPU fine-tuning remains unexecuted, and the new visual proposals are not ready for YOLO training.

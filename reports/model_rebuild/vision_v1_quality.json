@@ -1,0 +1,43 @@
+{
+  "images": 48,
+  "geometry_errors": [],
+  "exact_duplicate_image_groups": [
+    [
+      "rv1_mkdocs_0_1600_0",
+      "rv1_mkdocs_0_1600_550"
+    ]
+  ],
+  "per_split_class_counts": {
+    "train": {
+      "LINK": 581,
+      "BUTTON": 30,
+      "DOWNLOAD_CONTROL": 6
+    },
+    "val": {
+      "LINK": 484,
+      "BUTTON": 6
+    },
+    "test": {
+      "LINK": 125,
+      "BUTTON": 6
+    }
+  },
+  "all_six_class_ids_preserved": true,
+  "human_approved": 0,
+  "ready_for_training": false,
+  "overlays_ai_inspected": [
+    {
+      "id": "rv1_flask_0_1600_550",
+      "note": "AI-only inspection: many small link boxes; long original overlay labels cluttered, compact overlay generated."
+    },
+    {
+      "id": "rv1_requests_0_1280_550",
+      "note": "AI-only inspection: common visible text-type search field omitted by conservative proposer; completeness review required."
+    }
+  ],
+  "remaining_issues": [
+    "SEARCH_INPUT, TAB, MENU absent from current proposals; further layouts and search-field completeness needed",
+    "One cross-split perceptual-hash similarity flag remains for review; visually different pages under AI inspection, not human cleared",
+    "All 1238 boxes remain provisional and incomplete; no approved export or YOLO retraining"
+  ]
+}

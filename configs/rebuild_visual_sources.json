@@ -1,0 +1,68 @@
+[
+  {
+    "id": "mkdocs",
+    "domain_group": "mkdocs.org",
+    "split": "train",
+    "license": "BSD-2-Clause",
+    "license_url": "https://www.mkdocs.org/about/license/",
+    "pages": [
+      "https://www.mkdocs.org/",
+      "https://www.mkdocs.org/user-guide/writing-your-docs/"
+    ]
+  },
+  {
+    "id": "pytest",
+    "domain_group": "pytest.org",
+    "split": "train",
+    "license": "MIT",
+    "license_url": "https://docs.pytest.org/en/stable/license.html",
+    "pages": [
+      "https://docs.pytest.org/en/stable/",
+      "https://docs.pytest.org/en/stable/how-to/usage.html"
+    ]
+  },
+  {
+    "id": "sqlalchemy",
+    "domain_group": "sqlalchemy.org",
+    "split": "train",
+    "license": "MIT",
+    "license_url": "https://docs.sqlalchemy.org/en/20/copyright.html",
+    "pages": [
+      "https://docs.sqlalchemy.org/en/20/",
+      "https://docs.sqlalchemy.org/en/20/tutorial/"
+    ]
+  },
+  {
+    "id": "flask",
+    "domain_group": "palletsprojects.com",
+    "split": "val",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/pallets/flask/blob/main/LICENSE.txt",
+    "pages": [
+      "https://flask.palletsprojects.com/en/stable/",
+      "https://flask.palletsprojects.com/en/stable/quickstart/"
+    ]
+  },
+  {
+    "id": "jinja",
+    "domain_group": "palletsprojects.com",
+    "split": "val",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/pallets/jinja/blob/main/LICENSE.txt",
+    "pages": [
+      "https://jinja.palletsprojects.com/en/stable/",
+      "https://jinja.palletsprojects.com/en/stable/templates/"
+    ]
+  },
+  {
+    "id": "requests",
+    "domain_group": "readthedocs.io",
+    "split": "test",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/psf/requests/blob/main/LICENSE",
+    "pages": [
+      "https://requests.readthedocs.io/en/latest/",
+      "https://requests.readthedocs.io/en/latest/user/quickstart/"
+    ]
+  }
+]
