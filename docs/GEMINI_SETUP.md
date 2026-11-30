@@ -6,14 +6,18 @@ Gemini is an opt-in Google API interpreter, separate from the trained BiLSTM and
 
 Create your key yourself in [Google AI Studio](https://aistudio.google.com/api-keys). Use a project with the free tier and no paid billing if you have not authorized charges. Model access, region, quota and billing are controlled by Google; the application cannot verify your project's billing tier. Do not paste keys into chat or commit them.
 
-In PowerShell:
+The dedicated environment is `.venv-gemini`. In PowerShell (no activation or PowerShell script-policy change is needed):
+
+This environment has its own package directory, populated with independent copies of the already working `.venv-gpu` dependencies. It does not use a `.pth` link to the original environment or enable system-site-packages. No new model weights or training datasets are needed for this setup.
 
 ```powershell
 Set-Location 'C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL'
-.\scripts\start_gemini.ps1 -Port 8503
+.\.venv-gemini\Scripts\python.exe scripts/start_gemini.py --port 8503
 ```
 
-The launcher prompts for a hidden key and runs Streamlit in the foreground. It restores the parent process's original key when the server stops. It never stores the entered key on disk. Stop this server with Ctrl+C. If a port is already occupied, use a different port; the launcher does not stop existing services.
+The launcher prompts for a hidden key and runs Streamlit in the foreground. It passes the key only to the child server's environment and never stores it on disk or alters the parent terminal's environment. Stop this server with Ctrl+C. If a port is already occupied, use `--port 8504`; the launcher does not stop existing services.
+
+The existing PowerShell launcher also uses `.venv-gemini`: `.\scripts\start_gemini.ps1 -Port 8503`. Both launchers prompt by default. To intentionally reuse a configured key without prompting, pass `--use-existing-key` to the Python launcher or `-UseExistingKey` to the PowerShell launcher.
 
 Open [http://127.0.0.1:8503/](http://127.0.0.1:8503/) and select **Gemini API** under **Instruction interpreter**. Choose Preview, verify the selected source, interpreted topic/count and compiled instruction, then Run. File downloads still need separate exact-URL/destination confirmations.
 
@@ -26,13 +30,13 @@ The default model is gemini-3.5-flash-lite, configurable with NEUROPILOT_GEMINI_
 Without a network request:
 
 ```powershell
-.\.venv-gpu\Scripts\python.exe scripts/check_gemini.py
+.\.venv-gemini\Scripts\python.exe scripts/check_gemini.py
 ```
 
 With a configured key, explicitly send one instruction to Google and print a plan preview (no browser or download execution):
 
 ```powershell
-.\.venv-gpu\Scripts\python.exe scripts/check_gemini.py --live --instruction 'Find three recent research papers about CNN image classification, open their abstracts, and let me download the PDFs.'
+.\.venv-gemini\Scripts\python.exe scripts/check_gemini.py --live --instruction 'Find three recent research papers about CNN image classification, open their abstracts, and let me download the PDFs.'
 ```
 
 The CLI must run in a terminal that has the key configured; a key typed into the foreground launcher is not persisted for other terminals.
