@@ -86,7 +86,7 @@ def ranked(rows,goal):
     for row in rows:
         if not row.get('url') or not row.get('title'):continue
         score,ratio,matched=relevance(row,goal)
-        if ratio<.5:continue
+        if ratio<(.75 if goal['resource_kind'] in ['document','pdf'] else .5):continue
         row={**row,'relevance_score':score,'term_coverage':ratio,'matched_groups':matched}
         if row['url'] not in unique or score>unique[row['url']]['relevance_score']:unique[row['url']]=row
     return sorted(unique.values(),key=lambda x:(x['relevance_score'],x['term_coverage'],-x.get('source_rank',999)),reverse=True)
@@ -251,21 +251,28 @@ def browser_search(page,goal,provider,agent,trace):
         try:
             # Many documentation sites duplicate a hidden mobile search input.
             # Use a unique visible, editable field; preserve ambiguity refusal otherwise.
-            fields=page.locator('input[type="search"],input[name="q"],input[name="query"],[role="searchbox"]')
-            visible=[i for i in range(fields.count()) if fields.nth(i).is_visible() and fields.nth(i).is_editable()]
-            if len(visible)==1:
-                choice={'method':'dom','selector_query':'input[type="search"],input[name="q"],input[name="query"],[role="searchbox"]','index':visible[0]}
-            else:choice=agent.grounder.ground(page,'search',query,trace.directory)
-            trace.emit('grounding',method=choice['method'],selection=choice)
-            if choice['method']=='dom':
-                control=page.locator(choice['selector']) if choice.get('selector') else page.locator(choice['selector_query']).nth(choice['index'])
-                control.fill(query);control.press('Enter')
+            forms=page.locator('form').evaluate_all("""fs=>fs.filter(f=>(f.method||'get').toLowerCase()==='get' && f.querySelector('input[name="q"]')).map(f=>f.action)""")
+            actions={u for u in forms if urlparse(u).netloc==urlparse(page.url).netloc and urlparse(u).path.endswith(('search.html','/search'))}
+            if len(actions)==1:
+                target=next(iter(actions))
+                page.goto(target+('?' if '?' not in target else '&')+urlencode({'q':query}),wait_until='domcontentloaded',timeout=25000)
+                trace.emit('grounding',method='dom_search_form_navigation',url=page.url)
             else:
-                page.mouse.click(*choice['point']);page.keyboard.press('Control+A');page.keyboard.type(query);page.keyboard.press('Enter')
+                fields=page.locator('input[type="search"],input[name="q"],input[name="query"],[role="searchbox"]')
+                visible=[i for i in range(fields.count()) if fields.nth(i).is_visible() and fields.nth(i).is_editable()]
+                if len(visible)==1:
+                    choice={'method':'dom','selector_query':'input[type="search"],input[name="q"],input[name="query"],[role="searchbox"]','index':visible[0]}
+                else:choice=agent.grounder.ground(page,'search',query,trace.directory)
+                trace.emit('grounding',method=choice['method'],selection=choice)
+                if choice['method']=='dom':
+                    control=page.locator(choice['selector']) if choice.get('selector') else page.locator(choice['selector_query']).nth(choice['index'])
+                    control.fill(query);control.press('Enter')
+                else:
+                    page.mouse.click(*choice['point']);page.keyboard.press('Control+A');page.keyboard.type(query);page.keyboard.press('Enter')
             page.wait_for_function('s=>location.href!==s.url||(document.body.innerText||"").slice(0,50000)!==s.body',arg={'url':before_url,'body':before_body},timeout=8000)
             page.wait_for_load_state('domcontentloaded',timeout=15000)
             search_submitted=True
-            try:page.locator('#search-results li a,.search li a,[data-result] h2 a,.search-result h2 a,main h2 a').first.wait_for(timeout=8000)
+            try:page.locator('#search-results li a,.search li a,[data-result] h2 a,.search-result h2 a').first.wait_for(timeout=12000)
             except Exception:pass
         except Exception as exc:
             search_error=str(exc)
@@ -303,6 +310,7 @@ def inspect_page(page,row,goal,agent,trace,index):
     files=[]
     for link in links:
         if urlparse(link['url']).scheme not in ['http','https']:continue
+        if re.search(r'\b(?:license|licence|copyright|privacy|terms of use)\b',link['title'],re.I):continue
         ext=extension(link['url'],link['download'])
         if ext in goal['extensions']:
             files.append({'url':link['url'],'title':link['download'] or link['title'] or row['title'],

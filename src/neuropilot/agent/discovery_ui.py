@@ -84,7 +84,7 @@ def render_discovery(worker,settings,instruction,transcript):
             if inspection.get('status')=='failed':st.caption('Page inspection unavailable: '+inspection['error'])
             elif inspection:st.caption('Page inspection: '+inspection['status'])
     if state.get('comparison'):
-        st.write('Dataset comparison')
+        st.write('Source comparison')
         st.dataframe(state['comparison'],use_container_width=True)
         st.caption('Source-reported dataset size and summed listed-file sizes can differ. The actual transfer limit is checked before and during download.')
     if state['files']:

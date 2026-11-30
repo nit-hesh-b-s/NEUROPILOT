@@ -34,7 +34,7 @@ def save(state):
     folder=Path(state['state_path']).parent
     state['reports']={'results_csv':str(folder/'results.csv'),'files_csv':str(folder/'files.csv'),'json':str(folder/'state.json')}
     temp=folder/'state.tmp';temp.write_text(json.dumps(state,indent=2),encoding='utf-8');temp.replace(folder/'state.json')
-    write_csv(folder/'results.csv',state.get('results',[]),['title','url','source','resource_type','snippet','relevance_score','term_coverage','license'])
+    write_csv(folder/'results.csv',state.get('results',[]),['title','url','source','resource_type','snippet','relevance_score','term_coverage','license','readme_url','stars','file_formats','source_reported_bytes'])
     write_csv(folder/'files.csv',state.get('files',[]),['title','url','source_page','extension','destination','approval_status','download_status','file_path','error'])
     return state
 
@@ -181,7 +181,7 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                         within=[f for f in discovered if f.get('size_bytes') is None or int(f['size_bytes'])<=goal['max_mib']*1024**2]
                         if within:discovered=within
                         else:state['warnings'].append('Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.')
-                        if goal['provider']=='huggingface' and discovered:
+                        if goal['provider']=='huggingface' and goal['result_limit']==1 and discovered:
                             chosen_url=discovered[0]['source_page']
                             chosen=next((r for r in candidates if r['url']==chosen_url),None)
                             if chosen:state['results']=[chosen]
@@ -201,7 +201,8 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                     if goal.get('compare_files'):
                         state['comparison']=[{'title':r['title'],'source_reported_bytes':r.get('source_reported_bytes'),
                             'listed_file_count':r.get('listed_file_count'),'listed_file_bytes':r.get('listed_file_bytes'),
-                            'formats':', '.join(r.get('file_formats',[])),'complete_file_listing':r.get('file_listing_complete',False)}
+                            'formats':', '.join(r.get('file_formats',[])),'complete_file_listing':r.get('file_listing_complete',False),
+                            'description':r.get('snippet',''),'github_stars':r.get('stars'),'relevance_score':r.get('relevance_score')}
                             for r in state['results']]
                     if goal['download_requested'] and not state['files']:
                         state['warnings'].append('Matching results were found, but no permitted downloadable files could be verified from the inspected pages/source listings. No substitute file was invented.')

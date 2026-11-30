@@ -1,0 +1,2 @@
+-r requirements-agent.txt
+gradio==5.49.1

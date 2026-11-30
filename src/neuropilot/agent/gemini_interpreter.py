@@ -51,11 +51,14 @@ sequence: the existing restricted browser planner handles the original instructi
 Use clarify for missing/ambiguous goals; refuse for purchases, messaging, uploads, authentication
 bypass, arbitrary code, local file operations or unapproved/hidden downloads.
 Only paper collection supports date constraints (recent, year, since). General search provides
-topic matching, not semantic factual comparison. compare_files supports dataset formats/sizes,
+topic matching, not semantic factual comparison. compare_files supports dataset formats/sizes or repository descriptions/popularity (reported GitHub stars),
 not download counts, quality judgments, arbitrary data filters or cross-site joins. Put every
 unsupported requested constraint/action into unsupported_constraints; never silently discard it.
 research supports arxiv only; do not substitute a different explicitly requested publisher.
-readme applies only to repositories; open_abstracts only to research. Source categories are an
+readme applies only to repositories; repository 'documentation links' means inspect actual README links
+and linked documentation; set readme=true instead of marking documentation links unsupported.
+Repository descriptions and GitHub stars are real supported comparison metadata; set compare_files=true.
+open_abstracts applies only to research. Source categories are an
 allowlist, not permission to invent a URL. Do not return files, results, code, tool calls or credentials.
 Dates refer to initial arXiv submissions. date_value is YYYY or YYYY-MM-DD, empty otherwise.
 No confidence score is requested: do not invent calibrated probabilities.
@@ -148,14 +151,19 @@ def compile_decision(interpretation, current_url, *, max_mib=50, inspect_pages=8
         raise GeminiError('Topic is empty or contains action clauses. Use one clear topic.')
     if d['readme'] and d['task'] != 'repository' or d['open_abstracts'] and d['task'] != 'research':
         raise GeminiError('Requested action is incompatible with the selected workflow.')
-    if d['compare_files'] and d['task'] != 'dataset':
-        raise GeminiError('File-format/size comparison currently supports dataset workflows only.')
+    if d['compare_files'] and d['task'] not in ['dataset','repository']:
+        raise GeminiError('Comparison currently supports dataset formats/sizes or repository descriptions/stars only.')
     if not d['download'] and d['file_count']:
         raise GeminiError('File quantity supplied without a file-discovery/download request.')
     source = d['source']
     if source == 'auto':
         source = {'research': 'arxiv', 'dataset': 'huggingface', 'repository': 'github'}.get(d['task'], 'bing')
     url = current_url if source == 'current' else SOURCES[source]
+    if d['task']=='document' and source=='python_docs':
+        # The selected official domain already supplies these generic qualifiers.
+        topic=re.sub(r'\b(?:official|python|documentation|reference|pages?)\b','',topic,flags=re.I)
+        topic=' '.join(topic.split())
+        if not topic:raise GeminiError('Which Python module or topic should I find?')
     if d['task'] == 'research':
         if source != 'arxiv' or not 1 <= d['count'] <= 5:
             raise GeminiError('Research collection currently supports arXiv and 1-5 papers only.')
@@ -192,7 +200,7 @@ def compile_decision(interpretation, current_url, *, max_mib=50, inspect_pages=8
     if d['readme']:
         command += ', list their README links'
     if d['compare_files']:
-        command += ', compare their file formats and sizes'
+        command += ', compare their descriptions and popularity' if d['task']=='repository' else ', compare their file formats and sizes'
     if d['download']:
         command += ', prepare ' + (str(d['file_count']) if d['file_count'] else str(d['count'])) + ' files for download approval'
     if d['formats']:

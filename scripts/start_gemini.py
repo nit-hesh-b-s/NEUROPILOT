@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8503)
     parser.add_argument('--use-existing-key', action='store_true')
+    parser.add_argument('--frontend', choices=['streamlit','console'],default='streamlit')
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Choose a port between 1024 and 65535.')
@@ -33,13 +34,18 @@ def main():
     child_env = {**os.environ, 'GEMINI_API_KEY': key,
                  'YOLO_CONFIG_DIR': str(root / '.tools/ultralytics'),
                  'MPLCONFIGDIR': str(root / '.tools/matplotlib')}
-    print(f'Open http://127.0.0.1:{args.port}/ and select Gemini API under Instruction interpreter.')
+    print(f'Open http://127.0.0.1:{args.port}/'+(' and select Gemini API under Instruction interpreter.' if args.frontend=='streamlit' else ' for the automatic-source console.'))
     print('Using .venv-gemini. The key stays in process memory only. Press Ctrl+C to stop.')
     print('Use a free-tier project; this launcher cannot determine Google billing settings.')
     try:
-        result = subprocess.run([str(python), '-m', 'streamlit', 'run', str(root / 'src/neuropilot/agent/app.py'),
+        if args.frontend=='console':
+            child_env['PYTHONPATH']=str(root/'src')
+            child_env['NEUROPILOT_PORT']=str(args.port)
+            command=[str(python),'-m','neuropilot.agent.console']
+        else:command=[str(python), '-m', 'streamlit', 'run', str(root / 'src/neuropilot/agent/app.py'),
             '--server.address', '127.0.0.1', '--server.port', str(args.port), '--server.headless', 'true',
-            '--server.fileWatcherType', 'none'], cwd=root, env=child_env)
+            '--server.fileWatcherType', 'none']
+        result = subprocess.run(command,cwd=root,env=child_env)
         return result.returncode
     except KeyboardInterrupt:
         return 0

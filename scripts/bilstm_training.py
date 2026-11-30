@@ -79,7 +79,7 @@ def evaluate(model, rows, config, tag_map, device):
     return score(gold_i, pred_i, gold_t, pred_t), predictions
 
 
-def fit(data, output, config, metadata):
+def fit(data, output, config, metadata, sampling_weights=None):
     """Read training and validation only. Test data never selects a checkpoint."""
     config = validate_config(config)
     device = initialize(config)
@@ -91,7 +91,12 @@ def fit(data, output, config, metadata):
     model = make_model(vocabulary, config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config['learning_rate'], weight_decay=config['weight_decay'])
     generator = torch.Generator().manual_seed(config['seed'])
-    loader = DataLoader(training, batch_size=config['batch_size'], shuffle=True,
+    sampler=None
+    if sampling_weights is not None:
+        if len(sampling_weights)!=len(training) or any(not math.isfinite(w) or w<=0 for w in sampling_weights):
+            raise ValueError('Invalid training-only sampling weights')
+        sampler=torch.utils.data.WeightedRandomSampler(sampling_weights,len(training),replacement=True,generator=generator)
+    loader = DataLoader(training, batch_size=config['batch_size'], shuffle=sampler is None,sampler=sampler,
                         generator=generator, collate_fn=collate, num_workers=0)
     metadata.update({'torch': str(torch.__version__), 'device': str(device), 'status': 'running',
                      'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None})
