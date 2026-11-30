@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30",
+  "integration": "Opt-in Gemini API interpreter in existing Streamlit app",
+  "api_model_default": "gemini-3.5-flash-lite",
+  "live_api_request_sent": false,
+  "live_api_status": "NOT VERIFIED: no API key in implementing process",
+  "Qwen_fine_tuning_performed": false,
+  "trained_models_modified": false,
+  "default_interpreter": "Existing interpreter",
+  "verification": {
+    "full_regression": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "253",
+      "time": "88.998",
+      "timestamp": "2026-11-30T14:14:28.842024+05:30",
+      "hostname": "Nithesh"
+    },
+    "targeted_overlap": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "96",
+      "time": "12.010",
+      "timestamp": "2026-11-30T14:13:32.874481+05:30",
+      "hostname": "Nithesh"
+    },
+    "later_transport_overlap": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "33",
+      "time": "6.586",
+      "timestamp": "2026-11-30T14:15:52.331465+05:30",
+      "hostname": "Nithesh"
+    },
+    "server_health": "HTTP 200 / ok at http://127.0.0.1:8502/_stcore/health",
+    "launcher": "PowerShell parser accepted script; hidden-key interaction not automated"
+  },
+  "preserved": [
+    "Original five deterministic workflows",
+    "Original BiLSTM inference and calibration gate",
+    "Exact-URL and destination per-file download approval",
+    "Existing typed and editable voice paths"
+  ],
+  "implemented": [
+    "Fixed-endpoint REST JSON-schema response",
+    "Source-category allowlist and auto selection",
+    "Canonical compiler with existing planner roundtrip",
+    "No tools/arbitrary generated code execution",
+    "Fail-closed API/key/quota/schema failures",
+    "Separate original/API/compiled/BiLSTM provenance",
+    "Stale instruction/interpreter preview protection",
+    "Hidden local key-entry launcher"
+  ],
+  "limitations": [
+    "No actual Gemini response or model accuracy has been measured",
+    "Cloud inference sends the typed/edited instruction to Google",
+    "Application cannot verify or cap Google project billing; use non-billed free-tier project",
+    "Executor-supported scope is bounded; unsupported constraints require clarification",
+    "Schema validation and preview do not establish semantic correctness"
+  ],
+  "next_action": "Run scripts/start_gemini.ps1 -Port 8503, enter a key locally, select Gemini API, preview one instruction, then run only after inspecting its plan."
+}

@@ -95,6 +95,10 @@ def render_research(browser_worker,channel,visible,source,recent_months):
                 st.json(prepared['plan'])
                 st.json(prepared['prediction'])
         changed=(source!=prepared['source'] or recent_months!=prepared['recent_months'] or channel!=prepared['channel'] or visible!=prepared['visible'])
+        changed=changed or prepared.get('interpreter_mode','Existing interpreter')!=st.session_state.get('instruction_interpreter','Existing interpreter')
+        if prepared.get('interpretation'):
+            current=st.session_state.get('voice_transcript','').strip() if prepared.get('input_source')=='voice' else st.session_state.get('typed_instruction','')
+            changed=changed or current!=prepared['command']
         consumed=prepared['id'] in st.session_state.get('research_executed',[])
         if changed:st.warning('Research settings changed. Preview the instruction again.')
         if st.button('Run research collection',disabled=changed or consumed,key='research_run'):
@@ -109,7 +113,8 @@ def render_research(browser_worker,channel,visible,source,recent_months):
             try:
                 st.session_state['research_result']=browser_worker({'action':'research_start','plan':prepared['plan'],
                     'fixture':prepared['source']=='Local research fixture (fictional test data)',
-                    'browser_channel':channel,'headless':not visible},on_event=update)
+                    'browser_channel':channel,'headless':not visible,'interpretation':prepared.get('interpretation'),
+                    'raw_bilstm_original':prepared['prediction']},on_event=update)
                 st.rerun()
             except Exception as exc:st.error('Research worker failed: '+str(exc))
     result=st.session_state.get('research_result')

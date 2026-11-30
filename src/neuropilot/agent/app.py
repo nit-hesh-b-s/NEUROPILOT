@@ -20,6 +20,7 @@ from neuropilot.agent.discovery_parser import parse_discovery
 from neuropilot.agent.discovery_runner import make_plan as make_discovery_plan
 from neuropilot.agent.discovery_ui import render_discovery
 from neuropilot.agent.instruction_guide import render_instruction_guide
+from neuropilot.agent.gemini_interpreter import interpret,compile_decision,configured,GeminiError,DEFAULT_MODEL
 
 st.set_page_config(page_title='NeuroPilot agent demo',layout='wide')
 st.title('NeuroPilot — minimal browser agent')
@@ -43,6 +44,13 @@ def discovery_settings(start_url,mode,forced,visible,channel):
 
 
 def prepare_command(command,source,current_url,start_url,mode,forced,visible,channel):
+    if st.session_state.get('instruction_interpreter')=='Gemini API':
+        return prepare_gemini(command,source,current_url,start_url,mode,forced,visible,channel)
+    st.session_state.pop('gemini_preview',None)
+    return prepare_existing(command,source,current_url,start_url,mode,forced,visible,channel)
+
+
+def prepare_existing(command,source,current_url,start_url,mode,forced,visible,channel):
     started=time.perf_counter()
     prediction=get_nlu().predict(command)
     routing=parse_goal(command,recent_months=st.session_state.get('research_recent_months',12))
@@ -86,6 +94,45 @@ def prepare_command(command,source,current_url,start_url,mode,forced,visible,cha
         'mode':mode,'forced':forced,'visible':visible,'channel':channel}
     st.session_state.pop('result',None)
     return True
+
+
+def prepare_gemini(command,source,current_url,start_url,mode,forced,visible,channel):
+    # Clear stale executable previews before a failed/new interpretation; raw data stays on disk.
+    for key in ['prepared','research_prepared','discovery_prepared','gemini_preview']:
+        st.session_state.pop(key,None)
+    try:
+        with st.spinner('Interpreting with Google Gemini API...'):
+            interpretation=interpret(command,result_count=st.session_state.get('search_result_limit',5),
+                recent_months=st.session_state.get('research_recent_months',12))
+            compiled=compile_decision(interpretation,current_url,
+                max_mib=st.session_state.get('search_file_limit',50),
+                inspect_pages=st.session_state.get('search_page_limit',8),
+                allow_fallback=st.session_state.get('search_fallback',True))
+        prediction=get_nlu().predict(command)  # Actual original-input BiLSTM output, never replaced by API output.
+        st.session_state['gemini_preview']=compiled
+        if compiled['kind']=='existing':
+            # Preserve the trained single-command gate and existing browser-sequence parser.
+            ready=prepare_existing(command,source,current_url,start_url,mode,forced,visible,channel)
+            for key in ['prepared','research_prepared','discovery_prepared']:
+                if st.session_state.get(key):
+                    st.session_state[key]['interpreter_mode']='Gemini API'
+            return ready
+        shared={'id':uuid.uuid4().hex,'command':command,'prediction':prediction,'channel':channel,
+                'visible':visible,'interpretation':interpretation,'input_source':source,'interpreter_mode':'Gemini API'}
+        if compiled['kind']=='research':
+            st.session_state['research_prepared']={**shared,'plan':compiled['plan'],
+                'source':st.session_state.get('research_source','arXiv (live)'),
+                'recent_months':st.session_state.get('research_recent_months',12)}
+        else:
+            st.session_state['discovery_prepared']={**shared,'goal':compiled['goal'],'plan':compiled['plan'],
+                'input_instruction':command,'mode':mode,'forced':forced,
+                'settings':discovery_settings(start_url,mode,forced,visible,channel)}
+        for key in ['result','research_result','discovery_result']:
+            st.session_state.pop(key,None)
+    except (GeminiError,ValueError) as exc:
+        st.error(str(exc))
+        st.caption('No action prepared. Edit the instruction or select Existing interpreter; API failures never execute a fallback silently.')
+    return False
 
 
 def clear_voice():
@@ -162,6 +209,11 @@ demo,metrics=st.tabs(['Agent','Metrics'])
 with demo:
     with st.sidebar:
         st.subheader('Browser context')
+        st.selectbox('Instruction interpreter',['Existing interpreter','Gemini API'],key='instruction_interpreter')
+        if st.session_state['instruction_interpreter']=='Gemini API':
+            st.caption('Google Gemini API: '+os.environ.get('NEUROPILOT_GEMINI_MODEL',DEFAULT_MODEL)+'. This is API inference, not NeuroPilot model training.')
+            st.caption('Preview sends your typed/edited instruction to Google. Browser pages, audio, files and credentials are not sent. Use a free-tier project; billing/quota are controlled by Google.')
+            if not configured():st.info('Set GEMINI_API_KEY in the launching terminal and restart. No API key is stored in the app.')
         start_url=st.text_input('Starting page URL',value='https://arxiv.org')
         mode=st.selectbox('Grounding mode',['hybrid','dom'])
         forced=st.checkbox('Force YOLO (--dom-disabled)',value=False)
@@ -185,7 +237,7 @@ with demo:
 
 
     render_instruction_guide()
-    instruction=st.text_area('Instruction',placeholder='Search for graph neural networks on arxiv.org',height=90)
+    instruction=st.text_area('Instruction',placeholder='Search for graph neural networks on arxiv.org',height=90,key='typed_instruction')
     if st.session_state.get('history_origin')!=start_url:
         st.session_state['history_origin']=start_url
         st.session_state['page_history']=[start_url]
@@ -230,6 +282,16 @@ with demo:
         st.button('Clear voice recording and transcript',on_click=clear_voice)
         if consumed:
             st.caption('This voice submission was already handled. Edit the transcript or clear and record again.')
+    gemini_preview=st.session_state.get('gemini_preview')
+    if gemini_preview:
+        info=gemini_preview['interpretation']
+        st.caption('Interpreter: '+info['provider']+' / '+info['model_version']+' | '+f"{info['elapsed_seconds']:.2f}s"+' | separate from raw BiLSTM predictions')
+        if gemini_preview.get('source_url'):st.write('Selected starting source:',gemini_preview['source_url'])
+        if gemini_preview.get('canonical_instruction'):
+            st.write('Compiled instruction for the restricted executor:',gemini_preview['canonical_instruction'])
+        st.caption('Review the interpretation before running. Exact file approval is still required.')
+        if technical:
+            with st.expander('Gemini interpretation details'):st.json(info)
     if pending_now:
         st.info('Confirm or cancel the pending PDF before submitting another instruction.')
     prepared=st.session_state.get('prepared')
@@ -262,6 +324,7 @@ with demo:
                  or channel!=prepared['channel']) if prepared['source']=='typed' else (
                  transcript.strip()!=prepared['command'] or start_url!=prepared['start_url']
                  or mode!=prepared['mode'] or forced!=prepared['forced'] or channel!=prepared['channel'])
+        changed=changed or prepared.get('interpreter_mode','Existing interpreter')!=st.session_state.get('instruction_interpreter','Existing interpreter')
         if changed:st.caption('Inputs changed. Click Preview prediction and plan again before running.')
         consumed=prepared['id'] in st.session_state.get('executed_requests',[])
         run_clicked=st.button('Run plan',disabled=changed or consumed or pending_now)

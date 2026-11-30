@@ -90,3 +90,7 @@ Research collection: [implementation](docs/RESEARCH_WORKFLOW_IMPLEMENTATION.md) 
 Actual training/data results: [Rebuild v4 delivery](docs/REBUILD_V4_DELIVERY.md). Reproduction and free-GPU workflow: [commands](docs/REBUILD_V4_COMMANDS.md).
 
 The selected experimental BiLSTM improves the new silver diagnostic but regresses on legacy/safety cohorts; the working app model is preserved. Qwen GPU fine-tuning remains unexecuted, and the new visual proposals are not ready for YOLO training.
+
+## Optional Gemini API interpreter
+
+Select **Gemini API** in the existing app to interpret supported collection goals using Google's API, then preview and run the restricted plan. Source selection, schema validation and exact-file approvals remain separate from model interpretation. This is not BiLSTM/Qwen training. See [local key setup and supported scope](docs/GEMINI_SETUP.md). No key should be pasted into chat or committed.

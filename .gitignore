@@ -1,4 +1,7 @@
 .venv*/
+.env
+.env.*
+.streamlit/secrets.toml
 artifacts/
 runs/
 *.pt

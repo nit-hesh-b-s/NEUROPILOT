@@ -34,7 +34,8 @@ def render_discovery(worker,settings,instruction,transcript):
                 st.json(goal);st.json(preview['prediction'])
         consumed=preview['id'] in st.session_state.get('discovery_executed',[])
         current=transcript if preview.get('input_source')=='voice' else instruction
-        changed=preview['settings']!=settings or current.strip()!=goal['original_instruction']
+        changed=preview['settings']!=settings or current.strip()!=preview.get('input_instruction',goal['original_instruction'])
+        changed=changed or preview.get('interpreter_mode','Existing interpreter')!=st.session_state.get('instruction_interpreter','Existing interpreter')
         if changed:st.warning('Search settings changed. Preview your instruction again.')
         if st.button('Run search and collect',disabled=consumed or changed,key='run_discovery'):
             st.session_state.setdefault('discovery_executed',[]).append(preview['id'])
@@ -45,7 +46,8 @@ def render_discovery(worker,settings,instruction,transcript):
                 progress.info(text)
             try:
                 st.session_state['discovery_result']=worker({'action':'discovery_start','goal':goal,'browser_channel':preview['channel'],
-                    'headless':not preview['visible'],'mode':preview['mode'],'dom_disabled':preview['forced']},on_event=update)
+                    'headless':not preview['visible'],'mode':preview['mode'],'dom_disabled':preview['forced'],
+                    'interpretation':preview.get('interpretation'),'raw_bilstm_original':preview['prediction']},on_event=update)
                 st.rerun()
             except Exception as exc:st.error('Search worker failed: '+str(exc))
     state=st.session_state.get('discovery_result')

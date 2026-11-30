@@ -59,7 +59,7 @@ def parse_discovery(command,start_url,default_count=5,inspect_pages=8,max_mib=50
     formats=[]
     for word,ext in [('pdf','.pdf'),('csv','.csv'),('tsv','.tsv'),('docx','.docx'),('zip','.zip'),('json','.json'),('parquet','.parquet'),('xlsx','.xlsx'),('xls','.xls'),('pptx','.pptx'),('txt','.txt'),('markdown','.md'),('jsonl','.jsonl'),('rtf','.rtf'),('odt','.odt')]:
         if re.search(r'\b'+word+r's?\b',text,re.I):formats.append(ext)
-    if re.search(r'\b(?:docs?|documents?)\b',text,re.I):formats.extend(EXTENSIONS['document'])
+    if not formats and re.search(r'\b(?:docs?|documents?)\b',text,re.I):formats.extend(EXTENSIONS['document'])
     if re.search(r'\bdatasets?\b',text,re.I) and re.search(r'\b(?:pdfs?|docs?|documents?)\b',text,re.I):formats.extend(EXTENSIONS['dataset'])
     if re.search(r'\barchives?\b',tail,re.I):formats.append('.zip')
     if not formats and re.search(r'\bspreadsheets?\b',head,re.I):formats=['.xlsx','.xls','.csv','.tsv']

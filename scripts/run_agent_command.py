@@ -44,6 +44,21 @@ def main():
                             headless=request.get('headless',True),browser_channel=request.get('browser_channel'))
         result=agent.run(request['command'],current_url=request.get('current_url'),start_urls=request.get('start_urls'),input_source=request.get('input_source','typed'),viewport_state=request.get('viewport_state'),
                          on_event=lambda row:print(json.dumps(row,default=str),flush=True))
+    interpretation=request.get('interpretation')
+    if interpretation and action in ['research_start','discovery_start']:
+        result['interpretation']=interpretation
+        result['raw_bilstm_original']=request.get('raw_bilstm_original')
+        result['compiled_instruction']=result.get('original_instruction',result.get('goal',{}).get('original_instruction'))
+        result['original_instruction']=interpretation['original_instruction']
+        with Path(result['trace_path']).open('a',encoding='utf-8') as stream:
+            stream.write(json.dumps({'event':'interpreter_provenance','interpretation':interpretation,
+                'raw_bilstm_original':result['raw_bilstm_original']})+'\n')
+        if action=='research_start':
+            from neuropilot.agent.research_runner import save_state
+            save_state(result)
+        else:
+            from neuropilot.agent.discovery_runner import save
+            save(result)
     Path(request['result_path']).write_text(json.dumps(result,indent=2,default=str),encoding='utf-8')
 
 if __name__=='__main__':
