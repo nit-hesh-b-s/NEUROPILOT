@@ -12,6 +12,7 @@ from .research_planner import make_research_plan
 from .research_sources.arxiv_source import ArxivSource
 from .research_report import save_reports
 from .trace import Trace
+from .state_io import write_json
 
 RUNS=ROOT/'artifacts/research_collections'
 
@@ -27,7 +28,7 @@ def save_state(state):
     directory=Path(state['state_path']).parent
     state['updated_at']=datetime.now(timezone.utc).isoformat()
     state['reports']={k:str(directory/('collection.'+k)) for k in ['csv','json','md']}
-    tmp=directory/'state.tmp';tmp.write_text(json.dumps(state,indent=2),encoding='utf-8');tmp.replace(directory/'state.json')
+    write_json(directory/'state.json',state)
     save_reports(state,directory)
     return state
 
@@ -42,7 +43,9 @@ def emit(state,event,on_event=None,**fields):
 def refresh(state):
     papers=state['papers']
     waiting=any(p['approval_status']=='pending' for p in papers)
-    incomplete=(len(papers)<state['goal']['requested_count'] or any(
+    incomplete=(bool(state.get('error')) or len(papers)<state['goal']['requested_count'] or
+        len(state.get('candidate_papers',papers))<state.get('candidate_count',state['goal']['requested_count']) or
+        (state['goal']['download_pdfs'] and any(p['download_status']!='verified' for p in papers)) or any(
         p.get('error') or p['download_status'] in ['failed','unavailable','cancelled'] or
         p.get('abstract_verification',{}).get('status')=='failed' for p in papers))
     state['status']='AWAITING_APPROVAL' if waiting else ('FAILED' if not papers else 'PARTIAL_SUCCESS' if incomplete else 'SUCCESS')
@@ -58,22 +61,26 @@ def refresh(state):
     return state
 
 
-def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_event=None):
+def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_event=None,candidate_count=None):
     # Rebuild and validate the complete plan before any source/browser operation.
     validated=make_research_plan(plan['command'],plan['goal'])
     if plan.get('workflow_type')!='research_collection' or [x['name'] for x in plan['stages']]!=[x['name'] for x in validated['stages']]:
         raise ValueError('Invalid research stage order')
+    candidate_count=candidate_count or plan['goal']['requested_count']
+    if not plan['goal']['requested_count']<=candidate_count<=5:raise ValueError('Invalid research candidate count')
     run_id=validated['id'];directory=RUNS/run_id;directory.mkdir(parents=True,exist_ok=False)
     trace=Trace(directory/'events')
     state={'id':run_id,'state_path':str(directory/'state.json'),'trace_path':str(trace.path),
         'original_instruction':plan['command'],'goal':plan['goal'],'plan':validated,'papers':[],
         'status':'RUNNING','source':'LOCAL FICTIONAL TEST FIXTURE' if fixture else 'arxiv',
-        'browser_channel':channel,'headless':headless,'_started':time.perf_counter()}
+        'browser_channel':channel,'headless':headless,'_started':time.perf_counter(),'candidate_count':candidate_count}
     emit(state,'research_started',on_event,goal=state['goal'],source=state['source'],raw_bilstm=nlu.predict(plan['command']))
     save_state(state)
     try:
         emit(state,'search_metadata',on_event)
-        result=ArxivSource(fixture=fixture).search(state['goal'])
+        result=ArxivSource(fixture=fixture).search({**state['goal'],'requested_count':candidate_count})
+        state['candidate_papers']=result['papers']
+        result['papers']=result['papers'][:state['goal']['requested_count']]
         state['source_result']={k:v for k,v in result.items() if k!='papers'}
         state['plan']['stages'][0]['state']='completed';state['plan']['stages'][1]['state']='completed'
         emit(state,'metadata_selected',on_event,selected=len(result['papers']),retrieved=result['retrieved_count'],query_url=result['query_url'])
@@ -83,6 +90,7 @@ def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_ev
             if state['goal']['open_abstracts']:
                 emit(state,'opening_abstract',on_event,paper_id=p['arxiv_id'],url=p['abstract_url'])
                 p['abstract_verification']=agent.verify_research_abstract(p,directory/('paper_'+str(i)))
+                if p['abstract_verification'].get('status')=='verified':state['final_url']=p['abstract_verification']['visited_url']
                 emit(state,'abstract_checked',on_event,paper_id=p['arxiv_id'],verification=p['abstract_verification'])
             if state['goal']['download_pdfs']:
                 if not p['pdf_url']:
@@ -91,13 +99,17 @@ def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_ev
                     p.update(approval_status='unavailable',download_status='unavailable',error='Abstract verification failed; PDF not offered for approval')
                 else:
                     folder=APPROVED_DOWNLOAD_ROOT/'research'/run_id
+                    name=re.sub(r'[^A-Za-z0-9._-]','_',p['arxiv_id'])+'.pdf'
                     p.update(approval_status='pending',download_status='pending',
                         pending={'url':p['pdf_url'],'folder':str(folder),'plan_id':run_id,'trace_path':state['trace_path'],
+                                 'destination':str((folder/name).resolve()),'max_bytes':50*1024**2,
                                  'browser_channel':channel,'grounding':{'method':'source_metadata'}})
             state['papers'].append(p);save_state(state)
         for i in [2,3]:state['plan']['stages'][i]['state']='completed'
         if len(state['papers'])<state['goal']['requested_count']:
             state['shortfall']=f"Only {len(state['papers'])} qualifying papers in the inspected candidate pool; requested {state['goal']['requested_count']}. No substitutes were invented."
+        elif len(state['candidate_papers'])<candidate_count:
+            state['shortfall']=f"Selected {len(state['papers'])} papers, but only {len(state['candidate_papers'])} qualifying candidates were available; requested a pool of {candidate_count}."
         refresh(state)
     except Exception as exc:
         state['status']='PARTIAL_SUCCESS' if state['papers'] else 'FAILED'

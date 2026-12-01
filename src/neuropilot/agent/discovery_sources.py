@@ -53,6 +53,7 @@ def get_json(url):
 
 def groups(query,kind='any'):
     query=re.sub(r'convolutional\s+neural\s+networks?','cnn',query,flags=re.I)
+    query=re.sub(r'recurrent\s+neural\s+networks?','rnn',query,flags=re.I)
     query=re.sub(r'sentiment[-_ ]analysis','sentiment',query,flags=re.I)
     words=re.findall(r'[a-z0-9]+',query.casefold())
     noise={'a','an','the','of','on','in','to','for','and','or','about','related','relevant','based','top','best','result','results',
@@ -65,6 +66,7 @@ def groups(query,kind='any'):
         elif w=='cnn':
             g=['cnn','convolutional neural network','convolutional network']
             if kind=='dataset':g+=['image classification','computer vision','image']
+        elif w=='rnn':g=['rnn','recurrent neural network']
         else:g=[w[:-1] if w.endswith('s') and len(w)>4 else w]
         if g not in result:result.append(g)
     return result
@@ -127,6 +129,7 @@ def api_search(provider,goal):
         # Hub search indexes repository names; try a second explicit topic term if the full phrase has no hits.
         queries=[q]
         normalized=re.sub(r'convolutional\s+neural\s+networks?','cnn',q,flags=re.I)
+        normalized=re.sub(r'recurrent\s+neural\s+networks?','rnn',normalized,flags=re.I)
         meaningful=[w for w in re.findall(r'[A-Za-z0-9-]+',normalized) if w.lower() not in ['based','dataset','datasets']]
         if meaningful:queries.append('image-classification' if meaningful[0].lower()=='cnn' else meaningful[0])
         data=[]
@@ -246,6 +249,7 @@ def browser_search(page,goal,provider,agent,trace):
         response=page.goto(goal['starting_url'],wait_until='domcontentloaded',timeout=25000)
         reason=blocked(page,response.status if response else 0)
         if reason:raise ValueError(reason)
+        documentation_indexes=page.locator('a[href]').evaluate_all("es=>es.filter(a=>/\\bdownload/i.test(a.innerText)).map(a=>({url:a.href,title:a.innerText.trim()}))") if goal['resource_kind'] in ['document','pdf'] else []
         before_url=page.url;before_body=page.locator('body').inner_text()[:50000]
         search_submitted=False;search_error=None
         try:
@@ -278,6 +282,7 @@ def browser_search(page,goal,provider,agent,trace):
             search_error=str(exc)
             trace.emit('site_search_unavailable',error=search_error)
         rows=result_links(page,'website')
+        for r in rows:r['documentation_indexes']=documentation_indexes
         # Document directories can be useful even when they have no dedicated result wrapper.
         if not rows:
             rows=page.locator('main a[href],article a[href]').evaluate_all("es=>es.slice(0,60).map((a,i)=>({title:(a.innerText||'').trim(),url:a.href,snippet:(a.parentElement?.innerText||'').slice(0,600),source_rank:i}))")
@@ -322,6 +327,28 @@ def inspect_page(page,row,goal,agent,trace,index):
                     if ext in goal['extensions']:files.append({'url':link['url'],'title':link['title'],'extension':ext,'source_page':page.url,'size_bytes':head.headers.get('Content-Length')})
             except Exception:pass
         if len(files)>=20:break
+    # Official docs often link to a separate HTML download index. Follow only
+    # observed same-origin links with explicit documentation/download labels.
+    if not files and goal['find_files'] and goal['resource_kind'] in ['document','pdf']:
+        indexes=list(dict.fromkeys(l['url'] for l in links+row.get('documentation_indexes',[]) if urlparse(l['url']).netloc==urlparse(page.url).netloc
+            and re.search(r'\bdownload(?:s|ing)?\b',l['title'],re.I)))[:2]
+        for index_url in indexes:
+            try:
+                with open_url(index_url,method='HEAD',timeout=8) as head:
+                    if 'html' not in head.headers.get('Content-Type','').lower():continue
+                extra=page.context.new_page()
+                try:
+                    response=extra.goto(index_url,wait_until='domcontentloaded',timeout=20000)
+                    if blocked(extra,response.status if response else 0):continue
+                    for link in extra.locator('a[href]').evaluate_all("es=>es.map(a=>({url:a.href,title:a.innerText.trim()}))"):
+                        ext=extension(link['url'])
+                        if ext in goal['extensions'] and re.search(r'\b(?:pdf|documentation|docs|archive)\b',link['title']+' '+link['url'],re.I):
+                            files.append({'url':link['url'],'title':link['title'] or row['title'],'extension':ext,
+                                'source_page':index_url,'size_bytes':None,'scope_note':'Official documentation bundle; may include material beyond the requested module'})
+                        if len(files)>=5:break
+                finally:extra.close()
+            except Exception:continue
+            if files:break
     shot=agent._capture(page,trace.directory,'inspected_'+str(index))
     return {'status':'verified_html','visited_url':page.url,'title':page.title(),'matched_groups':matched,
             'snippet':text[:500],'files':files,'screenshot_path':shot,'relevance_score':score}

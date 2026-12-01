@@ -22,11 +22,11 @@ SOURCES = {
     'python_docs': 'https://docs.python.org/3/', 'mdn': 'https://developer.mozilla.org/',
 }
 PROPERTIES = {
-    'task': {'type': 'string', 'enum': ['research', 'dataset', 'repository', 'document', 'general', 'existing', 'clarify', 'refuse']},
+    'task': {'type': 'string', 'enum': ['research', 'dataset', 'repository', 'document', 'general', 'existing', 'clarify', 'refuse', 'combined']},
     'topic': {'type': 'string', 'maxLength': 250},
     'count': {'type': 'integer', 'minimum': 1, 'maximum': 10},
     'source': {'type': 'string', 'enum': ['auto', 'current'] + list(SOURCES)},
-    'formats': {'type': 'array', 'maxItems': 8, 'items': {'type': 'string', 'enum': ['pdf', 'docx', 'csv', 'tsv', 'json', 'jsonl', 'zip', 'parquet', 'xlsx', 'pptx', 'txt']}},
+    'formats': {'type': 'array', 'maxItems': 8, 'items': {'type': 'string', 'enum': ['pdf', 'doc', 'docx', 'csv', 'tsv', 'json', 'jsonl', 'zip', 'parquet', 'xlsx', 'pptx', 'txt']}},
     'download': {'type': 'boolean'}, 'file_count': {'type': 'integer', 'minimum': 0, 'maximum': 10},
     'open_abstracts': {'type': 'boolean'}, 'report': {'type': 'boolean'},
     'readme': {'type': 'boolean'}, 'compare_files': {'type': 'boolean'},
@@ -38,12 +38,25 @@ PROPERTIES = {
     'message': {'type': 'string', 'maxLength': 300},
 }
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': list(PROPERTIES), 'properties': PROPERTIES}
+# Optional extensions preserve compatibility with stored single-workflow decisions.
+PROPERTIES['selection_count']={'type':'integer','minimum':1,'maximum':10}
+LEAF_SCHEMA={'type':'object','additionalProperties':False,'required':list(SCHEMA['required']),
+    'properties':{**PROPERTIES,'task':{'type':'string','enum':['research','dataset','repository','document','general']}}}
+PROPERTIES['subtasks']={'type':'array','minItems':2,'maxItems':4,'items':LEAF_SCHEMA}
 SYSTEM = """Interpret a browser instruction into the supplied JSON schema. You do not browse or execute.
 Use research for research-paper collection, dataset for datasets, repository for source code,
 document for public files/manuals, general for public search. Preserve the complete topic,
 explicit source preferences, quantities, supported file types, and requested actions.
 Use source auto when no source is named; do not assume the user's starting URL is a preference.
 Defaults for omitted counts/months are provided in the user context. Paper counts are 1-5.
+count is the candidate count to inspect. selection_count is the final selected result count:
+"find five, choose three" means count=5, selection_count=3, never silently drop either number.
+Use combined for requests for multiple resource categories (e.g. papers AND datasets), with
+2-4 complete subtasks using the same fields, individual topics/sources/counts/date constraints.
+For combined, top-level fields are descriptive defaults; subtasks carry executable constraints.
+Only paper subtasks get recent date filters. "A few" defaults to 3. Reliable sources means
+official/public metadata adapters; do not invent a scientific reliability score.
+Identifying/preparing downloadable files uses download=true but grants NO approval.
 download means prepare files for separate exact-URL/destination approval, never authorize them.
 file_count=0 means no separately specified limit; otherwise preserve the requested file quantity.
 Use existing for short navigation, scroll/back, contextual PDF downloads, or a search/open/scroll/back
@@ -95,7 +108,7 @@ def interpret(command, *, result_count=5, recent_months=12, opener=None):
     body = {'systemInstruction': {'parts': [{'text': SYSTEM}]},
             'contents': [{'role': 'user', 'parts': [{'text': json.dumps(context)}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'responseJsonSchema': SCHEMA,
-                                 'maxOutputTokens': 2048}}
+                                 'maxOutputTokens': 4096}}
     request = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
         data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key}, method='POST')
     started = time.perf_counter()
@@ -141,6 +154,13 @@ def compile_decision(interpretation, current_url, *, max_mib=50, inspect_pages=8
         raise GeminiError('Request needs clarification or is unsupported. ' + d['message'])
     if d['unsupported_constraints']:
         raise GeminiError('The current executor cannot satisfy: ' + '; '.join(d['unsupported_constraints']))
+    if d['task']=='combined':
+        if not d.get('subtasks'):raise GeminiError('Combined requests need complete subtasks.')
+        children=[compile_decision({**interpretation,'decision':child},current_url,max_mib=max_mib,
+                    inspect_pages=inspect_pages,allow_fallback=allow_fallback) for child in d['subtasks']]
+        return {'kind':'combined','children':children,'interpretation':interpretation,
+                'source_url':children[0]['source_url']}
+    if d.get('subtasks'):raise GeminiError('Subtasks require a combined workflow.')
     if d['task'] == 'existing':
         return {'kind': 'existing', 'interpretation': interpretation}
     if d['date_type'] in ['none', 'recent'] and d['date_value']:
@@ -155,6 +175,8 @@ def compile_decision(interpretation, current_url, *, max_mib=50, inspect_pages=8
         raise GeminiError('Comparison currently supports dataset formats/sizes or repository descriptions/stars only.')
     if not d['download'] and d['file_count']:
         raise GeminiError('File quantity supplied without a file-discovery/download request.')
+    selected=d.get('selection_count',d['count'])
+    if selected>d['count']:raise GeminiError('Selected count cannot exceed candidate count.')
     source = d['source']
     if source == 'auto':
         source = {'research': 'arxiv', 'dataset': 'huggingface', 'repository': 'github'}.get(d['task'], 'bing')
@@ -167,9 +189,9 @@ def compile_decision(interpretation, current_url, *, max_mib=50, inspect_pages=8
     if d['task'] == 'research':
         if source != 'arxiv' or not 1 <= d['count'] <= 5:
             raise GeminiError('Research collection currently supports arXiv and 1-5 papers only.')
-        if set(d['formats']) - {'pdf'} or d['file_count'] not in [0, d['count']]:
+        if set(d['formats']) - {'pdf'} or d['file_count'] not in [0, selected]:
             raise GeminiError('Paper collection supports available PDFs for the selected papers only.')
-        command = f"Find {d['count']} papers about {topic}"
+        command = f"Find {selected} papers about {topic}"
         if d['date_type'] == 'recent':
             command += f" published in the last {d['recent_months']} months"
         elif d['date_type'] == 'year':
@@ -192,24 +214,25 @@ def compile_decision(interpretation, current_url, *, max_mib=50, inspect_pages=8
         if parsed.get('kind') != 'research_collection' or parsed['goal']['topic'] != topic:
             raise GeminiError('The research interpretation cannot be represented by the restricted planner.')
         return {'kind': 'research', 'plan': make_research_plan(command, parsed['goal']),
-                'interpretation': interpretation, 'canonical_instruction': command, 'source_url': url}
+                'interpretation': interpretation, 'canonical_instruction': command, 'source_url': url,
+                'candidate_count':d['count']}
     if d['date_type'] != 'none' or d['date_value']:
         raise GeminiError('Date filtering is currently supported only for research papers.')
     noun = {'dataset': 'datasets', 'repository': 'repositories', 'document': 'documents', 'general': 'results'}[d['task']]
-    command = f"Find {d['count']} {'public ' if d['public_only'] else ''}{noun} about {topic}"
+    command = f"Find {selected} {'public ' if d['public_only'] else ''}{noun} about {topic}"
     if d['readme']:
         command += ', list their README links'
     if d['compare_files']:
         command += ', compare their descriptions and popularity' if d['task']=='repository' else ', compare their file formats and sizes'
     if d['download']:
-        command += ', prepare ' + (str(d['file_count']) if d['file_count'] else str(d['count'])) + ' files for download approval'
+        command += ', prepare ' + (str(d['file_count']) if d['file_count'] else str(selected)) + ' files for download approval'
     if d['formats']:
         command += ', identify ' + ' or '.join(f.upper() for f in d['formats']) + ' files'
     goal = parse_discovery(command, url, default_count=d['count'], inspect_pages=inspect_pages,
                            max_mib=max_mib, allow_fallback=allow_fallback)
-    if not goal or goal['query'] != topic or goal['result_limit'] != d['count']:
+    if not goal or goal['query'] != topic or goal['result_limit'] != selected:
         raise GeminiError('The search interpretation cannot be represented by the restricted planner.')
-    if d['download'] and goal['file_limit'] != (d['file_count'] or d['count']):
+    if d['download'] and goal['file_limit'] != (d['file_count'] or selected):
         raise GeminiError('The restricted planner could not preserve the requested file count.')
     return {'kind': 'discovery', 'goal': goal, 'plan': make_plan(goal), 'interpretation': interpretation,
-            'canonical_instruction': command, 'source_url': url}
+            'canonical_instruction': command, 'source_url': url,'candidate_count':d['count']}

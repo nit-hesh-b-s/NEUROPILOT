@@ -88,7 +88,7 @@ class Grounder:
         unique={}
         for row in rows:
             # Duplicate anchors to the same PDF are the same logical download.
-            key=row.get('href') if action=='download' and row.get('href') else row.get('index',str(row.get('bbox')))
+            key=row.get('href') if action in ['download','open_result'] and row.get('href') else row.get('index',str(row.get('bbox')))
             if key not in unique or row['relevance_score']>unique[key]['relevance_score']:
                 unique[key]=row
         ranked=sorted(unique.values(),key=lambda r:r['relevance_score'],reverse=True)
@@ -138,6 +138,10 @@ class Grounder:
             }""",{'x':x,'y':y})
             if action=='search' and not ((info.get('tag') in ['input','textarea'] or info.get('role') in ['textbox','searchbox']) and self._search_control(info)):
                 continue
+            if action=='open_result' and not (info.get('href') and (info.get('tag')=='a' or info.get('role')=='link')):
+                continue
+            if action=='download' and not (info.get('tag') in ['a','button'] or info.get('role') in ['link','button']):
+                continue
             row={**info,'bbox':bbox,'point':[x,y],'method':'yolo','confidence':confidence,
                  'class':LABELS[cls],'index':len(rows)}
             if action=='download' and not re.search(r'pdf|download',str(info),re.I):
@@ -146,6 +150,9 @@ class Grounder:
             rows.append(row)
         overlay=directory/'yolo_overlay.png'
         image.save(overlay)
+        import json
+        (directory/'yolo_detections.json').write_text(json.dumps({'detections':all_boxes,'candidates':rows,
+            'checkpoint_sha256':self.detector_sha256},indent=2),encoding='utf-8')
         choice=self._choose(rows,action)
         if choice:
             choice.update(overlay_path=str(overlay),screenshot_path=str(screenshot),

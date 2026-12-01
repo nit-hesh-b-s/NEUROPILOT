@@ -13,7 +13,16 @@ def main():
     args=p.parse_args()
     request=json.loads(args.request.read_text(encoding='utf-8'))
     action=request.get('action','run')
-    if action in ['discovery_start','discovery_decide','discovery_finish']:
+    if action in ['collection_start','collection_batch']:
+        from neuropilot.agent.collection_workflow import start,batch_decide
+        event=lambda row:print(json.dumps(row,default=str),flush=True)
+        if action=='collection_start':
+            result=start(request['prepared'],NLU(),channel=request.get('browser_channel','chrome'),headless=request.get('headless',True),on_event=event,fixture=request.get('fixture',False))
+        else:
+            result=batch_decide(request['state_path'],request['targets'],request['approved'],
+                user_confirmed=request.get('user_confirmed',False),nlu=NLU() if request['approved'] else None,
+                on_event=event,confirmation_source=request.get('confirmation_source','explicit batch UI action'))
+    elif action in ['discovery_start','discovery_decide','discovery_finish']:
         from neuropilot.agent.discovery_runner import start,decide,finish
         event=lambda row:print(json.dumps(row,default=str),flush=True)
         if action=='discovery_start':

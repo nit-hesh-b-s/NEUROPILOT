@@ -1,8 +1,25 @@
-# NeuroPilot dataset workspace
+# NeuroPilot browser agent and dataset workspace
 
-Dataset preparation plus Phase 2 BiLSTM/YOLO training and evaluation code. Production training remains
-controlled by the selected label-tier policy: silver train/val is allowed by gold-test; test requires gold. No browser agent, planner or application
-is implemented. See [the Phase 2 workflow](docs/PHASE2_TRAINING.md).
+The Gradio browser agent uses Gemini for bounded complex plans, existing BiLSTM inference,
+DOM/accessibility grounding, optional CPU YOLO and Playwright Chrome automation. Read-only steps
+run after one instruction submission; file downloads require one approval of exact selected targets.
+
+From this existing prepared Windows workspace:
+
+```powershell
+.\.venv-gemini\Scripts\python.exe scripts/start_gemini.py --frontend console --port 7861
+```
+
+Enter the key at the hidden terminal prompt. Open [NeuroPilot](http://127.0.0.1:7861/?__theme=dark).
+Use **Run instruction**, then approve a batch only if files are requested. No Starting URL is required.
+Complex interpretation needs a configured Gemini key; simple trained browser commands have an
+explicit fallback. See [actual Chrome outcomes and remaining blockers](docs/AUTONOMY_VERIFICATION_REPORT.md).
+Full acceptance remains partial: new live Gemini checks and physical-microphone testing are pending.
+The preserved Streamlit fallback uses `--frontend streamlit --port 8503`.
+
+Dataset preparation and Phase 2 training tools are also retained. Training remains
+controlled by the selected label-tier policy: silver train/val is allowed by gold-test; test requires gold.
+See [the Phase 2 workflow](docs/PHASE2_TRAINING.md).
 Read [the readiness report](docs/DATASET_READINESS_REPORT.md) for actual counts and remaining work.
 
 Python 3.11.9 is available through `.venv\Scripts\python.exe`. Packages are CPU-only dataset tools.

@@ -10,9 +10,9 @@ import warnings
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=8503)
+    parser.add_argument('--port', type=int, default=7861)
     parser.add_argument('--use-existing-key', action='store_true')
-    parser.add_argument('--frontend', choices=['streamlit','console'],default='streamlit')
+    parser.add_argument('--frontend', choices=['streamlit','console'],default='console')
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Choose a port between 1024 and 65535.')

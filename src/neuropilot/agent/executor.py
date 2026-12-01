@@ -12,6 +12,7 @@ from .nlu import ROOT
 from .planner import make_plan,validate_plan,safe_url,ClarificationNeeded,UnsupportedInstruction
 from .grounding import Grounder,CONTROLS
 from .trace import Trace
+from .browser_session import new_context,persist
 
 APPROVED_DOWNLOAD_ROOT=ROOT/'artifacts/downloads'
 
@@ -142,6 +143,7 @@ class AgentExecutor:
                     candidates=matching
                 post={'name':'Search query appears in results or URL','passed':True,'query':step['query'],'url':page.url,'result_candidates':candidates,'already_showing_verified_results':already_showing}
             elif action=='open_result':
+                if choice.get('href'):safe_url(choice['href'])
                 if pdf_url(choice.get('href','')):
                     raise ClarificationNeeded('The selected result is a PDF; use an explicitly confirmed download')
                 old=page.url
@@ -153,6 +155,7 @@ class AgentExecutor:
                     page.wait_for_timeout(500)
                     if context.pages[-1]!=page:
                         page=context.pages[-1]
+                    if page.url==old:page.wait_for_url(lambda url:str(url)!=old,timeout=15000)
                     page.wait_for_load_state('domcontentloaded',timeout=15000)
                 if page.url==old:
                     raise ValueError('Opening the result did not change the page URL')
@@ -197,6 +200,11 @@ class AgentExecutor:
 
     def _download(self,context,pending,approval):
         # A caller must explicitly confirm this URL (or a benchmark scope) and exact folder.
+        if not pending.get('destination'):
+            name=re.sub(r'[^A-Za-z0-9._-]','_',Path(unquote(urlparse(pending['url']).path)).name or 'document')
+            if not name.lower().endswith('.pdf'):name+='.pdf'
+            pending={**pending,'destination':str((self.folder/(hashlib.sha256(pending['url'].encode()).hexdigest()[:12]+'_'+name)).resolve()),
+                     'max_bytes':50*1024**2}
         allowed=(approval and approval.get('confirmed') is True
                  and Path(approval.get('folder','')).resolve()==self.folder
                  and (approval.get('url')==pending['url']
@@ -211,7 +219,8 @@ class AgentExecutor:
             name=Path(unquote(urlparse(url).path)).name or 'document'
             name=re.sub(r'[^A-Za-z0-9._-]','_',name)
             if not name.lower().endswith('.pdf'):name+='.pdf'
-            destination=str((self.folder/(uuid.uuid4().hex[:8]+'_'+name)).resolve())
+            destination=str(Path(pending.get('destination') or self.folder/(uuid.uuid4().hex[:8]+'_'+name)).resolve())
+            if Path(destination).parent!=self.folder:raise ValueError('PDF destination differs from approved folder')
             result=approved_download({'url':url,'destination':destination,'extension':'.pdf','max_bytes':50*1024**2},
                 {'confirmed':True,'url':url,'destination':destination})
             return {'status':'success','file_path':result['file_path'],'url':url,'grounding_method':pending.get('grounding',{}).get('method','direct'),
@@ -274,7 +283,7 @@ class AgentExecutor:
                 browser=self._launch_browser(p)
                 self.browser_info={'channel':self.browser_channel or 'chromium','version':browser.version}
                 # Unexpected navigation downloads are disabled; approved PDFs use the scoped request path.
-                context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900})
+                context=new_context(browser,accept_downloads=False,viewport={'width':1440,'height':900})
                 self.http_status={}
                 def response_seen(response):
                     if response.request.resource_type=='document':
@@ -357,7 +366,7 @@ class AgentExecutor:
                         break
                 final_url=page.url
                 viewport_state={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
-                browser.close()
+                persist(context);browser.close()
         except Exception as exc:
             status=('clarification_required' if isinstance(exc,ClarificationNeeded) else 'failed')
             reason=type(exc).__name__+': '+str(exc)
@@ -389,7 +398,7 @@ class AgentExecutor:
             with sync_playwright() as p:
                 browser=self._launch_browser(p)
                 self.browser_info={'channel':self.browser_channel or 'chromium','version':browser.version}
-                context=browser.new_context(accept_downloads=False)
+                context=new_context(browser,accept_downloads=False)
                 result=self._download(context,pending,{'confirmed':True,'url':pending['url'],'folder':str(self.folder)})
                 browser.close()
             result['elapsed_seconds']=time.perf_counter()-started
@@ -418,7 +427,7 @@ class AgentExecutor:
             with sync_playwright() as p:
                 browser=self._launch_browser(p)
                 try:
-                    context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900});page=context.new_page()
+                    context=new_context(browser,accept_downloads=False,viewport={'width':1440,'height':900});page=context.new_page()
                     from playwright.sync_api import TimeoutError as BrowserTimeout
                     result['navigation_errors']=[]
                     for navigation_attempt in range(1,3):
@@ -448,7 +457,9 @@ class AgentExecutor:
                     if len(abstract.strip())<20:raise ValueError('No readable abstract on actual page')
                     shot=directory/'abstract.png';page.screenshot(path=str(shot))
                     result.update(status='verified',verified_id=paper['arxiv_id'],page_title=heading,screenshot_path=str(shot))
-                finally:browser.close()
+                finally:
+                    if 'context' in locals():persist(context)
+                    browser.close()
         except Exception as exc:result['error']=type(exc).__name__+': '+str(exc)
         result['elapsed_seconds']=time.perf_counter()-started
         return result

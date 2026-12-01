@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="2" failures="1" skipped="0" tests="56" time="28.596" timestamp="2026-12-01T20:56:58.123948+05:30" hostname="Nithesh"><testcase classname="tests.test_collection_workflow" name="test_preserves_distinct_find_and_select_quantities" time="0.016" /><testcase classname="tests.test_collection_workflow" name="test_mixed_requests_cannot_discard_either_resource_category" time="0.006" /><testcase classname="tests.test_collection_workflow" name="test_actual_chrome_batch_three_files_once_and_replay" time="9.640" /><testcase classname="tests.test_collection_workflow" name="test_actual_batch_rejection_and_missing_source_are_partial" time="1.813" /><testcase classname="tests.test_collection_workflow" name="test_failed_child_does_not_hide_successful_child" time="0.001" /><testcase classname="tests.test_collection_workflow" name="test_session_storage_is_isolated_and_not_part_of_reports" time="0.001" /><testcase classname="tests.test_console" name="test_file_approval_binds_exact_stored_target" time="0.001" /><testcase classname="tests.test_console" name="test_research_pending_approval_uses_actual_pending_url" time="0.001" /><testcase classname="tests.test_console" name="test_no_results_or_images_are_invented" time="0.001" /><testcase classname="tests.test_console" name="test_results_keep_observed_metadata_without_mutating_screenshot_history" time="0.001" /><testcase classname="tests.test_console" name="test_csv_export_keeps_comparison_metadata" time="0.006"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\nithe\\AppData\\Local\\Temp\\pytest-of-nithe'&quot;">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x0000014FC97E4040&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+&gt;           result: TResult | None = func()
+
+.venv-gemini\Lib\site-packages\_pytest\runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-gemini\Lib\site-packages\_pytest\runner.py:242: in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+.venv-gemini\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv-gemini\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv-gemini\Lib\site-packages\_pytest\unraisableexception.py:90: in pytest_runtest_setup
+    yield from unraisable_exception_runtest_hook()
+.venv-gemini\Lib\site-packages\_pytest\unraisableexception.py:70: in unraisable_exception_runtest_hook
+    yield
+.venv-gemini\Lib\site-packages\_pytest\logging.py:840: in pytest_runtest_setup
+    yield from self._runtest_for(item, "setup")
+.venv-gemini\Lib\site-packages\_pytest\logging.py:829: in _runtest_for
+    yield
+.venv-gemini\Lib\site-packages\_pytest\capture.py:893: in pytest_runtest_setup
+    return (yield)
+.venv-gemini\Lib\site-packages\_pytest\threadexception.py:87: in pytest_runtest_setup
+    yield from thread_exception_runtest_hook()
+.venv-gemini\Lib\site-packages\_pytest\threadexception.py:68: in thread_exception_runtest_hook
+    yield
+.venv-gemini\Lib\site-packages\_pytest\runner.py:160: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+.venv-gemini\Lib\site-packages\_pytest\runner.py:514: in setup
+    col.setup()
+.venv-gemini\Lib\site-packages\_pytest\python.py:1630: in setup
+    self._request._fillfixtures()
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:697: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:532: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:617: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:1091: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+.venv-gemini\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv-gemini\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv-gemini\Lib\site-packages\pluggy\_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+.venv-gemini\Lib\site-packages\pluggy\_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+.venv-gemini\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:1140: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:891: in call_fixture_func
+    fixture_result = next(generator)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:265: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:252: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:131: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:112: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:187: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:407: in make_numbered_dir_with_cleanup
+    raise e
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:388: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:229: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:188: in extract_suffixes
+    for entry in iter:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/nithe/AppData/Local/Temp/pytest-of-nithe')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -&gt; Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+&gt;       for x in os.scandir(root):
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\nithe\\AppData\\Local\\Temp\\pytest-of-nithe'
+
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:176: PermissionError</error></testcase><testcase classname="tests.test_console" name="test_simple_pdf_approval_preserves_pending_exact_target" time="0.001" /><testcase classname="tests.test_console" name="test_navigation_context_restores_back_history_and_scroll" time="0.000" /><testcase classname="tests.test_console" name="test_compiled_payload_preserves_raw_neural_and_api_provenance" time="0.000" /><testcase classname="tests.test_gemini_interpreter" name="test_missing_key_refuses_without_request" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_transport_header_schema_and_separate_provenance" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_bad_provider_responses_never_compile[payload0]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_bad_provider_responses_never_compile[payload1]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_bad_provider_responses_never_compile[payload2]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_bad_provider_responses_never_compile[payload3]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_bad_provider_responses_never_compile[payload4]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_provider_failures_do_not_leak_secrets[400]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_provider_failures_do_not_leak_secrets[401]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_provider_failures_do_not_leak_secrets[403]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_provider_failures_do_not_leak_secrets[429]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_provider_failures_do_not_leak_secrets[500]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_redirect_never_forwards_key" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_header_injection_key_is_rejected_without_network" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_paper_paraphrase_compiles_to_existing_approval_plan" time="0.005" /><testcase classname="tests.test_gemini_interpreter" name="test_discovery_fields_roundtrip_through_existing_planner[dataset-huggingface-formats0-changes0]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_discovery_fields_roundtrip_through_existing_planner[repository-github-formats1-changes1]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_discovery_fields_roundtrip_through_existing_planner[document-bing-formats2-changes2]" time="0.002" /><testcase classname="tests.test_gemini_interpreter" name="test_discovery_fields_roundtrip_through_existing_planner[general-bing-formats3-changes3]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes0]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes1]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes2]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes3]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes4]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes5]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes6]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_unsupported_or_injected_interpretation_refuses[changes7]" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_new_executable_field_is_rejected" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_single_commands_still_use_original_trained_gate" time="0.001" /><testcase classname="tests.test_gemini_interpreter" name="test_ui_missing_key_clears_stale_preview" time="1.661" /><testcase classname="tests.test_gemini_interpreter" name="test_ui_gemini_mock_previews_and_stale_guards[research]" time="0.302" /><testcase classname="tests.test_gemini_interpreter" name="test_ui_gemini_mock_previews_and_stale_guards[dataset]" time="0.294" /><testcase classname="tests.test_gemini_interpreter" name="test_ui_gemini_mock_previews_and_stale_guards[existing]" time="0.376" /><testcase classname="tests.test_discovery_integration" name="test_real_search_multiple_formats_and_approval_replay" time="1.997"><failure message="assert 3 == 2">nlu = &lt;neuropilot.agent.nlu.NLU object at 0x0000014FCC847C90&gt;
+
+    def test_real_search_multiple_formats_and_approval_replay(nlu):
+        goal=parse_discovery('Find files related to CNN image classification and download the available files',
+                             'http://127.0.0.1:8766/collect/index.html',inspect_pages=2)
+        state=start(goal,nlu,channel='chromium')
+        assert state['status']=='AWAITING_APPROVAL',state
+        assert state['attempts'][0]['search_submitted'] is True
+&gt;       assert state['summary']['pages_inspected']==2
+E       assert 3 == 2
+
+tests\test_discovery_integration.py:21: AssertionError</failure></testcase><testcase classname="tests.test_discovery_integration" name="test_finish_does_not_download_and_makes_no_approval" time="1.489" /><testcase classname="tests.test_discovery_integration" name="test_source_failure_returns_actual_error_and_empty_results" time="0.654" /><testcase classname="tests.test_research_integration" name="test_compound_cannot_be_single_download" time="0.018" /><testcase classname="tests.test_research_integration" name="test_actual_collection_approval_cancellation_export_and_duplicates" time="3.812" /><testcase classname="tests.test_research_integration" name="test_missing_corrupt_pdf_and_no_filler" time="0.734" /><testcase classname="tests.test_research_integration" name="test_mismatched_and_delayed_abstracts" time="1.920" /><testcase classname="tests.test_research_integration" name="test_actual_nlu_simple_still_runs" time="0.019" /><testcase classname="tests.test_research_integration" name="test_actual_browser_ignores_category_heading_before_paper_title" time="0.002"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\nithe\\AppData\\Local\\Temp\\pytest-of-nithe'&quot;">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x0000014FCC8FA480&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+&gt;           result: TResult | None = func()
+
+.venv-gemini\Lib\site-packages\_pytest\runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-gemini\Lib\site-packages\_pytest\runner.py:242: in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+.venv-gemini\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv-gemini\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv-gemini\Lib\site-packages\_pytest\unraisableexception.py:90: in pytest_runtest_setup
+    yield from unraisable_exception_runtest_hook()
+.venv-gemini\Lib\site-packages\_pytest\unraisableexception.py:70: in unraisable_exception_runtest_hook
+    yield
+.venv-gemini\Lib\site-packages\_pytest\logging.py:840: in pytest_runtest_setup
+    yield from self._runtest_for(item, "setup")
+.venv-gemini\Lib\site-packages\_pytest\logging.py:829: in _runtest_for
+    yield
+.venv-gemini\Lib\site-packages\_pytest\capture.py:893: in pytest_runtest_setup
+    return (yield)
+.venv-gemini\Lib\site-packages\_pytest\threadexception.py:87: in pytest_runtest_setup
+    yield from thread_exception_runtest_hook()
+.venv-gemini\Lib\site-packages\_pytest\threadexception.py:68: in thread_exception_runtest_hook
+    yield
+.venv-gemini\Lib\site-packages\_pytest\runner.py:160: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+.venv-gemini\Lib\site-packages\_pytest\runner.py:514: in setup
+    col.setup()
+.venv-gemini\Lib\site-packages\_pytest\python.py:1630: in setup
+    self._request._fillfixtures()
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:697: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:532: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:617: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:1091: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+.venv-gemini\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv-gemini\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv-gemini\Lib\site-packages\pluggy\_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+.venv-gemini\Lib\site-packages\pluggy\_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+.venv-gemini\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:1140: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+.venv-gemini\Lib\site-packages\_pytest\fixtures.py:891: in call_fixture_func
+    fixture_result = next(generator)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:265: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:252: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:131: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:112: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+.venv-gemini\Lib\site-packages\_pytest\tmpdir.py:187: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:407: in make_numbered_dir_with_cleanup
+    raise e
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:388: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:229: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:188: in extract_suffixes
+    for entry in iter:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/nithe/AppData/Local/Temp/pytest-of-nithe')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -&gt; Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+&gt;       for x in os.scandir(root):
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\nithe\\AppData\\Local\\Temp\\pytest-of-nithe'
+
+.venv-gemini\Lib\site-packages\_pytest\pathlib.py:176: PermissionError</error></testcase></testsuite></testsuites>

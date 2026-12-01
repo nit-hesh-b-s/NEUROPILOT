@@ -8,11 +8,12 @@ import threading
 import uuid
 from functools import lru_cache
 
-from .gemini_interpreter import interpret,compile_decision,GeminiError
+from .gemini_interpreter import interpret,compile_decision,GeminiError,configured
 from .nlu import NLU,ROOT
 
 PROCESSES={}
 LOCK=threading.Lock()
+BUSY=set()
 
 @lru_cache(maxsize=1)
 def nlu():return NLU()
@@ -21,9 +22,20 @@ def prepare(command,previous=None):
     context=(previous or {}).get('browser_context',{})
     history=context.get('history',[])
     current=history[-1] if history else 'https://www.bing.com'
-    info=interpret(command)
-    compiled=compile_decision(info,current)
     raw=nlu().predict(command)
+    if configured():
+        info=interpret(command)
+        compiled=compile_decision(info,current)
+    else:
+        # Keep ordinary browser commands usable, but never pretend a complex
+        # request was interpreted by Gemini when no credential is configured.
+        from .planner import make_plan
+        try:make_plan(command,raw,current)
+        except (ValueError,RuntimeError):
+            raise GeminiError('Gemini is not configured for complex instructions. Restart with scripts/start_gemini.py and enter the key at its hidden prompt.') from None
+        info={'provider':'Existing BiLSTM/restricted planner fallback','original_instruction':command,
+              'reason':'Gemini key not configured; supported browser command only','fine_tuned_by_neuropilot':False}
+        compiled={'kind':'existing','interpretation':info}
     if compiled['kind']=='existing':
         from .planner import make_plan
         # Explicit URLs/named sources remain governed by the original planner.
@@ -36,13 +48,13 @@ def prepare(command,previous=None):
 def payload(prepared):
     shared={'browser_channel':'chrome','headless':True,'interpretation':prepared['interpretation'],
             'raw_bilstm_original':prepared['raw_bilstm_original']}
-    if prepared['kind']=='research':return {**shared,'action':'research_start','plan':prepared['plan']}
-    if prepared['kind']=='discovery':return {**shared,'action':'discovery_start','goal':prepared['goal']}
+    if prepared['kind'] in ['research','discovery','combined']:return {**shared,'action':'collection_start','prepared':prepared}
     context=prepared.get('browser_context',{})
     history=context.get('history',[])
     back=prepared.get('plan',{}).get('intent')=='NAVIGATE_BACK'
-    return {**shared,'command':prepared['original_instruction'],'current_url':prepared['source_url'],
-        'start_urls':history[-2:] if back else history[-1:],'viewport_state':context.get('viewport_state')}
+    explicit_navigation=next(iter(prepared.get('plan',{}).get('steps',[])),{}).get('action')=='navigate'
+    return {**shared,'command':prepared['original_instruction'],'current_url':None if explicit_navigation else prepared['source_url'],
+        'start_urls':[] if explicit_navigation else history[-2:] if back else history[-1:],'viewport_state':context.get('viewport_state')}
 
 
 def retain_context(completed,previous):
@@ -53,9 +65,11 @@ def retain_context(completed,previous):
     context=dict(previous.get('browser_context',{}))
     history=list(context.get('history',[]))
     url=completed.get('final_url')
-    if url and completed.get('status') in ['success','confirmation_required']:
-        if completed.get('plan',{}).get('intent')=='NAVIGATE_BACK' and len(history)>1:history.pop()
-        elif not history or url!=history[-1]:history.append(url)
+    if url and completed.get('status','').upper() in ['SUCCESS','CONFIRMATION_REQUIRED','PARTIAL_SUCCESS','AWAITING_APPROVAL']:
+        if (completed.get('plan') or {}).get('intent')=='NAVIGATE_BACK' and len(history)>1:history.pop()
+        else:
+            for visited in completed.get('navigation_history') or [url]:
+                if not history or visited!=history[-1]:history.append(visited)
         context.update(history=history,viewport_state=completed.get('viewport_state'))
     completed['browser_context']=context
     return completed
@@ -63,17 +77,20 @@ def retain_context(completed,previous):
 def worker(request,session):
     folder=ROOT/'artifacts/console_requests';folder.mkdir(parents=True,exist_ok=True)
     ident=uuid.uuid4().hex;source=folder/(ident+'.json');target=folder/(ident+'.result.json')
+    diagnostic=folder/(ident+'.worker.log')
     source.write_text(json.dumps({**request,'result_path':str(target)}),encoding='utf-8')
     process=subprocess.Popen([sys.executable,'-u',str(ROOT/'scripts/run_agent_command.py'),'--request',str(source)],
-        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',env={**os.environ,'PYTHONIOENCODING':'utf-8'})
+        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',env={**os.environ,'PYTHONIOENCODING':'utf-8','NEUROPILOT_BROWSER_SESSION':session})
     with LOCK:PROCESSES[session]=process
     try:
-        for line in process.stdout:
-            try:event=json.loads(line)
-            except ValueError:continue
-            if 'event' in event:yield event,None
+        with diagnostic.open('w',encoding='utf-8') as log:
+            for line in process.stdout:
+                log.write(line);log.flush()
+                try:event=json.loads(line)
+                except ValueError:continue
+                if 'event' in event:yield event,None
         process.wait()
-        if process.returncode:raise ValueError('Worker stopped or failed; inspect the recorded run. No completion is assumed.')
+        if process.returncode:raise ValueError('Worker stopped or failed. Diagnostic log: '+str(diagnostic)+'. No completion is assumed.')
         if not target.exists():raise ValueError('Worker returned no verified result.')
         yield {'event':'worker_completed'},json.loads(target.read_text(encoding='utf-8'))
     finally:
@@ -130,8 +147,9 @@ def display(result):
 
 def build_app():
     import gradio as gr
-    import pandas as pd
-    css='.gradio-container{background:#090e17!important;color:#dbeafe} .block{border-color:#1e3a50!important} button.primary{background:#0891b2!important} footer{display:none!important}'
+    from . import presentation as view
+    from .collection_workflow import pending_targets,load as load_collection
+    css=".gradio-container{max-width:1600px!important} footer{display:none!important} .prose{overflow-wrap:anywhere} table{table-layout:auto}"
     theme=gr.themes.Base(primary_hue='cyan',neutral_hue='slate').set(
         body_background_fill='#090e17',body_text_color='#dbeafe',body_text_color_subdued='#aabbd0',
         background_fill_primary='#111c2b',background_fill_secondary='#19283b',
@@ -140,74 +158,111 @@ def build_app():
         input_background_fill='#19283b',table_text_color='#dbeafe',
         table_even_background_fill='#111c2b',table_odd_background_fill='#19283b')
     with gr.Blocks(title='NeuroPilot',theme=theme,css=css) as app:
-        gr.Markdown('# NeuroPilot\nDescribe your goal. Gemini interprets; restricted browser workers execute. Every download needs your approval.')
-        session=gr.State();prepared=gr.State();result=gr.State({})
-        command=gr.Textbox(label='Instruction',lines=3)
-        with gr.Row():preview=gr.Button('Understand and preview',variant='primary');execute=gr.Button('Execute validated plan');halt=gr.Button('Stop')
-        status=gr.Textbox(label='Status',interactive=False)
+        gr.Markdown('# NeuroPilot\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.')
+        if not configured():gr.Markdown('**Gemini key is not configured in this process.** Simple trained browser commands and saved collections work. For complex requests, use the secure Gemini launcher; never paste the key into an instruction.')
+        session=gr.State();prepared=gr.State();result=gr.State({});snapshot=gr.State([])
+        command=gr.Textbox(label='Instruction',lines=3,placeholder='Find five recent CNN papers, select three, open their abstracts, and prepare their PDFs for approval.')
+        with gr.Row():
+            execute=gr.Button('Run instruction',variant='primary');halt=gr.Button('Stop')
+        status=gr.Textbox(label='Status',value='READY',interactive=False)
         with gr.Accordion('Voice instruction',open=False):
             audio=gr.Audio(sources=['microphone','upload'],type='filepath',label='Record or upload audio')
-            transcribe=gr.Button('Transcribe locally into editable instruction')
+            transcribe=gr.Button('Transcribe into editable instruction')
+            gr.Markdown('Review or correct the transcript, then Run instruction. Microphone access is controlled by Chrome.')
         with gr.Row():
-            with gr.Column():plan=gr.JSON(label='Goal and validated plan');log=gr.Textbox(label='Actual execution events',lines=8)
-            with gr.Column():image=gr.Image(label='Actual browser screenshot',type='filepath')
-        table=gr.Dataframe(label='Actual source results',interactive=False)
-        files=gr.Dropdown(label='Pending file decisions',choices=[])
-        target=gr.Textbox(label='Exact target awaiting your approval',interactive=False,lines=3)
-        with gr.Row():approve=gr.Button('Approve this exact file');reject=gr.Button('Reject this file')
-        downloads=gr.Files(label='Actual CSV/JSON reports')
-        with gr.Accordion('Resume a recorded research collection',open=False):
-            recent=sorted((ROOT/'artifacts/research_collections').glob('*/state.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:20]
-            saved=gr.Dropdown(label='Recorded collection ID',choices=[p.parent.name for p in recent])
-            restore=gr.Button('Load recorded collection')
-        with gr.Accordion('Real model metrics and limitations',open=False):
-            gr.Markdown('BiLSTM remains the original lightweight model. Qwen fine-tuning and clean-label YOLO retraining are pending; no promotion is claimed.')
-            metrics=gr.JSON(value={name:json.loads(p.read_text(encoding='utf-8')) for name,p in {
+            with gr.Column():
+                task=gr.Markdown(view.summary({}))
+                progress=gr.Markdown(view.progress_text([]))
+            with gr.Column():image=gr.Image(label='Actual browser screenshot',type='filepath',height=350)
+        gr.Markdown('### Search results')
+        table=gr.Dataframe(headers=['#','Title','Source','Date / metadata','Relevance','Source link','README / documentation','Description / abstract'],
+            datatype=['number','str','str','str','str','str','str','str'],label='Actual source results',interactive=False,wrap=True,max_height=420)
+        final=gr.Markdown(view.final_text({}))
+        gr.Markdown('### Download manager\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.')
+        filetable=gr.Dataframe(headers=['Filename','Format','Exact source URL','Exact destination','Approval','Download status','Issue'],
+            label='Exact download targets',interactive=False,wrap=True,max_height=300)
+        choices=gr.CheckboxGroup(label='Selected files for this batch',choices=[])
+        with gr.Row():approve=gr.Button('Approve selected batch',variant='primary');reject=gr.Button('Reject selected batch')
+        downloads=gr.Files(label='CSV, JSON and execution trace',interactive=False)
+        with gr.Accordion('Technical plan and execution details',open=False):
+            plan=gr.JSON(label='Validated plan and raw model provenance')
+            log=gr.Textbox(label='Recorded worker events',lines=10,interactive=False)
+        with gr.Accordion('Resume a saved collection',open=False):
+            saved=gr.Textbox(label='Collection ID',placeholder='32-character ID from a saved collection report')
+            restore=gr.Button('Load saved collection')
+        with gr.Accordion('Instruction rules and model metrics',open=False):
+            gr.Markdown('Specify topic, resource types, quantities and optional dates/file formats. Paper dates use initial arXiv submissions; recent defaults to 12 months. Find and select quantities may differ. Mixed papers/datasets are supported. Missing files or blocked sites are reported honestly. Purchases, messaging, uploads, arbitrary code and authentication bypass are unsupported. BiLSTM predictions remain separate from Gemini plans. Existing YOLO is provisional; no model promotion is claimed.')
+            gr.JSON(value={name:json.loads(p.read_text(encoding='utf-8')) for name,p in {
                 'bilstm_validation':ROOT/'artifacts/phase2/bilstm_s2/evaluation_val.json',
                 'yolo_validation':ROOT/'artifacts/phase2/yolo_pre_v1/evaluation_val/metrics.json'}.items() if p.exists()})
         app.load(lambda:uuid.uuid4().hex,outputs=session)
-        def preview_fn(text,previous):
-            try:p=prepare(text,previous);return p,p,'Plan prepared. Review it before execution.'
-            except Exception as exc:return None,None,str(exc)
-        preview.click(preview_fn,[command,result],[prepared,plan,status],api_name=False)
-        def run_fn(text,p,session,result,choice=None,approved=None):
-            history=[]
+        outputs=[result,prepared,snapshot,task,progress,table,filetable,choices,downloads,image,final,plan,log,status]
+        def render(r,p,events,override=None):
+            targets=pending_targets(r) if r.get('children') is not None else []
+            if r.get('pending_download'):
+                pending=r['pending_download']
+                targets=[{'id':'current_pdf','url':pending['url'],'destination':pending['destination'],'max_bytes':pending.get('max_bytes',50*1024**2)}]
+                r['files']=[{**targets[0],'title':Path(pending['destination']).name,'extension':'.pdf','approval_status':'pending','download_status':'pending'}]
+            opts=[(Path(t['destination']).name+' | '+t['url']+' | limit '+str(t['max_bytes'])+' bytes',t['id']) for t in targets]
+            return (r,p,targets,view.summary(r,p),view.progress_text(events),view.result_rows(r),view.file_rows(r),
+                    gr.update(choices=opts,value=[t['id'] for t in targets]),view.exports(r),view.screenshot(r),
+                    view.final_text(r),p,'\n'.join(json.dumps(e,default=str) for e in events[-40:]),override or r.get('status','RUNNING'))
+        def run_fn(text,p,s,r,targets=None,selected=None,decision=None):
+            events=[]
+            with LOCK:
+                if s in BUSY:
+                    yield render(r,p,events,'A task is already running in this session.');return
+                BUSY.add(s)
             try:
-                if approved is None:
-                    if not p or p['original_instruction']!=text:raise ValueError('Instruction changed or missing preview. Preview again.')
-                    if p.get('execution_started'):raise ValueError('This preview was already executed. Preview again for a new run.')
-                    if result.get('status') in ['AWAITING_APPROVAL','confirmation_required'] and file_options(result):raise ValueError('Approve or reject the pending files before starting another task.')
-                    p['execution_started']=True
+                if decision is None:
+                    r={'status':'RUNNING','original_instruction':text,'browser_context':r.get('browser_context',{})}
+                    events.append({'event':'interpreting_instruction'})
+                    yield render(r,p,events)
+                    p=prepare(text,r)
+                    events.append({'event':'validated_plan_ready'})
+                    yield render(r,p,events)
                     request=payload(p)
-                    result={'browser_context':result.get('browser_context',{})}
-                else:request=approval_payload(result,choice,approved)
-                if approved is False and request['action']=='approve_download':
-                    result={**result,'pending_download':None,'status':'cancelled'}
-                    rows,exports,shot=display(result)
-                    yield result,pd.DataFrame(rows),gr.update(choices=[],value=None),exports,shot,'Download rejected; no file requested.','cancelled'
-                    return
-                for event,completed in worker(request,session):
-                    history.append(event['event'])
-                    if completed is not None:result=retain_context(completed,result)
-                    rows,exports,shot=display(result)
-                    yield result,pd.DataFrame(rows),gr.update(choices=file_options(result),value=None),exports,shot,'\n'.join(history[-30:]),result.get('status','RUNNING')
+                else:
+                    chosen=[t for t in (targets or []) if t['id'] in (selected or [])]
+                    if not chosen:raise ValueError('Select at least one pending file.')
+                    if r.get('pending_download'):
+                        pending=r['pending_download']
+                        if chosen!=[{'id':'current_pdf','url':pending['url'],'destination':pending['destination'],'max_bytes':pending.get('max_bytes',50*1024**2)}]:
+                            raise ValueError('The pending PDF target changed; review it again.')
+                        if not decision:
+                            r={**r,'pending_download':None,'status':'PARTIAL_SUCCESS','files':[{**f,'approval_status':'cancelled','download_status':'cancelled'} for f in r['files']]}
+                            yield render(r,p,events);return
+                        request={'action':'approve_download','pending':{**pending,'stream_download':True},'user_confirmed':True}
+                    else:
+                        request={'action':'collection_batch','state_path':r['state_path'],'targets':chosen,
+                                 'approved':decision,'user_confirmed':decision}
+                for event,completed in worker(request,s):
+                    events.append(event)
+                    if completed is not None:
+                        if request.get('action')=='approve_download':
+                            completed={**r,'pending_download':None,'status':completed['status'],'files':[
+                                {**f,'approval_status':'approved','download_status':'verified','file_path':completed['file_path']} for f in r['files']]}
+                        r=retain_context(completed,r)
+                    elif event.get('collection_state_path'):
+                        # Path is validated by collection loader before reading progress.
+                        r=retain_context(load_collection(event['collection_state_path']),r)
+                        r['status']='RUNNING'
+                    yield render(r,p,events)
             except Exception as exc:
-                rows,exports,shot=display(result)
-                yield result,pd.DataFrame(rows),gr.update(choices=file_options(result),value=None),exports,shot,'\n'.join(history),str(exc)
-        outputs=[result,table,files,downloads,image,log,status]
+                r={**r,'status':'PARTIAL_SUCCESS' if view.records(r) else 'FAILED','error':str(exc)}
+                yield render(r,p,events)
+            finally:
+                with LOCK:BUSY.discard(s)
         event=execute.click(run_fn,[command,prepared,session,result],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)
-        def approve_fn(t,p,s,r,c):yield from run_fn(t,p,s,r,c,True)
-        def reject_fn(t,p,s,r,c):yield from run_fn(t,p,s,r,c,False)
-        aevent=approve.click(approve_fn,[command,prepared,session,result,files],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)
-        revent=reject.click(reject_fn,[command,prepared,session,result,files],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)
+        def approve_fn(t,p,s,r,snap,selected):yield from run_fn(t,p,s,r,snap,selected,True)
+        def reject_fn(t,p,s,r,snap,selected):yield from run_fn(t,p,s,r,snap,selected,False)
+        aevent=approve.click(approve_fn,[command,prepared,session,result,snapshot,choices],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)
+        revent=reject.click(reject_fn,[command,prepared,session,result,snapshot,choices],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)
         halt.click(stop,session,status,cancels=[event,aevent,revent],queue=False,api_name=False)
-        files.change(target_text,[result,files],target,api_name=False)
         def restore_fn(ident):
-            from .research_runner import load_state
-            if not ident:raise gr.Error('Choose a recorded collection first.')
-            state=load_state(ROOT/'artifacts/research_collections'/ident/'state.json')
-            rows,exports,shot=display(state)
-            return state,pd.DataFrame(rows),gr.update(choices=file_options(state),value=None),exports,shot,'Loaded actual recorded run; no new browser action executed.',state['status']
+            try:r=load_collection(ROOT/'artifacts/collections'/ident/'state.json')
+            except Exception as exc:raise gr.Error(str(exc))
+            return render(r,None,[{'event':'loaded_recorded_collection_no_new_execution'}])
         restore.click(restore_fn,saved,outputs,api_name=False)
         def transcribe_fn(path):
             from .voice import SpeechRecognizer

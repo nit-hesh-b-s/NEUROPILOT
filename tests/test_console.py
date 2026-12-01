@@ -64,8 +64,22 @@ def test_navigation_context_restores_back_history_and_scroll():
     assert request['start_urls']==['https://example.invalid/a'] and request['viewport_state']['scroll']==[0,20]
     assert len(previous['browser_context']['history'])==2
 
+
+def test_collection_navigation_keeps_actual_verified_page_sequence():
+    r=retain_context({'status':'SUCCESS','final_url':'https://example.invalid/c',
+        'navigation_history':['https://example.invalid/b','https://example.invalid/c']},
+        {'browser_context':{'history':['https://example.invalid/a']}})
+    assert r['browser_context']['history']==['https://example.invalid/a','https://example.invalid/b','https://example.invalid/c']
+
+
+def test_readonly_repeated_links_to_same_target_are_one_action():
+    from neuropilot.agent.grounding import Grounder
+    rows=[{'index':0,'href':'https://example.invalid/doc','relevance_score':1},
+          {'index':1,'href':'https://example.invalid/doc','relevance_score':1}]
+    assert Grounder()._choose(rows,'open_result')['href']=='https://example.invalid/doc'
+
 def test_compiled_payload_preserves_raw_neural_and_api_provenance():
     p={'kind':'discovery','goal':{'explicit':'synthetic'},'interpretation':{'provider':'explicit fixture'},'raw_bilstm_original':{'intent':'OUT_OF_SCOPE'}}
     r=payload(p)
-    assert r['action']=='discovery_start' and r['raw_bilstm_original']['intent']=='OUT_OF_SCOPE'
+    assert r['action']=='collection_start' and r['raw_bilstm_original']['intent']=='OUT_OF_SCOPE'
     assert 'user_confirmed' not in r

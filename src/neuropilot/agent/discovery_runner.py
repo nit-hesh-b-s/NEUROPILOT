@@ -10,6 +10,8 @@ from urllib.parse import urlparse
 from .nlu import ROOT
 from .executor import AgentExecutor,APPROVED_DOWNLOAD_ROOT
 from .trace import Trace
+from .browser_session import new_context,persist
+from .state_io import write_json
 from .discovery_parser import parse_discovery
 from .discovery_sources import api_search,browser_search,ranked,dataset_files,inspect_page,enrich_source,relevance
 from .file_downloads import approved_download,SUPPORTED
@@ -33,7 +35,7 @@ def write_csv(path,rows,fields):
 def save(state):
     folder=Path(state['state_path']).parent
     state['reports']={'results_csv':str(folder/'results.csv'),'files_csv':str(folder/'files.csv'),'json':str(folder/'state.json')}
-    temp=folder/'state.tmp';temp.write_text(json.dumps(state,indent=2),encoding='utf-8');temp.replace(folder/'state.json')
+    write_json(folder/'state.json',state)
     write_csv(folder/'results.csv',state.get('results',[]),['title','url','source','resource_type','snippet','relevance_score','term_coverage','license','readme_url','stars','file_formats','source_reported_bytes'])
     write_csv(folder/'files.csv',state.get('files',[]),['title','url','source_page','extension','destination','approval_status','download_status','file_path','error'])
     return state
@@ -50,12 +52,14 @@ def refresh(state,finished=False):
     failed=sum(f.get('download_status')=='failed' for f in state['files'])
     available=sum(f.get('approval_status')=='available' for f in state['files'])
     target=state['goal']['result_limit']
+    candidate_shortfall=len(state.get('candidates',state['results']))<state.get('candidate_count',target)
     if state.get('error') and not state['results']:status='FAILED'
     elif not state['results']:status='FAILED'
     elif not state['goal']['download_requested']:
         missing_metadata=state['goal'].get('include_readme') and any(r.get('readme_status')!='found' or r.get('documentation_scan_status')!='completed' for r in state['results'])
-        status='PARTIAL_SUCCESS' if missing_metadata or state['goal']['count_explicit'] and len(state['results'])<target else 'SUCCESS'
-    elif verified>=(state['goal'].get('file_limit') or target):status='SUCCESS'
+        unvisited=any(r.get('inspection',{}).get('status') not in ['verified_html','direct_file'] for r in state['results'])
+        status='PARTIAL_SUCCESS' if missing_metadata or unvisited or candidate_shortfall or state['goal']['count_explicit'] and len(state['results'])<target else 'SUCCESS'
+    elif verified>=(state['goal'].get('file_limit') or target):status='PARTIAL_SUCCESS' if candidate_shortfall else 'SUCCESS'
     elif available and not finished:status='AWAITING_APPROVAL'
     else:status='PARTIAL_SUCCESS' if verified or state['results'] else 'FAILED'
     state['status']=status
@@ -76,6 +80,7 @@ def provider_queue(goal):
         if (urlparse(goal['starting_url']).hostname or '').lower() in ['localhost','127.0.0.1','::1']:return [initial]
         return [initial,'bing','duckduckgo']
     if initial=='kaggle':return [initial,'huggingface']
+    if initial=='huggingface':return [initial,'kaggle']
     if initial in ['bing','duckduckgo']:return [initial]+(['github'] if goal['resource_kind']=='project' else ['kaggle','huggingface'] if goal['resource_kind']=='dataset' else [])+([p for p in ['bing','duckduckgo'] if p!=initial])
     return [initial]
 
@@ -92,12 +97,15 @@ def make_plan(goal):
         'Export actual results and download outcomes']}
 
 
-def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_event=None):
+def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_event=None,candidate_count=None):
+    explicit_candidates=candidate_count is not None
+    candidate_count=candidate_count or goal['result_limit']
+    if not goal['result_limit']<=candidate_count<=10:raise ValueError('Invalid search candidate count')
     plan=make_plan(goal);ident=uuid.uuid4().hex;folder=RUNS/ident;folder.mkdir(parents=True)
     trace=Trace(folder/'events')
     state={'id':ident,'goal':goal,'plan':plan,'status':'RUNNING','state_path':str(folder/'state.json'),
         'trace_path':str(trace.path),'results':[],'files':[],'attempts':[],'warnings':[],
-        'pages_inspected':0,'retrieved_candidates':0,'_started':time.perf_counter()}
+        'pages_inspected':0,'retrieved_candidates':0,'_started':time.perf_counter(),'candidate_count':candidate_count}
     emit(state,'discovery_started',on_event,goal=goal,raw_bilstm=nlu.predict(goal['original_instruction']))
     emit(state,'generated_search_command',on_event,command='Search for '+goal['query'],raw_bilstm=nlu.predict('Search for '+goal['query']))
     save(state)
@@ -109,7 +117,7 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
         with sync_playwright() as p:
             browser=agent._launch_browser(p)
             try:
-                context=browser.new_context(accept_downloads=False,viewport={'width':1440,'height':900})
+                context=new_context(browser,accept_downloads=False,viewport={'width':1440,'height':900})
                 page=context.new_page();page.set_default_timeout(10000)
                 state['browser']={'channel':channel,'version':browser.version,'headless':headless}
                 chosen=None;best=[]
@@ -147,11 +155,14 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                 if not chosen:
                     state['error']='No usable matching results from the attempted sources. Review the source errors; complete any required verification manually or choose another starting URL.'
                 else:
+                    if goal['resource_kind']=='project' and goal.get('compare_files'):
+                        best=sorted(best[:candidate_count],key=lambda r:(r['relevance_score'],r.get('stars') or 0),reverse=True)
                     state['results']=best[:goal['result_limit']]
                     state['candidates']=best
                     emit(state,'discovery_ranked',on_event,results=len(state['results']),candidates=len(best))
                     budget=max(goal['result_limit'],min(goal['inspect_pages'],goal['result_limit']+3)) if goal.get('file_limit') else goal['inspect_pages']
                     if goal.get('include_readme') or goal.get('compare_files'):budget=min(budget,goal['result_limit'])
+                    if explicit_candidates:budget=max(candidate_count,budget)
                     candidates=best[:budget]
                     discovered=[]
                     for index,row in enumerate(candidates,1):
@@ -180,7 +191,7 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                     if goal.get('file_limit'):
                         within=[f for f in discovered if f.get('size_bytes') is None or int(f['size_bytes'])<=goal['max_mib']*1024**2]
                         if within:discovered=within
-                        else:state['warnings'].append('Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.')
+                        elif discovered:state['warnings'].append('Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.')
                         if goal['provider']=='huggingface' and goal['result_limit']==1 and discovered:
                             chosen_url=discovered[0]['source_page']
                             chosen=next((r for r in candidates if r['url']==chosen_url),None)
@@ -190,6 +201,9 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                         if f['url'] in seen or f['extension'] not in SUPPORTED:continue
                         seen.add(f['url']);fid=uuid.uuid4().hex[:12]
                         stem=re.sub(r'[^A-Za-z0-9._-]+','_',f['title']).strip('._')[:80] or 'document'
+                        from urllib.parse import unquote
+                        source_name=Path(unquote(urlparse(f['url']).path)).name
+                        if source_name.lower().endswith(f['extension']):stem=re.sub(r'[^A-Za-z0-9._-]+','_',source_name)[:140]
                         if not stem.lower().endswith(f['extension']):stem+=f['extension']
                         dest=(APPROVED_DOWNLOAD_ROOT/'discovery'/ident/(fid+'_'+stem)).resolve()
                         state['files'].append({**f,'id':fid,'destination':str(dest),'max_bytes':goal['max_mib']*1024**2,
@@ -203,11 +217,15 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                             'listed_file_count':r.get('listed_file_count'),'listed_file_bytes':r.get('listed_file_bytes'),
                             'formats':', '.join(r.get('file_formats',[])),'complete_file_listing':r.get('file_listing_complete',False),
                             'description':r.get('snippet',''),'github_stars':r.get('stars'),'relevance_score':r.get('relevance_score')}
-                            for r in state['results']]
+                            for r in candidates]
                     if goal['download_requested'] and not state['files']:
                         state['warnings'].append('Matching results were found, but no permitted downloadable files could be verified from the inspected pages/source listings. No substitute file was invented.')
+                state['final_url']=page.url
+                state['viewport_state']={'url':page.url,'scroll':page.evaluate('()=>[scrollX,scrollY]')}
                 refresh(state);emit(state,'discovery_result',on_event,status=state['status'],summary=state['summary'])
-            finally:browser.close()
+            finally:
+                if 'context' in locals():persist(context)
+                browser.close()
     except Exception as exc:
         state['error']=type(exc).__name__+': '+str(exc);refresh(state)
         emit(state,'discovery_error',on_event,error=state['error'])

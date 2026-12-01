@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 from .planner import safe_url
 WORDS={'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10}
 PROVIDERS={'google.com':'google','bing.com':'bing','duckduckgo.com':'duckduckgo','github.com':'github','kaggle.com':'kaggle','huggingface.co':'huggingface','en.wikipedia.org':'wikipedia'}
-EXTENSIONS={'pdf':['.pdf'],'dataset':['.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz'],'document':['.pdf','.doc','.docx','.txt','.md','.rtf','.odt','.xlsx','.xls','.pptx'],'project':['.zip','.md','.txt','.json'],'any':['.pdf','.doc','.docx','.txt','.md','.rtf','.odt','.xlsx','.xls','.pptx','.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz']}
+EXTENSIONS={'pdf':['.pdf'],'dataset':['.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz'],'document':['.pdf','.doc','.docx','.txt','.md','.rtf','.odt','.xlsx','.xls','.pptx','.zip'],'project':['.zip','.md','.txt','.json'],'any':['.pdf','.doc','.docx','.txt','.md','.rtf','.odt','.xlsx','.xls','.pptx','.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz']}
 NUMBER=r'\d+|one|two|three|four|five|six|seven|eight|nine|ten'
 RESOURCE=r'repositories|repos|projects?|results?|datasets?|documents?|docs?|reports?|pdfs?|files?|articles?|tutorials?|manuals?|guides?|spreadsheets?|presentations?'
 ACTION=r'find|list|identify|compare|prepare|open|download|save|give|show|return'
@@ -59,6 +59,7 @@ def parse_discovery(command,start_url,default_count=5,inspect_pages=8,max_mib=50
     formats=[]
     for word,ext in [('pdf','.pdf'),('csv','.csv'),('tsv','.tsv'),('docx','.docx'),('zip','.zip'),('json','.json'),('parquet','.parquet'),('xlsx','.xlsx'),('xls','.xls'),('pptx','.pptx'),('txt','.txt'),('markdown','.md'),('jsonl','.jsonl'),('rtf','.rtf'),('odt','.odt')]:
         if re.search(r'\b'+word+r's?\b',text,re.I):formats.append(ext)
+    if re.search(r'\bDOC\b',text) or re.search(r'\bdoc\s+files?\b',text,re.I):formats.append('.doc')
     if not formats and re.search(r'\b(?:docs?|documents?)\b',text,re.I):formats.extend(EXTENSIONS['document'])
     if re.search(r'\bdatasets?\b',text,re.I) and re.search(r'\b(?:pdfs?|docs?|documents?)\b',text,re.I):formats.extend(EXTENSIONS['dataset'])
     if re.search(r'\barchives?\b',tail,re.I):formats.append('.zip')

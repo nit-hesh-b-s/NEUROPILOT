@@ -1,0 +1,1907 @@
+{
+  "scope": "2026-12-01 current run; no live Gemini credential; test-authored plans labelled explicitly",
+  "original_checkpoints_sha256": {
+    "artifacts/phase2/bilstm_s2/best.pt": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+    "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117"
+  },
+  "source_checks": [
+    {
+      "case": "research",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 3,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\state.json",
+      "warnings": [],
+      "pending_targets": [
+        {
+          "id": "0:2607.06083v2",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+          "item_id": "2607.06083v2",
+          "url": "https://arxiv.org/pdf/2607.06083v2",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2607.06083v2.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "0:2609.18212v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+          "item_id": "2609.18212v1",
+          "url": "https://arxiv.org/pdf/2609.18212v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2609.18212v1.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "0:2605.01667v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+          "item_id": "2605.01667v1",
+          "url": "https://arxiv.org/pdf/2605.01667v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2605.01667v1.pdf",
+          "max_bytes": 52428800
+        }
+      ]
+    },
+    {
+      "case": "dataset",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 1,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\940f8ee02b444a629581508e5343a70b\\state.json",
+      "warnings": [],
+      "pending_targets": [
+        {
+          "id": "0:715830db6676",
+          "kind": "discovery",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\99513563558444a3bdcd2b35a4479e58\\state.json",
+          "item_id": "715830db6676",
+          "url": "https://huggingface.co/datasets/winvoker/turkish-sentiment-analysis-dataset/resolve/4bd9103ad5f24d44db806d40c94c8b9ec116ad05/test.csv?download=true",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\99513563558444a3bdcd2b35a4479e58\\715830db6676_test.csv",
+          "max_bytes": 52428800
+        }
+      ]
+    },
+    {
+      "case": "github",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\3c51f1777f294f329da916b9887e7b64\\state.json",
+      "warnings": [],
+      "pending_targets": []
+    },
+    {
+      "case": "documentation",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "PARTIAL_SUCCESS",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\44bbc3f759bd4afe8d04262d1aeef35f\\state.json",
+      "warnings": [
+        "Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.",
+        "Matching results were found, but no permitted downloadable files could be verified from the inspected pages/source listings. No substitute file was invented."
+      ],
+      "pending_targets": []
+    }
+  ],
+  "other_source_checks": [
+    {
+      "case": "documentation",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "PARTIAL_SUCCESS",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\635bafe09d0345ec81448d2480872bb4\\state.json",
+      "warnings": [
+        "Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.",
+        "Matching results were found, but no permitted downloadable files could be verified from the inspected pages/source listings. No substitute file was invented."
+      ],
+      "pending_targets": []
+    },
+    {
+      "case": "combined",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 6,
+        "selected": 6,
+        "verified_results": 6,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\cfaaff681eb24ddeafb0b7d82c3a275f\\state.json",
+      "warnings": [],
+      "pending_targets": []
+    },
+    {
+      "case": "conversational",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 6,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 3,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\3ab7a046cad04382843ca1d772f11ad2\\state.json",
+      "warnings": [
+        "No usable matching results from the attempted sources. Review the source errors; complete any required verification manually or choose another starting URL."
+      ],
+      "pending_targets": [
+        {
+          "id": "0:2611.17173v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\5241f03cca844a8da8b3be1f743496ee\\state.json",
+          "item_id": "2611.17173v1",
+          "url": "https://arxiv.org/pdf/2611.17173v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5241f03cca844a8da8b3be1f743496ee\\2611.17173v1.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "0:2611.04818v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\5241f03cca844a8da8b3be1f743496ee\\state.json",
+          "item_id": "2611.04818v1",
+          "url": "https://arxiv.org/pdf/2611.04818v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5241f03cca844a8da8b3be1f743496ee\\2611.04818v1.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "0:2610.34052v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\5241f03cca844a8da8b3be1f743496ee\\state.json",
+          "item_id": "2610.34052v1",
+          "url": "https://arxiv.org/pdf/2610.34052v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\5241f03cca844a8da8b3be1f743496ee\\2610.34052v1.pdf",
+          "max_bytes": 52428800
+        }
+      ]
+    },
+    {
+      "case": "kaggle",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 0,
+        "downloaded_verified": 0,
+        "pending": 1,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\4b7c50884e1e4e74a08a6789d2ba4719\\state.json",
+      "warnings": [
+        "Archive selection prioritizes matching datasets whose source-reported size fits the configured 50 MiB limit. Actual transfer size is still checked."
+      ],
+      "pending_targets": [
+        {
+          "id": "0:c5cf187bc81f",
+          "kind": "discovery",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\263a2d60c64f4cdda1c752c562f42d79\\state.json",
+          "item_id": "c5cf187bc81f",
+          "url": "https://www.kaggle.com/api/v1/datasets/download/mahmoudreda55/satellite-image-classification",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\263a2d60c64f4cdda1c752c562f42d79\\c5cf187bc81f_Satellite_Image_Classification.zip",
+          "max_bytes": 52428800
+        }
+      ]
+    },
+    {
+      "case": "general",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\de56f9149f414c5dbf75a1829968ce10\\state.json",
+      "warnings": [
+        "bing: bing: no readable search results were returned",
+        "Starting source bing did not return usable results. Used github because search fallback is enabled."
+      ],
+      "pending_targets": []
+    }
+  ],
+  "fixed_documentation": [
+    {
+      "case": "documentation",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 1,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\89924b2cb4ae48009bc259dd77454cb4\\state.json",
+      "warnings": [],
+      "pending_targets": [
+        {
+          "id": "0:7994603a4d3d",
+          "kind": "discovery",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\246f060d29fc4d268a58766e920797a7\\state.json",
+          "item_id": "7994603a4d3d",
+          "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\246f060d29fc4d268a58766e920797a7\\7994603a4d3d_Download.zip",
+          "max_bytes": 52428800
+        }
+      ]
+    }
+  ],
+  "fixed_conversational": [
+    {
+      "case": "conversational",
+      "interpretation_origin": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "external_downloads_approved": false,
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 6,
+        "selected": 6,
+        "verified_results": 6,
+        "downloaded_verified": 0,
+        "pending": 4,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a89461e0be8c4471a01bec6288f37b69\\state.json",
+      "warnings": [],
+      "pending_targets": [
+        {
+          "id": "0:2611.17173v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\4e5cb625dce4497a8b03025032d59bb2\\state.json",
+          "item_id": "2611.17173v1",
+          "url": "https://arxiv.org/pdf/2611.17173v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\4e5cb625dce4497a8b03025032d59bb2\\2611.17173v1.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "0:2611.04818v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\4e5cb625dce4497a8b03025032d59bb2\\state.json",
+          "item_id": "2611.04818v1",
+          "url": "https://arxiv.org/pdf/2611.04818v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\4e5cb625dce4497a8b03025032d59bb2\\2611.04818v1.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "0:2610.34052v1",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\4e5cb625dce4497a8b03025032d59bb2\\state.json",
+          "item_id": "2610.34052v1",
+          "url": "https://arxiv.org/pdf/2610.34052v1",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\4e5cb625dce4497a8b03025032d59bb2\\2610.34052v1.pdf",
+          "max_bytes": 52428800
+        },
+        {
+          "id": "1:7929e45c9316",
+          "kind": "discovery",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\652f5313da5a4995ae6e2c594a21c1f3\\state.json",
+          "item_id": "7929e45c9316",
+          "url": "https://huggingface.co/datasets/adhok/research_rnn/resolve/ffb9c697e1d084f29bf72c0cc5e4931d702ffc21/data/train-00000-of-00001-13018f8dadd2d101.parquet?download=true",
+          "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\652f5313da5a4995ae6e2c594a21c1f3\\7929e45c9316_train-00000-of-00001-13018f8dadd2d101.parquet",
+          "max_bytes": 52428800
+        }
+      ]
+    }
+  ],
+  "approved_external_batch": {
+    "id": "595564c031034e21b2304d2ef6ac06dd",
+    "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\state.json",
+    "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\trace.jsonl",
+    "original_instruction": "Source/Chrome verification: research",
+    "interpretation": {
+      "provider": "EXPLICIT TEST-AUTHORED STRUCTURED INPUT; no Gemini request",
+      "original_instruction": "Source/Chrome verification: research",
+      "decision": {
+        "task": "research",
+        "topic": "CNN medical image classification",
+        "count": 5,
+        "selection_count": 3,
+        "source": "auto",
+        "formats": [
+          "pdf"
+        ],
+        "download": true,
+        "file_count": 0,
+        "open_abstracts": true,
+        "report": true,
+        "readme": false,
+        "compare_files": false,
+        "public_only": true,
+        "date_type": "recent",
+        "date_value": "",
+        "recent_months": 12,
+        "unsupported_constraints": [],
+        "message": ""
+      }
+    },
+    "raw_bilstm_original": null,
+    "children": [
+      {
+        "id": "0",
+        "kind": "research",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json"
+      }
+    ],
+    "running": false,
+    "results": [
+      {
+        "arxiv_id": "2607.06083v2",
+        "title": "MSA-DCNN: A Data-Efficient Multi-Scale Attention Deformable CNN for Medical Image Classification",
+        "authors": [
+          "Hamza Hussaini",
+          "Shahana Bano",
+          "Eyad Elyan",
+          "Carlos Francisco Moreno-Garc\u00eda"
+        ],
+        "abstract": "Existing deep learning methods perform well in medical image classification but struggle with multi-scale morphology and limited annotations due to fixed sampling and data-hungry training. Existing approaches address these challenges in isolation: DCN-based models provide adaptive sampling but lack explicit multi-scale attention fusion and label-efficient regularisation; multi-scale architectures typically rely on static fusion; and semi-supervised methods target label scarcity without jointly modelling adaptive cross-scale representations. We propose MSA-DCNN, a scale-consistent deformable attention learning framework that introduces adaptive multi-scale sampling, within-scale saliency refinement, learned cross-scale fusion, and auxiliary self-distillation within a unified optimisation scheme, with potential to generalise to structurally heterogeneous anatomy. We evaluate on three public benchmarks and an external hold-out set for leukaemia. MSA-DCNN demonstrates competitive and often better performance against ViT baselines, CNN baselines, and a MICCAI semi-supervised baseline under distribution shift and label scarcity in accuracy, F1, and AUC (binary), while using fewer parameters. Ablations confirm complementary component contributions, supporting MSA-DCNN as a practical foundation for data-efficient medical image classification.",
+        "published_date": "2026-07-07",
+        "updated_date": "2026-08-06",
+        "abstract_url": "https://arxiv.org/abs/2607.06083v2",
+        "pdf_url": "https://arxiv.org/pdf/2607.06083v2",
+        "source": "arxiv",
+        "relevance_score": 8,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "medical"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ],
+        "approval_status": "approved",
+        "download_status": "verified",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2607.06083v2",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2607",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2607.06083v2",
+            "original_input": "Open https://arxiv.org/abs/2607.06083v2",
+            "elapsed_seconds": 0.0035331000108271837
+          },
+          "expected_url": "https://arxiv.org/abs/2607.06083v2",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "fb3c90651c83",
+            "command": "Open https://arxiv.org/abs/2607.06083v2",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2607.06083v2"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2607.06083v2",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.37",
+            "headless": true
+          },
+          "verified_id": "2607.06083v2",
+          "page_title": "MSA-DCNN: A Data-Efficient Multi-Scale Attention Deformable CNN for Medical Image Classification",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\paper_1\\abstract.png",
+          "elapsed_seconds": 4.087855100049637
+        },
+        "download": {
+          "status": "success",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2607.06083v2.pdf",
+          "url": "https://arxiv.org/pdf/2607.06083v2",
+          "grounding_method": "source_metadata",
+          "download_transport": "bounded HTTP streaming; no execution or extraction",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 675044,
+            "file_type": ".pdf",
+            "valid_file": true,
+            "pages": 11,
+            "valid_pdf": true,
+            "validation": "PDF signature and document parser",
+            "sha256": "4db9a5e68f0910b950edc3c522cf4c99f9a84b751e1ad54228be7466a0d401fe"
+          },
+          "elapsed_seconds": 1.7417119001038373,
+          "sha256": "4db9a5e68f0910b950edc3c522cf4c99f9a84b751e1ad54228be7466a0d401fe"
+        },
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2607.06083v2.pdf",
+        "kind": "research"
+      },
+      {
+        "arxiv_id": "2609.18212v1",
+        "title": "A Lightweight CNN Integrated Compact Convolutional Transformer for Multi-Scale Feature Learning and reducing computational complexity for breast cancer mammography image detection and classification",
+        "authors": [
+          "Md Taimur Ahad",
+          "Ainuddin Ahmed"
+        ],
+        "abstract": "Over the years, Convolutional Neural Networks (CNNs) have demonstrated strong capability in cancer detection and classification using medical images. However, CNN-based models often struggle to capture long-range contextual dependencies. In such scenarios, integrating Compact Convolutional Transformer (CCT) architectures after the CCT layer allows CNN-extracted features to reshape into compact patch tokens using a CCT tokenizer, followed by the addition of positional embeddings to preserve spatial structure. Using 5-fold cross-validation, the model was tested on 3 sets of breast cancer mammography. With only 250,435 parameters, the model achieved 99%-100% accuracy across 3 datasets, indicating robust generalization. Explainable AI (XAI) was integrated into the model to explain the breast cancer classification process to enhance clinical trust. The results indicate that the proposed framework is suitable for computer-aided diagnosis systems, particularly in resource-constrained clinical environments. The novelty of the proposed CNN-integrated CCT overcomes the limitation of CNN's gradient degradation in the last layers by integrating convolutional tokenization with transformer-based learning. Lighter than ViT, which is effective in capturing long-range dependencies, the model has also proven efficient in breast cancer classification by capturing long-range dependencies among breast tissue regions.",
+        "published_date": "2026-09-16",
+        "updated_date": "2026-09-16",
+        "abstract_url": "https://arxiv.org/abs/2609.18212v1",
+        "pdf_url": "https://arxiv.org/pdf/2609.18212v1",
+        "source": "arxiv",
+        "relevance_score": 7,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "medical"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ],
+        "approval_status": "approved",
+        "download_status": "verified",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2609.18212v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2609",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2609.18212v1",
+            "original_input": "Open https://arxiv.org/abs/2609.18212v1",
+            "elapsed_seconds": 0.0023145999293774366
+          },
+          "expected_url": "https://arxiv.org/abs/2609.18212v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "9915fbfbfdea",
+            "command": "Open https://arxiv.org/abs/2609.18212v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2609.18212v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2609.18212v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.37",
+            "headless": true
+          },
+          "verified_id": "2609.18212v1",
+          "page_title": "A Lightweight CNN Integrated Compact Convolutional Transformer for Multi-Scale Feature Learning and reducing computational complexity for breast cancer mammography image detection and classification",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\paper_2\\abstract.png",
+          "elapsed_seconds": 2.084043600014411
+        },
+        "download": {
+          "status": "success",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2609.18212v1.pdf",
+          "url": "https://arxiv.org/pdf/2609.18212v1",
+          "grounding_method": "source_metadata",
+          "download_transport": "bounded HTTP streaming; no execution or extraction",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 3610584,
+            "file_type": ".pdf",
+            "valid_file": true,
+            "pages": 56,
+            "valid_pdf": true,
+            "validation": "PDF signature and document parser",
+            "sha256": "d886b456cb27ea90a916279c124c453bf2b9b7b54b054f98ca0797021dc111bc"
+          },
+          "elapsed_seconds": 3.82030800008215,
+          "sha256": "d886b456cb27ea90a916279c124c453bf2b9b7b54b054f98ca0797021dc111bc"
+        },
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2609.18212v1.pdf",
+        "kind": "research"
+      },
+      {
+        "arxiv_id": "2605.01667v1",
+        "title": "Deep neural networks with Fisher vector encoding for medical image classification",
+        "authors": [
+          "Lucas O. Lyra",
+          "Antonio E. Fabris",
+          "Joao B. Florindo"
+        ],
+        "abstract": "Orderless encoding methods have shown to improve Convolutional Neural Networks (CNNs) for image classification in the context of limited availability of data. Additionally, hybrid CNN + Vision Transformers (ViT) models have been recently proposed to address CNN locality bias issues. These models outperformed CNN-only approaches. Despite that, the integration of such hybrid models with more elaborated feature representation can be highly beneficial and remains large unexplored in the literature. In this context, we propose the introduction of an orderless encoding method, Fisher Vectors, to hybrid CNN + ViT architectures, aiming at achieving a model suitable for both small and large datasets. Such enconding method relies on estimating a Gaussian Mixture Model (GMM) on image features. In large datasets, computational costs of the GMM estimation is a limiting factor for the application of Fisher Vectors. Thus, we propose a method to limit the growth of GMM estimation costs as we increase the size of the dataset. We explore the feasibility of our method in the context of medical image classification by appling it to MedMNIST (v2), Clean-CC-CCII and ISIC2018. This collection of datasets contains a wide variety of data scales and modalities. We outperform benchmark results in all MedMNIST (v2) datasets and obtain literature-competitive results in Clean-CC-CCII and ISIC2018.",
+        "published_date": "2026-05-03",
+        "updated_date": "2026-05-03",
+        "abstract_url": "https://arxiv.org/abs/2605.01667v1",
+        "pdf_url": "https://arxiv.org/pdf/2605.01667v1",
+        "source": "arxiv",
+        "relevance_score": 7,
+        "matched_term_groups": [
+          [
+            "cnn",
+            "convolutional neural network",
+            "convolutional network"
+          ],
+          [
+            "medical"
+          ],
+          [
+            "image"
+          ],
+          [
+            "classification"
+          ]
+        ],
+        "approval_status": "approved",
+        "download_status": "verified",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2605.01667v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2605",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2605.01667v1",
+            "original_input": "Open https://arxiv.org/abs/2605.01667v1",
+            "elapsed_seconds": 0.0022691000485792756
+          },
+          "expected_url": "https://arxiv.org/abs/2605.01667v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "e4aca0f90b5b",
+            "command": "Open https://arxiv.org/abs/2605.01667v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2605.01667v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2605.01667v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.37",
+            "headless": true
+          },
+          "verified_id": "2605.01667v1",
+          "page_title": "Deep neural networks with Fisher vector encoding for medical image classification",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\paper_3\\abstract.png",
+          "elapsed_seconds": 1.9911527999211103
+        },
+        "download": {
+          "status": "success",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2605.01667v1.pdf",
+          "url": "https://arxiv.org/pdf/2605.01667v1",
+          "grounding_method": "source_metadata",
+          "download_transport": "bounded HTTP streaming; no execution or extraction",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 2106240,
+            "file_type": ".pdf",
+            "valid_file": true,
+            "pages": 28,
+            "valid_pdf": true,
+            "validation": "PDF signature and document parser",
+            "sha256": "2bea878b43b4bcc4508bafc58b87a24ed869e74c5313c262160b69a229431fbe"
+          },
+          "elapsed_seconds": 3.049485499970615,
+          "sha256": "2bea878b43b4bcc4508bafc58b87a24ed869e74c5313c262160b69a229431fbe"
+        },
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2605.01667v1.pdf",
+        "kind": "research"
+      }
+    ],
+    "files": [
+      {
+        "id": "0:2607.06083v2",
+        "item_id": "2607.06083v2",
+        "kind": "research",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+        "title": "MSA-DCNN: A Data-Efficient Multi-Scale Attention Deformable CNN for Medical Image Classification",
+        "url": "https://arxiv.org/pdf/2607.06083v2",
+        "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2607.06083v2.pdf",
+        "folder": null,
+        "max_bytes": 52428800,
+        "extension": ".pdf",
+        "approval_status": "approved",
+        "download_status": "verified",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2607.06083v2.pdf",
+        "error": null
+      },
+      {
+        "id": "0:2609.18212v1",
+        "item_id": "2609.18212v1",
+        "kind": "research",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+        "title": "A Lightweight CNN Integrated Compact Convolutional Transformer for Multi-Scale Feature Learning and reducing computational complexity for breast cancer mammography image detection and classification",
+        "url": "https://arxiv.org/pdf/2609.18212v1",
+        "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2609.18212v1.pdf",
+        "folder": null,
+        "max_bytes": 52428800,
+        "extension": ".pdf",
+        "approval_status": "approved",
+        "download_status": "verified",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2609.18212v1.pdf",
+        "error": null
+      },
+      {
+        "id": "0:2605.01667v1",
+        "item_id": "2605.01667v1",
+        "kind": "research",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+        "title": "Deep neural networks with Fisher vector encoding for medical image classification",
+        "url": "https://arxiv.org/pdf/2605.01667v1",
+        "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2605.01667v1.pdf",
+        "folder": null,
+        "max_bytes": 52428800,
+        "extension": ".pdf",
+        "approval_status": "approved",
+        "download_status": "verified",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2605.01667v1.pdf",
+        "error": null
+      }
+    ],
+    "warnings": [],
+    "screenshots": [
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\paper_1\\abstract.png",
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\paper_2\\abstract.png",
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\paper_3\\abstract.png"
+    ],
+    "status": "SUCCESS",
+    "summary": {
+      "requested": 3,
+      "selected": 3,
+      "verified_results": 3,
+      "downloaded_verified": 3,
+      "pending": 0,
+      "failed_files": 0
+    },
+    "reports": {
+      "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\results.csv",
+      "files_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\files.csv",
+      "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\state.json"
+    },
+    "final_url": "https://arxiv.org/abs/2605.01667v1",
+    "viewport_state": null,
+    "batch_decisions": [
+      {
+        "id": "fdeeb86eacdf4001aa2881650024a3df",
+        "digest": "a94d4bc13bafb56abc5adde9ad2ca50e81138c08129d78a7f22b0645ce648f70",
+        "targets": [
+          {
+            "id": "0:2607.06083v2",
+            "kind": "research",
+            "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+            "item_id": "2607.06083v2",
+            "url": "https://arxiv.org/pdf/2607.06083v2",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2607.06083v2.pdf",
+            "max_bytes": 52428800
+          },
+          {
+            "id": "0:2609.18212v1",
+            "kind": "research",
+            "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+            "item_id": "2609.18212v1",
+            "url": "https://arxiv.org/pdf/2609.18212v1",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2609.18212v1.pdf",
+            "max_bytes": 52428800
+          },
+          {
+            "id": "0:2605.01667v1",
+            "kind": "research",
+            "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\a5dc8d4c267e46cdbec53c8935e943bb\\state.json",
+            "item_id": "2605.01667v1",
+            "url": "https://arxiv.org/pdf/2605.01667v1",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\a5dc8d4c267e46cdbec53c8935e943bb\\2605.01667v1.pdf",
+            "max_bytes": 52428800
+          }
+        ],
+        "approved": true,
+        "confirmation_source": "Explicit user chat approval of the exact three PDFs and destination, 2026-12-01",
+        "timestamp": "2026-12-01T15:36:10.367132+00:00",
+        "status": "completed"
+      }
+    ]
+  },
+  "dashboard": {
+    "fixture_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\8df37ef19c23459a9f64f5cd10bcc8df\\state.json",
+    "synthetic_fixture_download_approval": true,
+    "physical_microphone_test": false,
+    "browser": "158.0.8127.37",
+    "batch": {
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 3,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "receipts": 1
+    },
+    "recorded_external_collection_display": "SUCCESS; already approved in user chat, not a new execution",
+    "voice_transcript": "Open Wikipedia.",
+    "voice_browser_status": "success",
+    "followup_scroll_status": "success"
+  },
+  "visual_success": {
+    "browser": "158.0.8127.37",
+    "session_persistence": {
+      "cookie_preserved": true,
+      "local_storage_preserved": true
+    },
+    "yolo": {
+      "source": "https://docs.python.org/3/library/asyncio.html",
+      "checkpoint": "original preserved YOLO; no retraining",
+      "target": "Networking and Interprocess Communication",
+      "selection": {
+        "tag": "a",
+        "text": "Networking and Interprocess Communication",
+        "aria": "",
+        "placeholder": "",
+        "name": "",
+        "type": "",
+        "role": "",
+        "href": "https://docs.python.org/3/library/ipc.html",
+        "bbox": [
+          15.579828262329102,
+          43.900909423828125,
+          208.39646911621094,
+          78.9024887084961
+        ],
+        "point": [
+          111.98814868927002,
+          61.40169906616211
+        ],
+        "method": "yolo",
+        "confidence": 0.8763661980628967,
+        "class": "LINK",
+        "index": 0,
+        "relevance_score": 1.0876366198062897,
+        "overlay_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\autonomy\\browser\\6b964198b61f\\yolo_overlay.png",
+        "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\autonomy\\browser\\6b964198b61f\\yolo_input.png",
+        "detections": [
+          {
+            "bbox": [
+              838.4373168945312,
+              281.88153076171875,
+              1115.244384765625,
+              318.35845947265625
+            ],
+            "class": "LINK",
+            "confidence": 0.9654484987258911
+          },
+          {
+            "bbox": [
+              21.090158462524414,
+              258.7249450683594,
+              289.5186767578125,
+              298.2289123535156
+            ],
+            "class": "LINK",
+            "confidence": 0.9600679278373718
+          },
+          {
+            "bbox": [
+              827.3955078125,
+              244.3612060546875,
+              1045.837890625,
+              275.8393859863281
+            ],
+            "class": "LINK",
+            "confidence": 0.9065864086151123
+          },
+          {
+            "bbox": [
+              21.4409236907959,
+              309.61639404296875,
+              293.3551330566406,
+              344.5120544433594
+            ],
+            "class": "LINK",
+            "confidence": 0.9057158827781677
+          },
+          {
+            "bbox": [
+              15.579828262329102,
+              43.900909423828125,
+              208.39646911621094,
+              78.9024887084961
+            ],
+            "class": "LINK",
+            "confidence": 0.8763661980628967
+          },
+          {
+            "bbox": [
+              20.210172653198242,
+              192.56591796875,
+              300.8908996582031,
+              226.66494750976562
+            ],
+            "class": "LINK",
+            "confidence": 0.8735492825508118
+          },
+          {
+            "bbox": [
+              364.72430419921875,
+              370.4527893066406,
+              621.2288208007812,
+              397.4718322753906
+            ],
+            "class": "LINK",
+            "confidence": 0.8711588382720947
+          },
+          {
+            "bbox": [
+              845.7264404296875,
+              326.63623046875,
+              1114.1959228515625,
+              365.0211486816406
+            ],
+            "class": "LINK",
+            "confidence": 0.8610031604766846
+          },
+          {
+            "bbox": [
+              19.971830368041992,
+              201.5180206298828,
+              295.51129150390625,
+              243.72952270507812
+            ],
+            "class": "LINK",
+            "confidence": 0.8593884110450745
+          },
+          {
+            "bbox": [
+              455.19903564453125,
+              8.634271621704102,
+              641.4813232421875,
+              49.00728988647461
+            ],
+            "class": "LINK",
+            "confidence": 0.8499757647514343
+          },
+          {
+            "bbox": [
+              364.3153991699219,
+              14.043477058410645,
+              436.2861633300781,
+              45.55717086791992
+            ],
+            "class": "LINK",
+            "confidence": 0.8345650434494019
+          },
+          {
+            "bbox": [
+              382.5349426269531,
+              600.6489868164062,
+              645.2925415039062,
+              632.3072509765625
+            ],
+            "class": "LINK",
+            "confidence": 0.800865113735199
+          },
+          {
+            "bbox": [
+              22.613691329956055,
+              328.1772155761719,
+              298.680419921875,
+              358.60992431640625
+            ],
+            "class": "LINK",
+            "confidence": 0.7999449968338013
+          },
+          {
+            "bbox": [
+              19.045434951782227,
+              223.6837615966797,
+              309.85418701171875,
+              253.34854125976562
+            ],
+            "class": "LINK",
+            "confidence": 0.7964038252830505
+          },
+          {
+            "bbox": [
+              376.6971740722656,
+              601.8017578125,
+              583.4690551757812,
+              631.0020751953125
+            ],
+            "class": "LINK",
+            "confidence": 0.7765491008758545
+          },
+          {
+            "bbox": [
+              939.1895141601562,
+              18.17523765563965,
+              1028.164794921875,
+              42.015052795410156
+            ],
+            "class": "LINK",
+            "confidence": 0.7747920155525208
+          },
+          {
+            "bbox": [
+              983.9281005859375,
+              47.20508575439453,
+              1046.368408203125,
+              72.51603698730469
+            ],
+            "class": "LINK",
+            "confidence": 0.7603647112846375
+          },
+          {
+            "bbox": [
+              451.40545654296875,
+              10.917346954345703,
+              591.0392456054688,
+              48.44621276855469
+            ],
+            "class": "LINK",
+            "confidence": 0.7282869219779968
+          },
+          {
+            "bbox": [
+              1047.04296875,
+              15.233196258544922,
+              1167.1048583984375,
+              42.44717788696289
+            ],
+            "class": "LINK",
+            "confidence": 0.7094974517822266
+          },
+          {
+            "bbox": [
+              455.10772705078125,
+              566.924560546875,
+              539.8787841796875,
+              587.3591918945312
+            ],
+            "class": "LINK",
+            "confidence": 0.7060588598251343
+          },
+          {
+            "bbox": [
+              861.8114624023438,
+              372.5874328613281,
+              1161.1451416015625,
+              404.90020751953125
+            ],
+            "class": "LINK",
+            "confidence": 0.6640180945396423
+          },
+          {
+            "bbox": [
+              448.6820373535156,
+              13.104172706604004,
+              534.3046875,
+              47.47298812866211
+            ],
+            "class": "LINK",
+            "confidence": 0.6564518809318542
+          },
+          {
+            "bbox": [
+              845.2330932617188,
+              316.4225769042969,
+              1124.4830322265625,
+              344.8944396972656
+            ],
+            "class": "LINK",
+            "confidence": 0.630012035369873
+          },
+          {
+            "bbox": [
+              21.63409996032715,
+              282.4417419433594,
+              292.5506286621094,
+              313.52398681640625
+            ],
+            "class": "LINK",
+            "confidence": 0.6071915626525879
+          },
+          {
+            "bbox": [
+              1019.137451171875,
+              16.289709091186523,
+              1143.1632080078125,
+              42.70396423339844
+            ],
+            "class": "LINK",
+            "confidence": 0.5857698917388916
+          },
+          {
+            "bbox": [
+              358.1448669433594,
+              571.5093994140625,
+              412.4429626464844,
+              586.5497436523438
+            ],
+            "class": "LINK",
+            "confidence": 0.56582111120224
+          },
+          {
+            "bbox": [
+              510.0610656738281,
+              12.148673057556152,
+              651.0819702148438,
+              45.93275833129883
+            ],
+            "class": "LINK",
+            "confidence": 0.5576921701431274
+          },
+          {
+            "bbox": [
+              530.048828125,
+              187.12083435058594,
+              630.6689453125,
+              213.77845764160156
+            ],
+            "class": "LINK",
+            "confidence": 0.5560072660446167
+          },
+          {
+            "bbox": [
+              649.6149291992188,
+              12.128434181213379,
+              742.9226684570312,
+              45.2963981628418
+            ],
+            "class": "LINK",
+            "confidence": 0.5540804266929626
+          },
+          {
+            "bbox": [
+              14.089120864868164,
+              11.958930015563965,
+              288.54412841796875,
+              49.25333786010742
+            ],
+            "class": "LINK",
+            "confidence": 0.5498844981193542
+          },
+          {
+            "bbox": [
+              352.2511901855469,
+              333.3493347167969,
+              636.4853515625,
+              360.46453857421875
+            ],
+            "class": "LINK",
+            "confidence": 0.5163325071334839
+          },
+          {
+            "bbox": [
+              830.7861328125,
+              285.7791748046875,
+              1102.610107421875,
+              311.4234619140625
+            ],
+            "class": "LINK",
+            "confidence": 0.5147632956504822
+          },
+          {
+            "bbox": [
+              760.860595703125,
+              14.530924797058105,
+              819.9901733398438,
+              44.35899353027344
+            ],
+            "class": "LINK",
+            "confidence": 0.5045267343521118
+          },
+          {
+            "bbox": [
+              628.1231689453125,
+              12.258891105651855,
+              717.9041748046875,
+              45.72650909423828
+            ],
+            "class": "LINK",
+            "confidence": 0.48892834782600403
+          },
+          {
+            "bbox": [
+              811.5095825195312,
+              14.304716110229492,
+              908.1343994140625,
+              44.19931411743164
+            ],
+            "class": "LINK",
+            "confidence": 0.4867871403694153
+          },
+          {
+            "bbox": [
+              362.2037353515625,
+              486.4275817871094,
+              594.2119140625,
+              512.2657470703125
+            ],
+            "class": "LINK",
+            "confidence": 0.48232606053352356
+          },
+          {
+            "bbox": [
+              396.8282470703125,
+              633.18212890625,
+              625.6591796875,
+              655.96533203125
+            ],
+            "class": "LINK",
+            "confidence": 0.46622607111930847
+          },
+          {
+            "bbox": [
+              1086.1649169921875,
+              12.845949172973633,
+              1218.033935546875,
+              45.1615104675293
+            ],
+            "class": "LINK",
+            "confidence": 0.46096712350845337
+          },
+          {
+            "bbox": [
+              16.497802734375,
+              149.95468139648438,
+              301.835205078125,
+              185.4318084716797
+            ],
+            "class": "LINK",
+            "confidence": 0.4556599259376526
+          },
+          {
+            "bbox": [
+              371.1349182128906,
+              605.5013427734375,
+              548.5323486328125,
+              629.119140625
+            ],
+            "class": "LINK",
+            "confidence": 0.45511293411254883
+          },
+          {
+            "bbox": [
+              829.323486328125,
+              373.4457702636719,
+              1097.0662841796875,
+              403.9504089355469
+            ],
+            "class": "LINK",
+            "confidence": 0.4549577832221985
+          },
+          {
+            "bbox": [
+              666.1513061523438,
+              13.168150901794434,
+              766.8699340820312,
+              44.989437103271484
+            ],
+            "class": "LINK",
+            "confidence": 0.44243714213371277
+          },
+          {
+            "bbox": [
+              644.555419921875,
+              186.56788635253906,
+              737.2404174804688,
+              215.9541473388672
+            ],
+            "class": "LINK",
+            "confidence": 0.4266999065876007
+          },
+          {
+            "bbox": [
+              1190.614501953125,
+              11.687575340270996,
+              1268.6068115234375,
+              45.06238555908203
+            ],
+            "class": "LINK",
+            "confidence": 0.3976864218711853
+          },
+          {
+            "bbox": [
+              938.0560913085938,
+              48.010841369628906,
+              994.2298583984375,
+              74.03142547607422
+            ],
+            "class": "LINK",
+            "confidence": 0.3885830044746399
+          },
+          {
+            "bbox": [
+              423.49029541015625,
+              566.4560546875,
+              537.7968139648438,
+              590.1710815429688
+            ],
+            "class": "LINK",
+            "confidence": 0.36611634492874146
+          },
+          {
+            "bbox": [
+              399.0545654296875,
+              660.6676635742188,
+              608.3021850585938,
+              683.5300903320312
+            ],
+            "class": "LINK",
+            "confidence": 0.35124680399894714
+          },
+          {
+            "bbox": [
+              15.622958183288574,
+              130.38003540039062,
+              304.1877746582031,
+              180.55841064453125
+            ],
+            "class": "LINK",
+            "confidence": 0.34483325481414795
+          },
+          {
+            "bbox": [
+              387.8233947753906,
+              186.81378173828125,
+              616.996337890625,
+              211.45968627929688
+            ],
+            "class": "LINK",
+            "confidence": 0.3400685489177704
+          },
+          {
+            "bbox": [
+              17.78207778930664,
+              128.5037078857422,
+              306.0826721191406,
+              159.23941040039062
+            ],
+            "class": "LINK",
+            "confidence": 0.32629886269569397
+          },
+          {
+            "bbox": [
+              18.529029846191406,
+              272.4083557128906,
+              299.943603515625,
+              299.00665283203125
+            ],
+            "class": "LINK",
+            "confidence": 0.32606378197669983
+          },
+          {
+            "bbox": [
+              386.83203125,
+              185.69989013671875,
+              545.8668823242188,
+              209.49835205078125
+            ],
+            "class": "LINK",
+            "confidence": 0.3203771710395813
+          },
+          {
+            "bbox": [
+              556.4403686523438,
+              563.4292602539062,
+              661.6749267578125,
+              588.9349365234375
+            ],
+            "class": "LINK",
+            "confidence": 0.30197006464004517
+          },
+          {
+            "bbox": [
+              354.7863464355469,
+              377.4334411621094,
+              424.4543762207031,
+              393.1654968261719
+            ],
+            "class": "LINK",
+            "confidence": 0.2967371642589569
+          },
+          {
+            "bbox": [
+              18.292707443237305,
+              320.85150146484375,
+              312.11041259765625,
+              350.0216979980469
+            ],
+            "class": "LINK",
+            "confidence": 0.29435041546821594
+          },
+          {
+            "bbox": [
+              343.5722961425781,
+              289.81060791015625,
+              673.1536254882812,
+              313.5265197753906
+            ],
+            "class": "LINK",
+            "confidence": 0.291437029838562
+          },
+          {
+            "bbox": [
+              840.0616455078125,
+              315.47882080078125,
+              1112.990966796875,
+              337.6908264160156
+            ],
+            "class": "LINK",
+            "confidence": 0.2893712520599365
+          },
+          {
+            "bbox": [
+              365.045654296875,
+              569.8359985351562,
+              446.3564147949219,
+              587.0098266601562
+            ],
+            "class": "LINK",
+            "confidence": 0.27982297539711
+          },
+          {
+            "bbox": [
+              827.5956420898438,
+              198.6110076904297,
+              951.398193359375,
+              232.1743927001953
+            ],
+            "class": "LINK",
+            "confidence": 0.2761569023132324
+          },
+          {
+            "bbox": [
+              215.8028106689453,
+              40.72251510620117,
+              338.9971618652344,
+              77.44806671142578
+            ],
+            "class": "LINK",
+            "confidence": 0.27019214630126953
+          },
+          {
+            "bbox": [
+              835.432373046875,
+              321.2739562988281,
+              1121.455078125,
+              349.3361511230469
+            ],
+            "class": "LINK",
+            "confidence": 0.2594333589076996
+          }
+        ],
+        "checkpoint_sha256": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117"
+      },
+      "status": "PASS",
+      "final_url": "https://docs.python.org/3/library/ipc.html",
+      "grounding_method": "yolo plus DOM hit-test before click"
+    },
+    "navigation_failure": {
+      "status": "failed",
+      "reason": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/\nCall log:\n  - navigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\n",
+      "retries": 2,
+      "steps": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261201T155231_04d96f6f\\trace.jsonl"
+    }
+  },
+  "visual_miss_retained": {
+    "browser": "158.0.8127.37",
+    "session_persistence": {
+      "cookie_preserved": true,
+      "local_storage_preserved": true
+    },
+    "yolo": {
+      "source": "https://docs.python.org/3/library/asyncio.html",
+      "checkpoint": "original preserved YOLO; no retraining",
+      "status": "PARTIAL",
+      "error": "ClarificationNeeded: Several controls match equally well. Specify the exact label or document.",
+      "click_success_claimed": false
+    },
+    "navigation_failure": {
+      "status": "failed",
+      "reason": "Page.goto: net::ERR_UNSAFE_PORT at http://127.0.0.1:1/\nCall log:\n  - navigating to \"http://127.0.0.1:1/\", waiting until \"domcontentloaded\"\n",
+      "retries": 2,
+      "steps": 0,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261201T155047_32562068\\trace.jsonl"
+    }
+  },
+  "five_deterministic_phrasings": [
+    {
+      "instruction": "Find two recent research papers about CNN medical image classification, open their abstracts, generate a report.",
+      "interpreter": "Actual existing deterministic parser, NOT Gemini",
+      "goal": {
+        "workflow_type": "research_collection",
+        "topic": "CNN medical image classification",
+        "requested_count": 2,
+        "source": "arxiv",
+        "date_constraint": {
+          "type": "relative",
+          "value": "recently",
+          "months": 12,
+          "default_used": true
+        },
+        "date_range": {
+          "start": "2025-12-01",
+          "end": "2026-12-01",
+          "anchored_today": "2026-12-01"
+        },
+        "sort_order": "newest",
+        "open_abstracts": true,
+        "download_pdfs": false,
+        "generate_report": true
+      },
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a78f02f1baa040d49286cf9c792abcb3\\state.json"
+    },
+    {
+      "instruction": "Collect 2 recent papers on CNN medical image classification, open their abstracts, generate a report.",
+      "interpreter": "Actual existing deterministic parser, NOT Gemini",
+      "goal": {
+        "workflow_type": "research_collection",
+        "topic": "CNN medical image classification",
+        "requested_count": 2,
+        "source": "arxiv",
+        "date_constraint": {
+          "type": "relative",
+          "value": "recently",
+          "months": 12,
+          "default_used": true
+        },
+        "date_range": {
+          "start": "2025-12-01",
+          "end": "2026-12-01",
+          "anchored_today": "2026-12-01"
+        },
+        "sort_order": "newest",
+        "open_abstracts": true,
+        "download_pdfs": false,
+        "generate_report": true
+      },
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\8769fbf884ed4617802e140c51eeda0c\\state.json"
+    },
+    {
+      "instruction": "Search for two recent papers about CNN medical image classification, open their abstracts, generate a report.",
+      "interpreter": "Actual existing deterministic parser, NOT Gemini",
+      "goal": {
+        "workflow_type": "research_collection",
+        "topic": "CNN medical image classification",
+        "requested_count": 2,
+        "source": "arxiv",
+        "date_constraint": {
+          "type": "relative",
+          "value": "recently",
+          "months": 12,
+          "default_used": true
+        },
+        "date_range": {
+          "start": "2025-12-01",
+          "end": "2026-12-01",
+          "anchored_today": "2026-12-01"
+        },
+        "sort_order": "newest",
+        "open_abstracts": true,
+        "download_pdfs": false,
+        "generate_report": true
+      },
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\f98842f3575f4c79b88077c229bd72f8\\state.json"
+    },
+    {
+      "instruction": "Find the two recent papers on CNN medical image classification, open their abstracts, generate a report.",
+      "interpreter": "Actual existing deterministic parser, NOT Gemini",
+      "goal": {
+        "workflow_type": "research_collection",
+        "topic": "CNN medical image classification",
+        "requested_count": 2,
+        "source": "arxiv",
+        "date_constraint": {
+          "type": "relative",
+          "value": "recently",
+          "months": 12,
+          "default_used": true
+        },
+        "date_range": {
+          "start": "2025-12-01",
+          "end": "2026-12-01",
+          "anchored_today": "2026-12-01"
+        },
+        "sort_order": "newest",
+        "open_abstracts": true,
+        "download_pdfs": false,
+        "generate_report": true
+      },
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2d51909ace014ede8fa00cdb6478aea9\\state.json"
+    },
+    {
+      "instruction": "Collect two research papers about CNN medical image classification published recently, open their abstracts, generate a report.",
+      "interpreter": "Actual existing deterministic parser, NOT Gemini",
+      "goal": {
+        "workflow_type": "research_collection",
+        "topic": "CNN medical image classification",
+        "requested_count": 2,
+        "source": "arxiv",
+        "date_constraint": {
+          "type": "relative",
+          "value": "recently",
+          "months": 12,
+          "default_used": true
+        },
+        "date_range": {
+          "start": "2025-12-01",
+          "end": "2026-12-01",
+          "anchored_today": "2026-12-01"
+        },
+        "sort_order": "newest",
+        "open_abstracts": true,
+        "download_pdfs": false,
+        "generate_report": true
+      },
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\007fadb2de55418e963e2751d326eb19\\state.json"
+    }
+  ],
+  "tests": {
+    "browser_release.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "38",
+      "time": "14.399",
+      "timestamp": "2026-12-01T21:23:29.783035+05:30",
+      "hostname": "Nithesh"
+    },
+    "final_checks.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "19",
+      "time": "3.189",
+      "timestamp": "2026-12-01T21:24:03.933931+05:30",
+      "hostname": "Nithesh"
+    },
+    "final_targeted.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "66",
+      "time": "23.161",
+      "timestamp": "2026-12-01T21:15:20.481173+05:30",
+      "hostname": "Nithesh"
+    },
+    "regression.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "76",
+      "time": "11.400",
+      "timestamp": "2026-12-01T21:08:12.314865+05:30",
+      "hostname": "Nithesh"
+    },
+    "release.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "56",
+      "time": "15.328",
+      "timestamp": "2026-12-01T21:21:23.643409+05:30",
+      "hostname": "Nithesh"
+    },
+    "status_checks.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "30",
+      "time": "12.454",
+      "timestamp": "2026-12-01T21:25:07.026661+05:30",
+      "hostname": "Nithesh"
+    },
+    "targeted.xml": {
+      "name": "pytest",
+      "errors": "1",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "1",
+      "time": "3.165",
+      "timestamp": "2026-12-01T20:56:30.882612+05:30",
+      "hostname": "Nithesh"
+    },
+    "targeted_fixed.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "56",
+      "time": "25.950",
+      "timestamp": "2026-12-01T20:58:20.099029+05:30",
+      "hostname": "Nithesh"
+    },
+    "targeted_retry.xml": {
+      "name": "pytest",
+      "errors": "2",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "56",
+      "time": "28.596",
+      "timestamp": "2026-12-01T20:56:58.123948+05:30",
+      "hostname": "Nithesh"
+    },
+    "docformat_checks.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "19",
+      "time": "12.579",
+      "timestamp": "2026-12-01T21:27:49.118091+05:30",
+      "hostname": "Nithesh"
+    },
+    "schema_checks.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "33",
+      "time": "5.457",
+      "timestamp": "2026-12-01T21:28:29.313825+05:30",
+      "hostname": "Nithesh"
+    }
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "Research collection",
+      "status": "PARTIAL",
+      "evidence": "Browser/download component PASS: requested candidate pool 5, selected 3, verified 3 abstracts and 3 PDFs after ONE real user batch approval. Gemini interpretation not executed this turn."
+    },
+    {
+      "number": 2,
+      "name": "Dataset collection",
+      "status": "PARTIAL",
+      "evidence": "3 real sentiment datasets, 3 verified pages, one exact file prepared. New destination has no approval; no new CSV downloaded."
+    },
+    {
+      "number": 3,
+      "name": "GitHub discovery",
+      "status": "PARTIAL",
+      "evidence": "Browser component PASS: pool of 5 inspected/compared, 3 selected with real README links and stars. Gemini interpretation pending."
+    },
+    {
+      "number": 4,
+      "name": "Documentation",
+      "status": "PARTIAL",
+      "evidence": "Browser component PASS: 3 official asyncio pages verified; real full documentation ZIP located via observed download-index link. No topic-specific standalone PDF claimed; no download approved."
+    },
+    {
+      "number": 5,
+      "name": "Multiple-source collection",
+      "status": "PARTIAL",
+      "evidence": "Browser component PASS: 3 real arXiv papers plus 3 real public datasets; 6 pages verified and combined CSV/JSON exported. Gemini interpretation pending."
+    },
+    {
+      "number": 6,
+      "name": "Conversational mixed goal",
+      "status": "PARTIAL",
+      "evidence": "Backend retry PASS: RNN synonym matching returns 3 papers plus 3 datasets; 6 pages verified and 4 exact download candidates remain pending. No live conversational Gemini request."
+    },
+    {
+      "number": 7,
+      "name": "Five phrasings",
+      "status": "PARTIAL",
+      "evidence": "5 actual deterministic parser variants executed against live arXiv with 2 verified abstract pages each. This is not Gemini phrasing evaluation."
+    },
+    {
+      "number": 8,
+      "name": "No starting URL",
+      "status": "PASS",
+      "evidence": "No Starting URL control. Automatic adapters selected from validated source=auto goals; ordinary UI command automatically opened Wikipedia. Live Gemini path still requires key."
+    },
+    {
+      "number": 9,
+      "name": "One batch approval",
+      "status": "PASS",
+      "evidence": "User chat approved 3 exact external PDF targets once; 3 verified, one receipt. Actual Gradio synthetic fixture batch also verified 3 files with one click; replay test prevents repeat downloads."
+    },
+    {
+      "number": 10,
+      "name": "Voice",
+      "status": "PARTIAL",
+      "evidence": "Synthetic WAV -> local transcript Open Wikipedia. -> one Run instruction -> actual Chrome navigation -> successful follow-up scroll. Physical microphone not tested."
+    },
+    {
+      "number": 11,
+      "name": "YOLO grounding",
+      "status": "PARTIAL",
+      "evidence": "Original model produced 61 detections on live official documentation; one link click passed visual point/DOM target and exact URL checks. Runners target was not grounded and was refused; no detector retraining or broad accuracy claim."
+    },
+    {
+      "number": 12,
+      "name": "Failure recovery",
+      "status": "PARTIAL",
+      "evidence": "Actual Bing failure fell back to GitHub with disclosure; unavailable localhost navigation stopped after 2 retries. Actual fixture corrupt/missing PDF and insufficient results tested. Invalid Gemini/HTTP error tests are controlled unit inputs, not a live provider outage."
+    }
+  ],
+  "final_running_dashboard": {
+    "browser": "158.0.8127.37",
+    "no_starting_url": true,
+    "gemini_not_configured_banner": true,
+    "actual_saved_collection_status": "SUCCESS",
+    "final_live_simple_command_status": "success"
+  },
+  "recoverable_base_commit": "7b080f7642c30fcc80b41cc683105a6f5cae579f",
+  "modified_tracked_files": [
+    "README.md",
+    "scripts/run_agent_command.py",
+    "scripts/start_gemini.py",
+    "src/neuropilot/agent/console.py",
+    "src/neuropilot/agent/discovery_parser.py",
+    "src/neuropilot/agent/discovery_runner.py",
+    "src/neuropilot/agent/discovery_sources.py",
+    "src/neuropilot/agent/executor.py",
+    "src/neuropilot/agent/gemini_interpreter.py",
+    "src/neuropilot/agent/grounding.py",
+    "src/neuropilot/agent/research_runner.py",
+    "tests/test_console.py",
+    "tests/test_gemini_launcher.py"
+  ]
+}
