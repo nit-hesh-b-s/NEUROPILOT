@@ -1,0 +1,47 @@
+{
+  "no_screenshot_panel": true,
+  "actual_browser_downloads": [
+    {
+      "selected_result": "Twitter Sentiment Analysis",
+      "source_page": "https://www.kaggle.com/datasets/jp797498e/twitter-entity-sentiment-analysis",
+      "source_url": "https://www.kaggle.com/api/v1/datasets/download/jp797498e/twitter-entity-sentiment-analysis",
+      "filename": "9eafb93f23cd_Twitter_Sentiment_Analysis.zip",
+      "browser_saved_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\exact_file_verification\\9eafb93f23cd_Twitter_Sentiment_Analysis.zip",
+      "bytes": 2090169,
+      "sha256": "4bed1a1d89176b5d75abd1ff68f4199db0718640f95b6096624c2179af1dc58a",
+      "matches_approved_source_bytes": true,
+      "archive_members": [
+        "twitter_training.csv",
+        "twitter_validation.csv"
+      ]
+    },
+    {
+      "selected_result": "Sentiment Analysis",
+      "source_page": "https://www.kaggle.com/datasets/mdismielhossenabir/sentiment-analysis",
+      "source_url": "https://www.kaggle.com/api/v1/datasets/download/mdismielhossenabir/sentiment-analysis",
+      "filename": "2f682d1e8878_Sentiment_Analysis.zip",
+      "browser_saved_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\exact_file_verification\\2f682d1e8878_Sentiment_Analysis.zip",
+      "bytes": 14603,
+      "sha256": "a1246ab5f53cffa6a0bba7e89157e4db325743aa880ec85ee3ec5d075000a51d",
+      "matches_approved_source_bytes": true,
+      "archive_members": [
+        "sentiment_analysis.csv"
+      ]
+    },
+    {
+      "selected_result": "Financial Sentiment Analysis",
+      "source_page": "https://www.kaggle.com/datasets/sbhatti/financial-sentiment-analysis",
+      "source_url": "https://www.kaggle.com/api/v1/datasets/download/sbhatti/financial-sentiment-analysis",
+      "filename": "11ade3a2d6ef_Financial_Sentiment_Analysis.zip",
+      "browser_saved_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\exact_file_verification\\11ade3a2d6ef_Financial_Sentiment_Analysis.zip",
+      "bytes": 282375,
+      "sha256": "51ad14ce0b58f642f475e4aae7f04595125431fd16b2b5de7db8161ffe368b3f",
+      "matches_approved_source_bytes": true,
+      "archive_members": [
+        "data.csv"
+      ]
+    }
+  ],
+  "external_redownloads": 0,
+  "collection_id": "b7c8611561694a4b9fcdbb25cd319c47"
+}

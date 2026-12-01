@@ -50,15 +50,24 @@ def refresh(state):
                 if not c.get('goal',{}).get('download_pdfs'):continue
                 pending=p.get('pending',{})
                 files.append({'id':child['id']+':'+p['arxiv_id'],'item_id':p['arxiv_id'],'kind':'research',
+                    'result_url':p['abstract_url'],'result_title':p['title'],
                     'state_path':c['state_path'],'title':p['title'],'url':p.get('pdf_url'),
                     'destination':pending.get('destination',p.get('file_path','')),'folder':pending.get('folder'),
                     'max_bytes':pending.get('max_bytes',50*1024**2),'extension':'.pdf',
                     'approval_status':p['approval_status'],'download_status':p['download_status'],
-                    'file_path':p.get('file_path'),'error':p.get('error')})
+                    'file_path':p.get('file_path'),'verification':p.get('download',{}).get('postcondition',{}),'error':p.get('error')})
         elif c.get('goal',{}).get('download_requested') or re.search(r'\bidentify\b',c.get('goal',{}).get('original_instruction',''),re.I):
             files.extend({**f,'id':child['id']+':'+f['id'],'item_id':f['id'],'kind':'discovery','state_path':c['state_path'],
                 'approval_status':f['approval_status'] if c['goal']['download_requested'] else 'not_requested'} for f in c.get('files',[]))
     pending=sum(f['approval_status'] in ['pending','available'] for f in files)
+    # Also make older saved collections readable without changing their receipts.
+    selected={(r.get('abstract_url') or r.get('url','')).split('#',1)[0].rstrip('/'):(i,r) for i,r in enumerate(results,1)}
+    for f in files:
+        source=(f.get('result_url') or f.get('source_page') or '').split('#',1)[0].rstrip('/')
+        if source in selected:
+            i,row=selected[source];f.update(result_index=i,result_title=row['title'],result_url=row.get('abstract_url',row.get('url')))
+        elif selected:
+            f['binding_error']='File is not associated with a displayed result; it cannot be offered for approval or downloaded from this view.'
     done=sum(f['download_status']=='verified' for f in files)
     if state.get('running'):status='RUNNING'
     elif pending:status='AWAITING_APPROVAL'
@@ -76,7 +85,7 @@ def save(state):
     write_json(folder/'state.json',state)
     rows=[{**r,'url':r.get('abstract_url',r.get('url')),'date':r.get('published_date'),'authors':'; '.join(r.get('authors',[]))} for r in state.get('results',[])]
     for name,data,fields in [('results',rows,['title','source','kind','url','date','authors','relevance_score','stars','readme_url','download_status','file_path']),
-                             ('files',state.get('files',[]),['title','url','extension','destination','approval_status','download_status','file_path','error'])]:
+                             ('files',state.get('files',[]),['result_index','result_title','result_url','title','url','extension','source_page','destination','approval_status','download_status','file_path','error'])]:
         with (folder/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
             writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(data)
     return state
@@ -139,7 +148,7 @@ def normalize_document_identification(task):
 def pending_targets(state):
     """The displayed full snapshot, never model-supplied URLs or destinations."""
     return [{k:f[k] for k in ['id','kind','state_path','item_id','url','destination','max_bytes']} for f in state.get('files',[])
-            if f['approval_status'] in ['pending','available']]
+            if f['approval_status'] in ['pending','available'] and not f.get('binding_error')]
 
 def batch_decide(state_path,targets,approved,user_confirmed=False,nlu=None,on_event=None,confirmation_source='explicit batch UI action'):
     if approved and user_confirmed is not True:raise ValueError('Explicit batch approval is required')

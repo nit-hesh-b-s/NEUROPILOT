@@ -169,21 +169,19 @@ def build_app():
             audio=gr.Audio(sources=['microphone','upload'],type='filepath',label='Record or upload audio')
             transcribe=gr.Button('Transcribe into editable instruction')
             gr.Markdown('Review or correct the transcript, then Run instruction. Microphone access is controlled by Chrome.')
-        with gr.Row():
-            with gr.Column():
-                task=gr.Markdown(view.summary({}))
-                progress=gr.Markdown(view.progress_text([]))
-            with gr.Column():image=gr.Image(label='Actual browser screenshot',type='filepath',height=350)
+        task=gr.Markdown(view.summary({}))
+        progress=gr.Markdown(view.progress_text([]))
         gr.Markdown('### Search results')
         table=gr.Dataframe(headers=['#','Title','Source','Date / metadata','Relevance','Source link','README / documentation','Description / abstract'],
             datatype=['number','str','str','str','str','str','str','str'],label='Actual source results',interactive=False,wrap=True,max_height=420)
         final=gr.Markdown(view.final_text({}))
         gr.Markdown('### Download manager\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.')
-        filetable=gr.Dataframe(headers=['Filename','Format','Exact source URL','Exact destination','Approval','Download status','Issue'],
+        filetable=gr.Dataframe(headers=['Result #','Selected result','Filename','Format','Exact source URL','Exact destination','Approval','Download status','Issue'],
             label='Exact download targets',interactive=False,wrap=True,max_height=300)
         choices=gr.CheckboxGroup(label='Selected files for this batch',choices=[])
         with gr.Row():approve=gr.Button('Approve selected batch',variant='primary');reject=gr.Button('Reject selected batch')
-        downloads=gr.Files(label='CSV, JSON and execution trace',interactive=False)
+        sourcefiles=gr.Files(label='Downloaded source files — datasets and documents',interactive=False)
+        downloads=gr.Files(label='Reports only — CSV, JSON and execution trace',interactive=False)
         with gr.Accordion('Technical plan and execution details',open=False):
             plan=gr.JSON(label='Validated plan and raw model provenance')
             log=gr.Textbox(label='Recorded worker events',lines=10,interactive=False)
@@ -196,7 +194,7 @@ def build_app():
                 'bilstm_validation':ROOT/'artifacts/phase2/bilstm_s2/evaluation_val.json',
                 'yolo_validation':ROOT/'artifacts/phase2/yolo_pre_v1/evaluation_val/metrics.json'}.items() if p.exists()})
         app.load(lambda:uuid.uuid4().hex,outputs=session)
-        outputs=[result,prepared,snapshot,task,progress,table,filetable,choices,downloads,image,final,plan,log,status]
+        outputs=[result,prepared,snapshot,task,progress,table,filetable,choices,downloads,sourcefiles,final,plan,log,status]
         def render(r,p,events,override=None):
             targets=pending_targets(r) if r.get('children') is not None else []
             if r.get('pending_download'):
@@ -205,7 +203,7 @@ def build_app():
                 r['files']=[{**targets[0],'title':Path(pending['destination']).name,'extension':'.pdf','approval_status':'pending','download_status':'pending'}]
             opts=[(Path(t['destination']).name+' | '+t['url']+' | limit '+str(t['max_bytes'])+' bytes',t['id']) for t in targets]
             return (r,p,targets,view.summary(r,p),view.progress_text(events),view.result_rows(r),view.file_rows(r),
-                    gr.update(choices=opts,value=[t['id'] for t in targets]),view.exports(r),view.screenshot(r),
+                    gr.update(choices=opts,value=[t['id'] for t in targets]),view.exports(r),view.source_downloads(r),
                     view.final_text(r),p,'\n'.join(json.dumps(e,default=str) for e in events[-40:]),override or r.get('status','RUNNING'))
         def run_fn(text,p,s,r,targets=None,selected=None,decision=None):
             events=[]
@@ -260,7 +258,9 @@ def build_app():
         revent=reject.click(reject_fn,[command,prepared,session,result,snapshot,choices],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)
         halt.click(stop,session,status,cancels=[event,aevent,revent],queue=False,api_name=False)
         def restore_fn(ident):
-            try:r=load_collection(ROOT/'artifacts/collections'/ident/'state.json')
+            try:
+                from .collection_workflow import refresh
+                r=refresh(load_collection(ROOT/'artifacts/collections'/ident/'state.json'))
             except Exception as exc:raise gr.Error(str(exc))
             return render(r,None,[{'event':'loaded_recorded_collection_no_new_execution'}])
         restore.click(restore_fn,saved,outputs,api_name=False)

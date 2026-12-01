@@ -19,6 +19,19 @@ from .file_downloads import approved_download,SUPPORTED
 RUNS=ROOT/'artifacts/discovery_runs'
 
 
+def bind_selected_files(files,results):
+    """Never substitute a file from an inspected but unselected result."""
+    key=lambda url:url.split('#',1)[0].rstrip('/')
+    selected={key(r['url']):(i,r) for i,r in enumerate(results,1)}
+    bound=[]
+    for f in files:
+        match=selected.get(key(f.get('result_url') or f.get('source_page','')))
+        if not match:continue
+        index,row=match
+        bound.append({**f,'result_url':row['url'],'result_title':row['title'],'result_index':index})
+    return bound
+
+
 def load(path):
     path=Path(path).resolve()
     if path.name!='state.json' or path.parent.parent!=RUNS.resolve() or not re.fullmatch(r'[a-f0-9]{32}',path.parent.name):raise ValueError('Invalid search state path')
@@ -37,7 +50,7 @@ def save(state):
     state['reports']={'results_csv':str(folder/'results.csv'),'files_csv':str(folder/'files.csv'),'json':str(folder/'state.json')}
     write_json(folder/'state.json',state)
     write_csv(folder/'results.csv',state.get('results',[]),['title','url','source','resource_type','snippet','relevance_score','term_coverage','license','readme_url','stars','file_formats','source_reported_bytes'])
-    write_csv(folder/'files.csv',state.get('files',[]),['title','url','source_page','extension','destination','approval_status','download_status','file_path','error'])
+    write_csv(folder/'files.csv',state.get('files',[]),['result_index','result_title','result_url','title','url','source_page','extension','destination','approval_status','download_status','file_path','error'])
     return state
 
 
@@ -176,7 +189,7 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                                     score,coverage,matched=relevance(row,goal)
                                     row.update(relevance_score=score,term_coverage=coverage,matched_groups=matched)
                                 for f in source_files:
-                                    if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score']})
+                                    if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score'],'result_url':row['url']})
                             except Exception as exc:row['file_listing_error']=str(exc)
                         # Inspect public HTML through the existing real browser; direct files are never navigated.
                         try:
@@ -185,17 +198,14 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                             state['pages_inspected']+=1;row['inspection']=inspected
                             if goal['find_files']:
                                 for f in inspected['files']:
-                                    if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score']})
+                                    if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score'],'result_url':row['url']})
                         except Exception as exc:row['inspection']={'status':'failed','error':str(exc)}
                         save(state)
+                    discovered=bind_selected_files(discovered,state['results'])
                     if goal.get('file_limit'):
                         within=[f for f in discovered if f.get('size_bytes') is None or int(f['size_bytes'])<=goal['max_mib']*1024**2]
                         if within:discovered=within
                         elif discovered:state['warnings'].append('Source-reported sizes exceed the configured limit; increase the size setting and preview again to download them.')
-                        if goal['provider']=='huggingface' and goal['result_limit']==1 and discovered:
-                            chosen_url=discovered[0]['source_page']
-                            chosen=next((r for r in candidates if r['url']==chosen_url),None)
-                            if chosen:state['results']=[chosen]
                     seen=set()
                     for f in discovered:
                         if f['url'] in seen or f['extension'] not in SUPPORTED:continue

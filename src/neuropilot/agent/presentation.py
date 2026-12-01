@@ -39,9 +39,28 @@ def result_rows(state):
     return rows
 
 def file_rows(state):
-    return [[Path(f.get('destination') or f.get('file_path') or f.get('title','')).name,
+    return [[f.get('result_index',''),f.get('result_title',f.get('title','')),Path(f.get('destination') or f.get('file_path') or f.get('title','')).name,
         f.get('extension',''),f.get('url',''),f.get('destination',f.get('file_path','')),
-        f.get('approval_status',''),f.get('download_status',''),f.get('error') or f.get('scope_note','')] for f in state.get('files',[])]
+        f.get('approval_status',''),f.get('download_status',''),f.get('binding_error') or f.get('error') or f.get('scope_note','')] for f in state.get('files',[])]
+
+
+def source_downloads(state):
+    """Offer approved source bytes, separately from CSV/JSON reports."""
+    if state.get('status')=='RUNNING':return []
+    from .executor import APPROVED_DOWNLOAD_ROOT
+    import hashlib
+    root=APPROVED_DOWNLOAD_ROOT.resolve();paths=[]
+    selected={(r.get('abstract_url') or r.get('url','')).split('#',1)[0].rstrip('/') for r in records(state)}
+    for f in state.get('files',[]):
+        if f.get('approval_status')!='approved' or f.get('download_status')!='verified' or not f.get('file_path'):continue
+        source=(f.get('result_url') or f.get('source_page') or '').split('#',1)[0].rstrip('/')
+        if selected and source not in selected:continue
+        path=Path(f['file_path']).resolve()
+        if root not in path.parents or not path.is_file() or path.stat().st_size==0:continue
+        expected=f.get('verification',{}).get('sha256')
+        if expected and hashlib.sha256(path.read_bytes()).hexdigest()!=expected:continue
+        paths.append(str(path))
+    return list(dict.fromkeys(paths))
 
 def final_text(state):
     status=state.get('status','READY').upper()
