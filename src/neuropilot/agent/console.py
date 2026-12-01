@@ -250,7 +250,7 @@ def build_app():
                     yield render(r,p,events)
             except Exception as exc:
                 r={**r,'status':'PARTIAL_SUCCESS' if view.records(r) else 'FAILED','error':str(exc)}
-                yield render(r,p,events)
+                yield render(r,None,events)
             finally:
                 with LOCK:BUSY.discard(s)
         event=execute.click(run_fn,[command,prepared,session,result],outputs,api_name=False,concurrency_id='browser',concurrency_limit=1)

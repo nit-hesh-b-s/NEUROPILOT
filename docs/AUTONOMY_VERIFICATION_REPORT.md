@@ -1,6 +1,6 @@
 # NeuroPilot autonomy and Chrome verification — 2026-12-01
 
-Overall: **PARTIAL; not accepted as fully verified yet.** The integrated application and real browser/source/download components were exercised, but the user deferred starting the Gemini-key process. No key is available in this development process. New live Gemini schema/combined-goal evaluation and physical microphone input remain unverified. Previous-turn Gemini success is not counted as a new test.
+Overall: **PARTIAL.** The key-bearing console is now running and a real Gemini research instruction passed. Live testing exposed a dataset/combined-plan summary-rendering bug; the minimal fix passed 20 targeted tests, but the key-bearing process must restart before its live retest. Physical microphone and the recorded visual-target miss remain unresolved.
 
 ## Implemented behavior
 
@@ -123,3 +123,15 @@ Next acceptance steps: start 7861 with the intended key; run scenarios 1–7 thr
 The final process at port 7863 returned the dashboard in actual Chrome; no Starting URL was present, the missing-Gemini-key banner was visible, the real approved collection loaded as SUCCESS, and a newly submitted Open Wikipedia command completed successfully. Evidence: artifacts/autonomy/final_ui/results.json and PNGs.
 
 Recoverable starting checkpoint was 7b080f7. README, secure launcher, console, bounded workers, schema/compiler, grounding, state/presentation helpers, targeted tests and three verification scripts were updated. Full changed-file and artifact evidence is in reports/autonomy/evidence.json. No checkpoint bytes changed: original hashes match the preserved baseline.
+
+
+## Live Gemini continuation — 2026-12-01
+
+Port 7861 authenticated successfully without exposing or extracting its key. Actual Gemini interpreted:
+“Find five recent research papers about CNN-based medical image classification, select the three most relevant, open their abstracts, and download their PDFs after approval.”
+It preserved candidate count 5 and selection count 3; the browser verified 3 abstracts and presented 3 pending exact PDF targets. No new download approval was assumed.
+
+Evidence: artifacts/autonomy/live_gemini/2105875f77a3/results.json and screenshots.
+The next combined request and a dataset request hit a real UI renderer error, not a claimed successful execution. Discovery worker plans use human-readable strings in steps; the summary treated every step as a dict and crashed again while trying to render the error. The fix checks the step type and clears the failing prepared plan on the error path. Regression test covers both discovery and combined summaries. 20 targeted tests passed in 12.97 seconds (reports/autonomy/live_summary_fix.xml).
+
+The failed scenarios require a restart of the user's existing key-bearing terminal to load this code. No app process was inspected for its key, and no restart with an invented/inherited credential was performed. Live failure logs remain preserved; previous deterministic/source-component passes are not substituted for live Gemini results.

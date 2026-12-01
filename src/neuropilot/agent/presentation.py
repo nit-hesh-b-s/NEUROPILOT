@@ -21,7 +21,7 @@ def summary(state,prepared=None):
             window=g.get('date_range',{})
             if window.get('start'):goal+='; initial submissions '+window['start']+' to '+window['end']
             goals.append(goal)
-            navigation=[step['url'] for step in t.get('plan',{}).get('steps',[]) if step.get('action')=='navigate']
+            navigation=[step['url'] for step in t.get('plan',{}).get('steps',[]) if isinstance(step,dict) and step.get('action')=='navigate']
             for url in navigation or ([t['source_url']] if t.get('source_url') else []):sites.append(urlparse(url).hostname or url)
     if not sites:sites=list(dict.fromkeys(r.get('source','') for r in records(state) if r.get('source')))
     instruction=state.get('original_instruction',(prepared or {}).get('original_instruction',''))

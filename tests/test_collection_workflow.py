@@ -29,6 +29,17 @@ def test_explicit_legacy_doc_format_is_preserved():
     p=compiled(task='document',formats=['doc'],date_type='none',open_abstracts=False)
     assert p['goal']['extensions']==['.doc']
 
+
+def test_human_readable_summary_accepts_discovery_text_steps_and_combined_plans():
+    from neuropilot.agent.presentation import summary
+    dataset=compiled(task='dataset',topic='sentiment analysis',formats=['csv'],date_type='none',open_abstracts=False)
+    assert isinstance(dataset['plan']['steps'][0],str)
+    text=summary({'status':'RUNNING'},dataset)
+    assert 'sentiment analysis' in text and 'huggingface.co' in text
+    combined={'kind':'combined','children':[compiled(),dataset]}
+    text=summary({'status':'RUNNING'},combined)
+    assert 'CNN-based image classification' in text and 'sentiment analysis' in text
+
 def test_mixed_requests_cannot_discard_either_resource_category():
     a=decision(count=2,download=False)
     b=decision(task='dataset',count=3,topic='image classification',date_type='none',open_abstracts=False,formats=['csv'],file_count=1)
