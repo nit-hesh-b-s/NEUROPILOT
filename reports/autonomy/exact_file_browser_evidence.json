@@ -43,5 +43,17 @@
     }
   ],
   "external_redownloads": 0,
-  "collection_id": "b7c8611561694a4b9fcdbb25cd319c47"
+  "collection_id": "b7c8611561694a4b9fcdbb25cd319c47",
+  "primary_console_verification": {
+    "port": 7861,
+    "no_screenshot_panel": true,
+    "gemini_configured": true,
+    "actual_zip_links": [
+      "9eafb93f23cd_Twitter_Sentiment_Analysis.zip",
+      "2f682d1e8878_Sentiment_Analysis.zip",
+      "11ade3a2d6ef_Financial_Sentiment_Analysis.zip"
+    ],
+    "browser_download_sha256": "4bed1a1d89176b5d75abd1ff68f4199db0718640f95b6096624c2179af1dc58a",
+    "matches_approved_source_bytes": true
+  }
 }

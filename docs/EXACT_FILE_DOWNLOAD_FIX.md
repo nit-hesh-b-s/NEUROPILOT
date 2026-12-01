@@ -39,3 +39,7 @@ Restart command from the project folder:
     .\.venv-gemini\Scripts\python.exe scripts/start_gemini.py --frontend console --port 7861
 
 The user must enter the private key at the hidden prompt. A running Python UI needs this restart to load changed components; Codex does not inspect or extract the key.
+
+## Verified primary console after restart
+
+The user restarted port 7861 with their key. Actual Chrome verification confirmed the screenshot panel is absent, all three correct source ZIP links are present, and a download from the primary console matches the approved source SHA-256. Evidence: artifacts/exact_file_verification/primary_results.json and primary_console.png. No further restart is required for these fixes.
