@@ -40,6 +40,20 @@ def test_human_readable_summary_accepts_discovery_text_steps_and_combined_plans(
     text=summary({'status':'RUNNING'},combined)
     assert 'CNN-based image classification' in text and 'sentiment analysis' in text
 
+
+def test_document_identification_does_not_invent_pdf_or_download_requirement():
+    task=compiled(task='document',topic='asyncio',source='python_docs',formats=['pdf'],date_type='none',open_abstracts=False)
+    task['interpretation']['original_instruction']='Find official Python asyncio documentation and identify downloadable documentation files.'
+    effective,note=w.normalize_document_identification(task)
+    assert note and '.zip' in effective['goal']['extensions'] and not effective['goal']['download_requested']
+    assert 'identify' in effective['goal']['original_instruction']
+    assert task['interpretation']['decision']['formats']==['pdf']
+    task['interpretation']['original_instruction']='Find documentation and identify PDF files.'
+    effective,_=w.normalize_document_identification(task)
+    assert effective['goal']['extensions']==['.pdf']
+    task['interpretation']['original_instruction']='Find documentation and download PDF files after approval.'
+    assert w.normalize_document_identification(task)==(task,None)
+
 def test_mixed_requests_cannot_discard_either_resource_category():
     a=decision(count=2,download=False)
     b=decision(task='dataset',count=3,topic='image classification',date_type='none',open_abstracts=False,formats=['csv'],file_count=1)

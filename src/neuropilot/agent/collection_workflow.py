@@ -30,7 +30,7 @@ def child_state(child):
     return research.load_state(child['state_path']) if child['kind']=='research' else discovery.load(child['state_path'])
 
 def refresh(state):
-    results=[];files=[];warnings=[];shots=[];navigation=[];requested=0;verified=0;statuses=[]
+    results=[];files=[];warnings=list(state.get('normalization_notes',[]));shots=[];navigation=[];requested=0;verified=0;statuses=[]
     for child in state['children']:
         c=child_state(child);statuses.append(c['status'])
         if c.get('final_url'):
@@ -83,12 +83,17 @@ def save(state):
 
 def start(prepared,nlu,channel='chrome',headless=True,on_event=None,fixture=False):
     tasks=prepared.get('children') if prepared['kind']=='combined' else [prepared]
+    notes=[]
+    if prepared['kind']=='discovery':
+        effective,note=normalize_document_identification(prepared)
+        tasks=[effective]
+        if note:notes.append(note)
     if not tasks or not 1<=len(tasks)<=4:raise ValueError('Invalid collection task count')
     if any(t['kind'] not in ['research','discovery'] for t in tasks):raise ValueError('Unsupported collection worker')
     ident=uuid.uuid4().hex;folder=RUNS/ident;folder.mkdir(parents=True,exist_ok=False)
     state={'id':ident,'state_path':str(folder/'state.json'),'trace_path':str(folder/'trace.jsonl'),
            'original_instruction':prepared['original_instruction'],'interpretation':prepared.get('interpretation'),
-           'raw_bilstm_original':prepared.get('raw_bilstm_original'),'children':[],'running':True}
+           'raw_bilstm_original':prepared.get('raw_bilstm_original'),'children':[],'running':True,'normalization_notes':notes}
     state['task_summaries']=[{'kind':t['kind'],'source_url':t['source_url'],
         'goal':t.get('goal',t.get('plan',{}).get('goal',{})),'candidate_count':t.get('candidate_count')} for t in tasks]
     save(refresh(state));event(state,'collection_started',on_event,tasks=len(tasks))
@@ -108,6 +113,28 @@ def start(prepared,nlu,channel='chrome',headless=True,on_event=None,fixture=Fals
         event(state,'source_workflow_finished',on_event,index=index+1,status=child_state(state['children'][-1])['status'])
     state['running']=False;save(refresh(state));event(state,'collection_finished',on_event,status=state['status'])
     return state
+
+
+def normalize_document_identification(task):
+    """Do not turn identification-only text into an invented format/download constraint.
+
+    Run in the authoritative worker; retain the original Gemini decision separately
+    in the collection, and disclose any changed effective constraints.
+    """
+    info=task.get('interpretation',{});d=info.get('decision',{})
+    original=info.get('original_instruction','')
+    if d.get('task')!='document' or not re.search(r'\b(?:identify|locate|list)\b.*\bfiles?\b',original,re.I):return task,None
+    if re.search(r'\b(?:download|save|prepare)\b',original,re.I):return task,None
+    explicit=re.search(r'\b(?:pdf|doc|docx|txt|csv|json|zip|parquet|xlsx|pptx|rtf|odt|word|spreadsheet|archive)\b',original,re.I)
+    from .gemini_interpreter import compile_decision
+    from .discovery_parser import parse_discovery
+    effective={**d,'download':False,'file_count':0,'formats':d['formats'] if explicit else []}
+    compiled=compile_decision({**info,'decision':effective},task['source_url'])
+    goal=compiled['goal']
+    command=goal['original_instruction']+', identify available files'
+    goal=parse_discovery(command,goal['starting_url'],goal['result_limit'],goal['inspect_pages'],goal['max_mib'],goal['allow_fallback'])
+    compiled.update(goal=goal,plan=discovery.make_plan(goal))
+    return compiled,'Identification-only request: show genuine file candidates without requesting download approval. Unspecified formats use supported source listings; the raw Gemini decision is preserved.'
 
 def pending_targets(state):
     """The displayed full snapshot, never model-supplied URLs or destinations."""

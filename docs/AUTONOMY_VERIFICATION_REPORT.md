@@ -1,6 +1,6 @@
 # NeuroPilot autonomy and Chrome verification — 2026-12-01
 
-Overall: **PARTIAL.** The key-bearing console is now running and a real Gemini research instruction passed. Live testing exposed a dataset/combined-plan summary-rendering bug; the minimal fix passed 20 targeted tests, but the key-bearing process must restart before its live retest. Physical microphone and the recorded visual-target miss remain unresolved.
+Overall: **PARTIAL with live core workflows verified.** After the user restarted the key-bearing console, real Gemini/Chrome research, dataset, GitHub, documentation, mixed-source, conversational and five alternate-phrasing tests completed their read-only stages. Requested downloads stop at exact approval; no new approvals were invented. Physical microphone testing was explicitly skipped, and a missed visual target remains recorded.
 
 ## Implemented behavior
 
@@ -18,22 +18,22 @@ Overall: **PARTIAL.** The key-bearing console is now running and a real Gemini r
 
 ## All 12 scenarios
 
-The scenario status covers the full requested scenario, not only its backend. “PARTIAL” often means the browser component passed but Gemini or a user-dependent stage remains unverified.
+The scenario status covers the full requested scenario, not only its backend. Current PARTIAL outcomes retain pending file approvals or physical-microphone/visual/failure-coverage limits; core live Gemini interpretation has now been exercised.
 
 | # | Scenario | Status | Actual evidence / remaining limit |
 |---:|---|---|---|
-| 1 | Research collection | PARTIAL | Browser/download component PASS: requested candidate pool 5, selected 3, verified 3 abstracts and 3 PDFs after ONE real user batch approval. Gemini interpretation not executed this turn. |
-| 2 | Dataset collection | PARTIAL | 3 real sentiment datasets, 3 verified pages, one exact file prepared. New destination has no approval; no new CSV downloaded. |
-| 3 | GitHub discovery | PARTIAL | Browser component PASS: pool of 5 inspected/compared, 3 selected with real README links and stars. Gemini interpretation pending. |
-| 4 | Documentation | PARTIAL | Browser component PASS: 3 official asyncio pages verified; real full documentation ZIP located via observed download-index link. No topic-specific standalone PDF claimed; no download approved. |
-| 5 | Multiple-source collection | PARTIAL | Browser component PASS: 3 real arXiv papers plus 3 real public datasets; 6 pages verified and combined CSV/JSON exported. Gemini interpretation pending. |
-| 6 | Conversational mixed goal | PARTIAL | Backend retry PASS: RNN synonym matching returns 3 papers plus 3 datasets; 6 pages verified and 4 exact download candidates remain pending. No live conversational Gemini request. |
-| 7 | Five phrasings | PARTIAL | 5 actual deterministic parser variants executed against live arXiv with 2 verified abstract pages each. This is not Gemini phrasing evaluation. |
-| 8 | No starting URL | PASS | No Starting URL control. Automatic adapters selected from validated source=auto goals; ordinary UI command automatically opened Wikipedia. Live Gemini path still requires key. |
-| 9 | One batch approval | PASS | User chat approved 3 exact external PDF targets once; 3 verified, one receipt. Actual Gradio synthetic fixture batch also verified 3 files with one click; replay test prevents repeat downloads. |
-| 10 | Voice | PARTIAL | Synthetic WAV -> local transcript Open Wikipedia. -> one Run instruction -> actual Chrome navigation -> successful follow-up scroll. Physical microphone not tested. |
-| 11 | YOLO grounding | PARTIAL | Original model produced 61 detections on live official documentation; one link click passed visual point/DOM target and exact URL checks. Runners target was not grounded and was refused; no detector retraining or broad accuracy claim. |
-| 12 | Failure recovery | PARTIAL | Actual Bing failure fell back to GitHub with disclosure; unavailable localhost navigation stopped after 2 retries. Actual fixture corrupt/missing PDF and insufficient results tested. Invalid Gemini/HTTP error tests are controlled unit inputs, not a live provider outage. |
+| 1 | Research collection | PARTIAL | Live Gemini preserved pool 5/select 3; three abstracts verified. New targets await approval; earlier separately approved three-PDF batch remains verified. |
+| 2 | Dataset collection | PARTIAL | Live Gemini: three datasets and three verified pages, one exact file awaiting approval. No unapproved dataset download. |
+| 3 | GitHub discovery | PASS | Live Gemini: five repositories inspected/compared, three selected with actual README links and stars; browser status SUCCESS. |
+| 4 | Documentation | PASS | Live Gemini plus literal worker guard: five official pages verified and genuine full documentation bundles identified. Identification-only status SUCCESS, no unnecessary download decision. |
+| 5 | Multiple-source collection | PASS | Live Gemini: five papers plus five datasets, ten verified pages; combined reports exported. |
+| 6 | Conversational mixed goal | PARTIAL | Live Gemini: three recent papers plus three datasets, six verified pages; four exact candidates await approval as requested. |
+| 7 | Five phrasings | PASS | Five real Gemini requests and live browser executions succeeded; all preserved two recent transformer-architecture papers, abstracts, report and no downloads. Automated constraint checks, not a human-reviewed evaluation dataset. |
+| 8 | No starting URL | PASS | All live tests entered only natural-language instructions; sources selected automatically without a Starting URL field. |
+| 9 | One batch approval | PASS | Earlier real user-approved external batch: three verified PDFs, one receipt. Actual Gradio synthetic batch and replay checks retained; new targets not auto-approved. |
+| 10 | Voice | PARTIAL | Existing synthetic recording/transcription/Chrome test passed. Physical-microphone check explicitly skipped by user. |
+| 11 | YOLO grounding | PARTIAL | Recorded original-detector link click passed hit-test and exact URL checks; missed Runners target retained, no broad detection improvement claimed. |
+| 12 | Failure recovery | PARTIAL | Live rendering failure reproduced/fixed/retested. Blocked-source fallback and bounded connection failures recorded; provider-invalid-response cases are controlled unit tests, not a live provider outage. |
 
 ## Actual approved external PDFs
 
@@ -94,10 +94,10 @@ The current data validators check formats, signatures/parsers, bounded archives 
 
 ## Startup
 
-The inspected working dashboard is running at:
-http://127.0.0.1:7863/?__theme=dark
+The current authenticated application is running at:
+http://127.0.0.1:7861/?__theme=dark
 
-It currently has no Gemini key: simple trained browser commands, saved collections and batch controls work; complex live Gemini interpretation needs the secure launcher.
+This process passed the live Gemini/Chrome tests after the user entered the key privately. The earlier no-key development dashboard at port 7863 is separate.
 
 From the EXISTING project folder, start the primary Gemini console:
 
@@ -115,7 +115,7 @@ Use Run instruction. Browse/inspect/rank/report steps run automatically. If file
 To revisit actual approved research, expand Resume a saved collection and load:
 595564c031034e21b2304d2ef6ac06dd
 
-Next acceptance steps: start 7861 with the intended key; run scenarios 1–7 through real Gemini and the final console; test a physical microphone; keep the missed visual target as a detector limitation rather than silently clicking a different control. Unapproved dataset/document/archive files remain pending.
+Next steps: approve only desired exact file batches in the running application; keep the missed visual target as a detector limitation. The user explicitly skipped physical-microphone testing. New unapproved dataset/PDF/archive targets remain pending; identification-only documentation bundles require no approval until a download is actually requested.
 
 
 ## Final running-app check
@@ -135,3 +135,18 @@ Evidence: artifacts/autonomy/live_gemini/2105875f77a3/results.json and screensho
 The next combined request and a dataset request hit a real UI renderer error, not a claimed successful execution. Discovery worker plans use human-readable strings in steps; the summary treated every step as a dict and crashed again while trying to render the error. The fix checks the step type and clears the failing prepared plan on the error path. Regression test covers both discovery and combined summaries. 20 targeted tests passed in 12.97 seconds (reports/autonomy/live_summary_fix.xml).
 
 The failed scenarios require a restart of the user's existing key-bearing terminal to load this code. No app process was inspected for its key, and no restart with an invented/inherited credential was performed. Live failure logs remain preserved; previous deterministic/source-component passes are not substituted for live Gemini results.
+
+
+## Successful authenticated continuation after restart
+
+The renderer fix was loaded by the user's restart. Actual latest live runs:
+- artifacts/autonomy/live_gemini/bfdac119880f/results.json — main live acceptance run.
+- artifacts/autonomy/live_gemini/0457979a4262/results.json — corrected documentation workflow.
+
+All five real Gemini phrasings returned SUCCESS, selected two papers, opened two abstracts and performed zero downloads; automatic field checks passed for topic/count/date/abstract/no-download constraints.
+
+Documentation initially returned PARTIAL_SUCCESS because Gemini assumed a PDF-only filter and download quantity the user had not supplied. The authoritative worker now checks literal identification-only intent, preserves explicitly requested formats, discovers supported formats when none are requested, and shows candidates without asking for download approval. Raw Gemini decisions remain recorded alongside a visible normalization note. A targeted regression suite passed 11 tests in 13.12 seconds; this live documentation retry returned SUCCESS with five verified pages. The worker fix loads on each new task without another key-bearing console restart.
+
+Physical microphone verification was explicitly skipped by the user. Synthetic voice success is retained as synthetic only. All prior failures and pending-file states remain in evidence; none were replaced with fabricated completions.
+
+Final continuation regression: **57 passed, 0 failures/errors, 19.37 seconds**, in reports/autonomy/live_final_regression.xml. Suites overlap; no full-suite total is inferred. The authenticated primary app at port 7861 returned HTTP 200 after these checks.

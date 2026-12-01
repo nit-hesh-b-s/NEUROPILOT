@@ -14,7 +14,7 @@ Enter the key at the hidden terminal prompt. Open [NeuroPilot](http://127.0.0.1:
 Use **Run instruction**, then approve a batch only if files are requested. No Starting URL is required.
 Complex interpretation needs a configured Gemini key; simple trained browser commands have an
 explicit fallback. See [actual Chrome outcomes and remaining blockers](docs/AUTONOMY_VERIFICATION_REPORT.md).
-Full acceptance remains partial: new live Gemini checks and physical-microphone testing are pending.
+Live Gemini/Chrome core workflows are verified. Physical microphone testing was skipped by the user; visual-grounding limitations and pending file approvals are documented.
 The preserved Streamlit fallback uses `--frontend streamlit --port 8503`.
 
 Dataset preparation and Phase 2 training tools are also retained. Training remains

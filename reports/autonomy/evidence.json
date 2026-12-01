@@ -1805,6 +1805,36 @@
       "time": "5.457",
       "timestamp": "2026-12-01T21:28:29.313825+05:30",
       "hostname": "Nithesh"
+    },
+    "live_summary_fix.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "20",
+      "time": "12.969",
+      "timestamp": "2026-12-01T21:43:16.757122+05:30",
+      "hostname": "Nithesh"
+    },
+    "live_docidentify_fix.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "11",
+      "time": "13.123",
+      "timestamp": "2026-12-01T21:47:58.855097+05:30",
+      "hostname": "Nithesh"
+    },
+    "live_final_regression.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "57",
+      "time": "19.375",
+      "timestamp": "2026-12-01T21:50:56.718414+05:30",
+      "hostname": "Nithesh"
     }
   },
   "scenarios": [
@@ -1812,73 +1842,73 @@
       "number": 1,
       "name": "Research collection",
       "status": "PARTIAL",
-      "evidence": "Browser/download component PASS: requested candidate pool 5, selected 3, verified 3 abstracts and 3 PDFs after ONE real user batch approval. Gemini interpretation not executed this turn."
+      "evidence": "Live Gemini preserved pool 5/select 3; three abstracts verified. New targets await approval; earlier separately approved three-PDF batch remains verified."
     },
     {
       "number": 2,
       "name": "Dataset collection",
       "status": "PARTIAL",
-      "evidence": "3 real sentiment datasets, 3 verified pages, one exact file prepared. New destination has no approval; no new CSV downloaded."
+      "evidence": "Live Gemini: three datasets and three verified pages, one exact file awaiting approval. No unapproved dataset download."
     },
     {
       "number": 3,
       "name": "GitHub discovery",
-      "status": "PARTIAL",
-      "evidence": "Browser component PASS: pool of 5 inspected/compared, 3 selected with real README links and stars. Gemini interpretation pending."
+      "status": "PASS",
+      "evidence": "Live Gemini: five repositories inspected/compared, three selected with actual README links and stars; browser status SUCCESS."
     },
     {
       "number": 4,
       "name": "Documentation",
-      "status": "PARTIAL",
-      "evidence": "Browser component PASS: 3 official asyncio pages verified; real full documentation ZIP located via observed download-index link. No topic-specific standalone PDF claimed; no download approved."
+      "status": "PASS",
+      "evidence": "Live Gemini plus literal worker guard: five official pages verified and genuine full documentation bundles identified. Identification-only status SUCCESS, no unnecessary download decision."
     },
     {
       "number": 5,
       "name": "Multiple-source collection",
-      "status": "PARTIAL",
-      "evidence": "Browser component PASS: 3 real arXiv papers plus 3 real public datasets; 6 pages verified and combined CSV/JSON exported. Gemini interpretation pending."
+      "status": "PASS",
+      "evidence": "Live Gemini: five papers plus five datasets, ten verified pages; combined reports exported."
     },
     {
       "number": 6,
       "name": "Conversational mixed goal",
       "status": "PARTIAL",
-      "evidence": "Backend retry PASS: RNN synonym matching returns 3 papers plus 3 datasets; 6 pages verified and 4 exact download candidates remain pending. No live conversational Gemini request."
+      "evidence": "Live Gemini: three recent papers plus three datasets, six verified pages; four exact candidates await approval as requested."
     },
     {
       "number": 7,
       "name": "Five phrasings",
-      "status": "PARTIAL",
-      "evidence": "5 actual deterministic parser variants executed against live arXiv with 2 verified abstract pages each. This is not Gemini phrasing evaluation."
+      "status": "PASS",
+      "evidence": "Five real Gemini requests and live browser executions succeeded; all preserved two recent transformer-architecture papers, abstracts, report and no downloads. Automated constraint checks, not a human-reviewed evaluation dataset."
     },
     {
       "number": 8,
       "name": "No starting URL",
       "status": "PASS",
-      "evidence": "No Starting URL control. Automatic adapters selected from validated source=auto goals; ordinary UI command automatically opened Wikipedia. Live Gemini path still requires key."
+      "evidence": "All live tests entered only natural-language instructions; sources selected automatically without a Starting URL field."
     },
     {
       "number": 9,
       "name": "One batch approval",
       "status": "PASS",
-      "evidence": "User chat approved 3 exact external PDF targets once; 3 verified, one receipt. Actual Gradio synthetic fixture batch also verified 3 files with one click; replay test prevents repeat downloads."
+      "evidence": "Earlier real user-approved external batch: three verified PDFs, one receipt. Actual Gradio synthetic batch and replay checks retained; new targets not auto-approved."
     },
     {
       "number": 10,
       "name": "Voice",
       "status": "PARTIAL",
-      "evidence": "Synthetic WAV -> local transcript Open Wikipedia. -> one Run instruction -> actual Chrome navigation -> successful follow-up scroll. Physical microphone not tested."
+      "evidence": "Existing synthetic recording/transcription/Chrome test passed. Physical-microphone check explicitly skipped by user."
     },
     {
       "number": 11,
       "name": "YOLO grounding",
       "status": "PARTIAL",
-      "evidence": "Original model produced 61 detections on live official documentation; one link click passed visual point/DOM target and exact URL checks. Runners target was not grounded and was refused; no detector retraining or broad accuracy claim."
+      "evidence": "Recorded original-detector link click passed hit-test and exact URL checks; missed Runners target retained, no broad detection improvement claimed."
     },
     {
       "number": 12,
       "name": "Failure recovery",
       "status": "PARTIAL",
-      "evidence": "Actual Bing failure fell back to GitHub with disclosure; unavailable localhost navigation stopped after 2 retries. Actual fixture corrupt/missing PDF and insufficient results tested. Invalid Gemini/HTTP error tests are controlled unit inputs, not a live provider outage."
+      "evidence": "Live rendering failure reproduced/fixed/retested. Blocked-source fallback and bounded connection failures recorded; provider-invalid-response cases are controlled unit tests, not a live provider outage."
     }
   ],
   "final_running_dashboard": {
@@ -2014,6 +2044,1059 @@
     "failure": "Discovery plans have string descriptions in steps; summary incorrectly called .get on those strings. Error rendering retried the same invalid plan.",
     "fix": "Only inspect dict action steps; render errors without reusing the failing prepared plan.",
     "tests": "reports/autonomy/live_summary_fix.xml",
-    "status": "20 targeted tests passed; key-bearing server restart/live retest pending"
-  }
+    "status": "20 targeted tests passed; restarted authenticated console; failed live scenarios now pass browsing."
+  },
+  "live_gemini_latest": {
+    "research": {
+      "case": "research",
+      "instruction": "Find five recent research papers about CNN-based medical image classification, select the three most relevant, open their abstracts, and download their PDFs after approval.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "AWAITING_APPROVAL",
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 3,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2c87f5ab8b144623b88f7d1d735a0f9c\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find five recent research papers about CNN-based medical image classification, select the three most relevant, open their abstracts, and download their PDFs after approval.",
+        "decision": {
+          "task": "research",
+          "topic": "CNN-based medical image classification",
+          "count": 5,
+          "source": "arxiv",
+          "formats": [
+            "pdf"
+          ],
+          "download": true,
+          "file_count": 3,
+          "open_abstracts": true,
+          "report": false,
+          "readme": false,
+          "compare_files": false,
+          "public_only": false,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 3
+        },
+        "elapsed_seconds": 1.3568039999809116,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "CNN-based medical image classification",
+            "requested_count": 3,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": true,
+            "generate_report": false
+          },
+          "candidate_count": 5
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "combined": {
+      "case": "combined",
+      "instruction": "Find research papers and public datasets related to image classification from appropriate websites, select the most relevant results, and generate a combined report.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 10,
+        "selected": 10,
+        "verified_results": 10,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\73eb5de6038e429ab3e462aa7924456f\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find research papers and public datasets related to image classification from appropriate websites, select the most relevant results, and generate a combined report.",
+        "decision": {
+          "task": "combined",
+          "topic": "image classification",
+          "count": 5,
+          "source": "auto",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": false,
+          "report": true,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "none",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "Finding research papers and datasets for image classification.",
+          "selection_count": 5,
+          "subtasks": [
+            {
+              "task": "research",
+              "topic": "image classification",
+              "count": 5,
+              "source": "auto",
+              "formats": [],
+              "download": false,
+              "file_count": 0,
+              "open_abstracts": true,
+              "report": false,
+              "readme": false,
+              "compare_files": false,
+              "public_only": true,
+              "date_type": "none",
+              "date_value": "",
+              "recent_months": 12,
+              "unsupported_constraints": [],
+              "message": "Search research papers for image classification",
+              "selection_count": 5
+            },
+            {
+              "task": "dataset",
+              "topic": "image classification",
+              "count": 5,
+              "source": "auto",
+              "formats": [],
+              "download": false,
+              "file_count": 0,
+              "open_abstracts": false,
+              "report": false,
+              "readme": false,
+              "compare_files": false,
+              "public_only": true,
+              "date_type": "none",
+              "date_value": "",
+              "recent_months": 12,
+              "unsupported_constraints": [],
+              "message": "Search datasets for image classification",
+              "selection_count": 5
+            }
+          ]
+        },
+        "elapsed_seconds": 2.1373004999477416,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "image classification",
+            "requested_count": 5,
+            "source": "arxiv",
+            "date_constraint": null,
+            "date_range": {
+              "start": null,
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": false,
+            "generate_report": false
+          },
+          "candidate_count": 5
+        },
+        {
+          "kind": "discovery",
+          "source_url": "https://huggingface.co/datasets",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 5 public datasets about image classification",
+            "query": "image classification",
+            "starting_url": "https://huggingface.co/datasets",
+            "provider": "huggingface",
+            "resource_kind": "dataset",
+            "result_limit": 5,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": false,
+            "find_files": true,
+            "extensions": [
+              ".csv",
+              ".tsv",
+              ".json",
+              ".jsonl",
+              ".parquet",
+              ".zip",
+              ".gz"
+            ],
+            "public_only": true,
+            "include_readme": false,
+            "compare_files": false,
+            "file_limit": null,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "candidate_count": 5
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "dataset": {
+      "case": "dataset",
+      "instruction": "Find three public sentiment analysis datasets, compare their file formats and sizes, and download one suitable dataset after approval.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "AWAITING_APPROVAL",
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 1,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\650058ce354d4fc6b722fd541fb008ce\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find three public sentiment analysis datasets, compare their file formats and sizes, and download one suitable dataset after approval.",
+        "decision": {
+          "task": "dataset",
+          "topic": "sentiment analysis",
+          "count": 3,
+          "source": "auto",
+          "formats": [],
+          "download": true,
+          "file_count": 1,
+          "open_abstracts": false,
+          "report": false,
+          "readme": false,
+          "compare_files": true,
+          "public_only": true,
+          "date_type": "none",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 3
+        },
+        "elapsed_seconds": 1.70706320006866,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "discovery",
+          "source_url": "https://huggingface.co/datasets",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 3 public datasets about sentiment analysis, compare their file formats and sizes, prepare 1 files for download approval",
+            "query": "sentiment analysis",
+            "starting_url": "https://huggingface.co/datasets",
+            "provider": "huggingface",
+            "resource_kind": "dataset",
+            "result_limit": 3,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": true,
+            "find_files": true,
+            "extensions": [
+              ".csv",
+              ".tsv",
+              ".json",
+              ".jsonl",
+              ".parquet",
+              ".zip",
+              ".gz"
+            ],
+            "public_only": true,
+            "include_readme": false,
+            "compare_files": true,
+            "file_limit": 1,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "candidate_count": 3
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "github": {
+      "case": "github",
+      "instruction": "Search GitHub for five Python browser automation projects, compare their descriptions and popularity, and give me the best three with documentation links.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 3,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\21e57a5a1de3478699054ca868cc2f67\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Search GitHub for five Python browser automation projects, compare their descriptions and popularity, and give me the best three with documentation links.",
+        "decision": {
+          "task": "repository",
+          "topic": "Python browser automation",
+          "count": 5,
+          "source": "github",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": false,
+          "report": false,
+          "readme": true,
+          "compare_files": true,
+          "public_only": true,
+          "date_type": "none",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 3
+        },
+        "elapsed_seconds": 1.7034886999754235,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "discovery",
+          "source_url": "https://github.com",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 3 public repositories about Python browser automation, list their README links, compare their descriptions and popularity",
+            "query": "Python browser automation",
+            "starting_url": "https://github.com",
+            "provider": "github",
+            "resource_kind": "project",
+            "result_limit": 3,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": false,
+            "find_files": true,
+            "extensions": [
+              ".zip",
+              ".md",
+              ".txt",
+              ".json"
+            ],
+            "public_only": true,
+            "include_readme": true,
+            "compare_files": true,
+            "file_limit": null,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "candidate_count": 5
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "documentation": {
+      "case": "documentation",
+      "instruction": "Find official Python asyncio documentation, open the relevant pages, and identify downloadable documentation files.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 5,
+        "selected": 5,
+        "verified_results": 5,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\b2fc4f6f3dea4e6384e06ba74d6137ca\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find official Python asyncio documentation, open the relevant pages, and identify downloadable documentation files.",
+        "decision": {
+          "task": "document",
+          "topic": "Python asyncio documentation",
+          "count": 5,
+          "source": "python_docs",
+          "formats": [
+            "pdf"
+          ],
+          "download": true,
+          "file_count": 5,
+          "open_abstracts": false,
+          "report": false,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "none",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": ""
+        },
+        "elapsed_seconds": 1.767997800023295,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "discovery",
+          "source_url": "https://docs.python.org/3/",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 5 public documents about asyncio, identify available files",
+            "query": "asyncio",
+            "starting_url": "https://docs.python.org/3/",
+            "provider": "website",
+            "resource_kind": "document",
+            "result_limit": 5,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": false,
+            "find_files": true,
+            "extensions": [
+              ".pdf",
+              ".doc",
+              ".docx",
+              ".txt",
+              ".md",
+              ".rtf",
+              ".odt",
+              ".xlsx",
+              ".xls",
+              ".pptx",
+              ".zip"
+            ],
+            "public_only": true,
+            "include_readme": false,
+            "compare_files": false,
+            "file_limit": null,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "candidate_count": 5
+        }
+      ],
+      "warnings": [
+        "Identification-only request: show genuine file candidates without requesting download approval. Unspecified formats use supported source listings; the raw Gemini decision is preserved."
+      ],
+      "error": null
+    },
+    "conversational": {
+      "case": "conversational",
+      "instruction": "I am working on a project involving recurrent neural networks. Find a few recent papers and useful datasets, prioritize reliable sources, and prepare the available documents for download.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "AWAITING_APPROVAL",
+      "status": "AWAITING_APPROVAL",
+      "summary": {
+        "requested": 6,
+        "selected": 6,
+        "verified_results": 6,
+        "downloaded_verified": 0,
+        "pending": 4,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\3f8f1f6bacc24c48b7b51a3f770c6dee\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "I am working on a project involving recurrent neural networks. Find a few recent papers and useful datasets, prioritize reliable sources, and prepare the available documents for download.",
+        "decision": {
+          "task": "combined",
+          "topic": "recurrent neural networks",
+          "count": 3,
+          "source": "auto",
+          "formats": [],
+          "download": true,
+          "file_count": 0,
+          "open_abstracts": false,
+          "report": false,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 3,
+          "subtasks": [
+            {
+              "task": "research",
+              "topic": "recurrent neural networks",
+              "count": 3,
+              "source": "arxiv",
+              "formats": [],
+              "download": true,
+              "file_count": 0,
+              "open_abstracts": true,
+              "report": false,
+              "readme": false,
+              "compare_files": false,
+              "public_only": true,
+              "date_type": "recent",
+              "date_value": "",
+              "recent_months": 12,
+              "unsupported_constraints": [],
+              "message": "",
+              "selection_count": 3
+            },
+            {
+              "task": "dataset",
+              "topic": "recurrent neural networks",
+              "count": 3,
+              "source": "huggingface",
+              "formats": [],
+              "download": true,
+              "file_count": 0,
+              "open_abstracts": false,
+              "report": false,
+              "readme": false,
+              "compare_files": false,
+              "public_only": true,
+              "date_type": "none",
+              "date_value": "",
+              "recent_months": 12,
+              "unsupported_constraints": [],
+              "message": "",
+              "selection_count": 3
+            }
+          ]
+        },
+        "elapsed_seconds": 1.8987105999840423,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "recurrent neural networks",
+            "requested_count": 3,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": true,
+            "generate_report": false
+          },
+          "candidate_count": 3
+        },
+        {
+          "kind": "discovery",
+          "source_url": "https://huggingface.co/datasets",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 3 public datasets about recurrent neural networks, prepare 3 files for download approval",
+            "query": "recurrent neural networks",
+            "starting_url": "https://huggingface.co/datasets",
+            "provider": "huggingface",
+            "resource_kind": "dataset",
+            "result_limit": 3,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": true,
+            "find_files": true,
+            "extensions": [
+              ".csv",
+              ".tsv",
+              ".json",
+              ".jsonl",
+              ".parquet",
+              ".zip",
+              ".gz"
+            ],
+            "public_only": true,
+            "include_readme": false,
+            "compare_files": false,
+            "file_limit": 3,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "candidate_count": 3
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "phrasing1": {
+      "case": "phrasing1",
+      "instruction": "Find two recent papers about transformer architectures, open their abstracts, and generate a report without downloading files.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\af51afd8960043599f8b2b1325057a42\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find two recent papers about transformer architectures, open their abstracts, and generate a report without downloading files.",
+        "decision": {
+          "task": "research",
+          "topic": "transformer architectures",
+          "count": 2,
+          "source": "arxiv",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": true,
+          "report": true,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 2
+        },
+        "elapsed_seconds": 1.7683517000405118,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "transformer architectures",
+            "requested_count": 2,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": false,
+            "generate_report": true
+          },
+          "candidate_count": 2
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "phrasing2": {
+      "case": "phrasing2",
+      "instruction": "Could you collect 2 recent research papers on transformer architectures, open the abstract pages, and give me a report? Do not download any files.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\4e71c12bbdae4695b7503729d107895f\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Could you collect 2 recent research papers on transformer architectures, open the abstract pages, and give me a report? Do not download any files.",
+        "decision": {
+          "task": "research",
+          "topic": "transformer architectures",
+          "count": 2,
+          "source": "arxiv",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": true,
+          "report": true,
+          "readme": false,
+          "compare_files": false,
+          "public_only": false,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 2
+        },
+        "elapsed_seconds": 1.7519289000192657,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "transformer architectures",
+            "requested_count": 2,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": false,
+            "generate_report": true
+          },
+          "candidate_count": 2
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "phrasing3": {
+      "case": "phrasing3",
+      "instruction": "I need two recent transformer architecture research papers. Please find them, open their abstracts, and create a report; no downloads.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\c34e793801564b38abcd076e76c9c98d\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "I need two recent transformer architecture research papers. Please find them, open their abstracts, and create a report; no downloads.",
+        "decision": {
+          "task": "research",
+          "topic": "transformer architecture",
+          "count": 2,
+          "source": "arxiv",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": true,
+          "report": true,
+          "readme": false,
+          "compare_files": false,
+          "public_only": false,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 2
+        },
+        "elapsed_seconds": 1.4631128000328317,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "transformer architecture",
+            "requested_count": 2,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": false,
+            "generate_report": true
+          },
+          "candidate_count": 2
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "phrasing4": {
+      "case": "phrasing4",
+      "instruction": "Please search for two papers about transformer architectures published recently, open their abstract pages, and report the results without downloading PDFs.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\81cacb5dd06d48ffa683d1d801f68dcf\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Please search for two papers about transformer architectures published recently, open their abstract pages, and report the results without downloading PDFs.",
+        "decision": {
+          "task": "research",
+          "topic": "transformer architectures",
+          "count": 2,
+          "source": "arxiv",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": true,
+          "report": true,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 2
+        },
+        "elapsed_seconds": 1.7628716999897733,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "transformer architectures",
+            "requested_count": 2,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": false,
+            "generate_report": true
+          },
+          "candidate_count": 2
+        }
+      ],
+      "warnings": [],
+      "error": null
+    },
+    "phrasing5": {
+      "case": "phrasing5",
+      "instruction": "Collect a pair of recent research papers on transformer architectures, visit their abstracts, and provide a report only. Do not download anything.",
+      "external_downloads_approved": false,
+      "browser": "158.0.8127.37",
+      "ui_status": "SUCCESS",
+      "status": "SUCCESS",
+      "summary": {
+        "requested": 2,
+        "selected": 2,
+        "verified_results": 2,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2e3d92c4cf58487ca716c65dfb7f1911\\state.json",
+      "interpretation": {
+        "provider": "Google Gemini API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Collect a pair of recent research papers on transformer architectures, visit their abstracts, and provide a report only. Do not download anything.",
+        "decision": {
+          "task": "research",
+          "topic": "transformer architectures",
+          "count": 2,
+          "source": "arxiv",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": true,
+          "report": true,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 2
+        },
+        "elapsed_seconds": 1.852466500014998,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "transformer architectures",
+            "requested_count": 2,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "anchored_today": "2026-12-01"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": true,
+            "download_pdfs": false,
+            "generate_report": true
+          },
+          "candidate_count": 2
+        }
+      ],
+      "warnings": [],
+      "error": null
+    }
+  },
+  "five_live_phrasing_constraints": [
+    {
+      "case": "phrasing1",
+      "status": "SUCCESS",
+      "topic": "transformer architectures",
+      "count": 2,
+      "constraints_pass": true
+    },
+    {
+      "case": "phrasing2",
+      "status": "SUCCESS",
+      "topic": "transformer architectures",
+      "count": 2,
+      "constraints_pass": true
+    },
+    {
+      "case": "phrasing3",
+      "status": "SUCCESS",
+      "topic": "transformer architecture",
+      "count": 2,
+      "constraints_pass": true
+    },
+    {
+      "case": "phrasing4",
+      "status": "SUCCESS",
+      "topic": "transformer architectures",
+      "count": 2,
+      "constraints_pass": true
+    },
+    {
+      "case": "phrasing5",
+      "status": "SUCCESS",
+      "topic": "transformer architectures",
+      "count": 2,
+      "constraints_pass": true
+    }
+  ],
+  "physical_microphone": "Skipped at explicit user request; no physical-microphone success claimed."
 }
