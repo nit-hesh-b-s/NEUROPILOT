@@ -112,7 +112,7 @@ class ArxivSource:
 
     def search(self,goal):
         query=search_query(goal)
-        url=self.endpoint+'?'+urlencode({'search_query':query,'start':0,'max_results':30,
+        url=self.endpoint+'?'+urlencode({'search_query':query,'start':0,'max_results':min(100,max(30,goal['requested_count']*5)),
             'sortBy':'submittedDate' if goal['sort_order']=='newest' else 'relevance','sortOrder':'descending'})
         self.cache.mkdir(parents=True,exist_ok=True)
         target=self.cache/(hashlib.sha256(url.encode()).hexdigest()+'.json')

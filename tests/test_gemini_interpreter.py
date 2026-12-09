@@ -38,7 +38,7 @@ def test_transport_header_schema_and_separate_provenance(monkeypatch):
         assert kw['timeout']==30
         return io.BytesIO(json.dumps(response(decision())).encode())
     result=g.interpret('Find two papers',opener=open_request)
-    assert result['provider']=='Google Gemini API' and result['model_version']=='gemini-unit'
+    assert result['provider']=='External LLM API' and result['model_version']=='gemini-unit'
     assert result['download_approval_granted'] is False and result['fine_tuned_by_neuropilot'] is False
     assert 'unit-fixture-secret' not in json.dumps(result)
     assert 'unit-fixture-secret' not in seen[0].full_url
@@ -92,7 +92,7 @@ def test_discovery_fields_roundtrip_through_existing_planner(kind,source,formats
     {'task':'clarify','message':'Which topic?'},
     {'unsupported_constraints':['compare download counts']},
     {'topic':'cats, download all files'},
-    {'count':6},
+    {'count':21},
     {'source':'github'},
     {'task':'dataset','date_type':'recent','open_abstracts':False},
     {'formats':['csv']},
@@ -116,7 +116,7 @@ def test_ui_missing_key_clears_stale_preview(monkeypatch):
     next(t for t in app.text_area if t.label=='Instruction').set_value('Find two datasets about sentiment').run()
     next(b for b in app.button if b.label=='Preview prediction and plan').click().run()
     assert app.session_state['discovery_prepared']
-    next(s for s in app.selectbox if s.label=='Instruction interpreter').set_value('Gemini API').run()
+    next(s for s in app.selectbox if s.label=='Instruction interpreter').set_value('LLM API').run()
     assert next(b for b in app.button if b.label=='Run search and collect').disabled
     next(b for b in app.button if b.label=='Preview prediction and plan').click().run()
     assert not app.exception
@@ -134,7 +134,7 @@ def test_ui_gemini_mock_previews_and_stale_guards(monkeypatch,kind):
         return value
     monkeypatch.setattr(g,'interpret',fake)
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'src/neuropilot/agent/app.py'),default_timeout=30).run()
-    next(s for s in app.selectbox if s.label=='Instruction interpreter').set_value('Gemini API').run()
+    next(s for s in app.selectbox if s.label=='Instruction interpreter').set_value('LLM API').run()
     command='Download the PDF.' if kind=='existing' else 'I need some transformer resources, please help me collect two.'
     next(t for t in app.text_area if t.label=='Instruction').set_value(command).run()
     next(b for b in app.button if b.label=='Preview prediction and plan').click().run()

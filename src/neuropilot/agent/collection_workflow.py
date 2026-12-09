@@ -30,7 +30,7 @@ def child_state(child):
     return research.load_state(child['state_path']) if child['kind']=='research' else discovery.load(child['state_path'])
 
 def refresh(state):
-    results=[];files=[];warnings=list(state.get('normalization_notes',[]));shots=[];navigation=[];requested=0;verified=0;statuses=[]
+    results=[];files=[];comparisons=[];warnings=list(state.get('normalization_notes',[]));shots=[];navigation=[];requested=0;verified=0;statuses=[]
     for child in state['children']:
         c=child_state(child);statuses.append(c['status'])
         if c.get('final_url'):
@@ -38,6 +38,10 @@ def refresh(state):
         if c.get('error'):warnings.append(c['error'])
         warnings.extend(c.get('warnings',[]))
         if c.get('shortfall'):warnings.append(c['shortfall'])
+        if c.get('conditional_explanation'):warnings.append(c['conditional_explanation'])
+        if c.get('ordering_explanation'):warnings.append(c['ordering_explanation'])
+        selected_titles={r.get('title') for r in c.get('results',[])}
+        comparisons.extend({**row,'kind':child['kind'],'selected':row.get('title') in selected_titles} for row in c.get('comparison',[]))
         requested+=c.get('goal',{}).get('requested_count',c.get('goal',{}).get('result_limit',0))
         for row in c.get('papers',c.get('results',[])):
             results.append({**row,'kind':child['kind'],'source':row.get('source',c.get('source',''))})
@@ -71,10 +75,10 @@ def refresh(state):
     done=sum(f['download_status']=='verified' for f in files)
     if state.get('running'):status='RUNNING'
     elif pending:status='AWAITING_APPROVAL'
-    elif not results:status='FAILED'
+    elif not results:status='FAILED' if not statuses or all(s=='FAILED' for s in statuses) else 'PARTIAL_SUCCESS'
     elif any(s not in ['SUCCESS'] for s in statuses):status='PARTIAL_SUCCESS'
     else:status='SUCCESS'
-    state.update(results=results,files=files,warnings=list(dict.fromkeys(warnings)),screenshots=shots,status=status,navigation_history=navigation,
+    state.update(results=results,files=files,comparisons=comparisons,warnings=list(dict.fromkeys(warnings)),screenshots=shots,status=status,navigation_history=navigation,
         summary={'requested':requested,'selected':len(results),'verified_results':verified,'downloaded_verified':done,
                  'pending':pending,'failed_files':sum(f['download_status']=='failed' for f in files)})
     return state
@@ -82,21 +86,34 @@ def refresh(state):
 def save(state):
     folder=Path(state['state_path']).parent
     state['reports']={'csv':str(folder/'results.csv'),'files_csv':str(folder/'files.csv'),'json':str(folder/'state.json')}
+    if state.get('comparisons'):state['reports']['comparison_csv']=str(folder/'comparison.csv')
     write_json(folder/'state.json',state)
     rows=[{**r,'url':r.get('abstract_url',r.get('url')),'date':r.get('published_date'),'authors':'; '.join(r.get('authors',[]))} for r in state.get('results',[])]
-    for name,data,fields in [('results',rows,['title','source','kind','url','date','authors','relevance_score','stars','readme_url','download_status','file_path']),
-                             ('files',state.get('files',[]),['result_index','result_title','result_url','title','url','extension','source_page','destination','approval_status','download_status','file_path','error'])]:
+    for name,data,fields in [('results',rows,['title','source','kind','url','pdf_url','date','authors','relevance_score','stars','readme_url','download_status','file_path']),
+                             ('files',state.get('files',[]),['result_index','result_title','result_url','title','url','extension','source_page','destination','approval_status','download_status','file_path','error']),
+                             ('comparison',state.get('comparisons',[]),['title','kind','selected','description','formats','source_reported_bytes','listed_file_count','listed_file_bytes','complete_file_listing','github_stars','relevance_score'])]:
         with (folder/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
             writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(data)
     return state
 
 def start(prepared,nlu,channel='chrome',headless=True,on_event=None,fixture=False):
     tasks=prepared.get('children') if prepared['kind']=='combined' else [prepared]
-    notes=[]
+    notes=['Supported constraint validated against the executor: '+c for t in (tasks or []) if isinstance(t,dict) for c in t.get('validated_constraints',[])]
+    notes.extend(t['normalization_note'] for t in (tasks or []) if t.get('normalization_note'))
+    notes.extend('Supported aggregate constraint validated: '+c for c in prepared.get('validated_constraints',[]) if prepared['kind']=='combined')
+    if any(t.get('goal',{}).get('compare_files') and t.get('goal',{}).get('resource_kind')=='dataset' for t in (tasks or [])):
+        notes.append('Dataset suitability is ranked using topic and reported metadata; no measured classifier accuracy or independent scientific-quality review is claimed.')
     if prepared['kind']=='discovery':
         effective,note=normalize_document_identification(prepared)
         tasks=[effective]
         if note:notes.append(note)
+    elif prepared['kind']=='combined':
+        effective=[]
+        for task in tasks:
+            normalized,note=normalize_document_identification(task) if task['kind']=='discovery' else (task,None)
+            effective.append(normalized)
+            if note:notes.append(note)
+        tasks=effective
     if not tasks or not 1<=len(tasks)<=4:raise ValueError('Invalid collection task count')
     if any(t['kind'] not in ['research','discovery'] for t in tasks):raise ValueError('Unsupported collection worker')
     ident=uuid.uuid4().hex;folder=RUNS/ident;folder.mkdir(parents=True,exist_ok=False)
@@ -112,7 +129,7 @@ def start(prepared,nlu,channel='chrome',headless=True,on_event=None,fixture=Fals
             event(state,row['event'],on_event,workflow=index+1,detail={k:v for k,v in row.items() if k!='event'})
         try:
             if task['kind']=='research':
-                result=research.start_collection(task['plan'],nlu,fixture=fixture,channel=channel,headless=headless,on_event=progress,candidate_count=task.get('candidate_count'))
+                result=research.start_collection(task['plan'],nlu,fixture=fixture,channel=channel,headless=headless,on_event=progress,candidate_count=task.get('candidate_count'),condition=task.get('condition'))
             else:
                 result=discovery.start(task['goal'],nlu,channel=channel,headless=headless,on_event=progress,candidate_count=task.get('candidate_count'))
             state['children'].append({'id':str(index),'kind':task['kind'],'state_path':result['state_path']})
@@ -132,7 +149,8 @@ def normalize_document_identification(task):
     """
     info=task.get('interpretation',{});d=info.get('decision',{})
     original=info.get('original_instruction','')
-    if d.get('task')!='document' or not re.search(r'\b(?:identify|locate|list)\b.*\bfiles?\b',original,re.I):return task,None
+    identification=r'\b(?:identify|locate|list|return|show|provide)\b.*\b(?:files?|(?:offered\s+)?downloadable\s+documentation|documentation\s+bundles?)\b'
+    if d.get('task')!='document' or not re.search(identification,original,re.I):return task,None
     if re.search(r'\b(?:download|save|prepare)\b',original,re.I):return task,None
     explicit=re.search(r'\b(?:pdf|doc|docx|txt|csv|json|zip|parquet|xlsx|pptx|rtf|odt|word|spreadsheet|archive)\b',original,re.I)
     from .gemini_interpreter import compile_decision
@@ -143,7 +161,7 @@ def normalize_document_identification(task):
     command=goal['original_instruction']+', identify available files'
     goal=parse_discovery(command,goal['starting_url'],goal['result_limit'],goal['inspect_pages'],goal['max_mib'],goal['allow_fallback'])
     compiled.update(goal=goal,plan=discovery.make_plan(goal))
-    return compiled,'Identification-only request: show genuine file candidates without requesting download approval. Unspecified formats use supported source listings; the raw Gemini decision is preserved.'
+    return compiled,'Identification-only request: show genuine file candidates without requesting download approval. Unspecified formats use supported source listings; the raw LLM decision is preserved.'
 
 def pending_targets(state):
     """The displayed full snapshot, never model-supplied URLs or destinations."""

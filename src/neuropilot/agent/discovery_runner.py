@@ -49,7 +49,7 @@ def save(state):
     folder=Path(state['state_path']).parent
     state['reports']={'results_csv':str(folder/'results.csv'),'files_csv':str(folder/'files.csv'),'json':str(folder/'state.json')}
     write_json(folder/'state.json',state)
-    write_csv(folder/'results.csv',state.get('results',[]),['title','url','source','resource_type','snippet','relevance_score','term_coverage','license','readme_url','stars','file_formats','source_reported_bytes'])
+    write_csv(folder/'results.csv',state.get('results',[]),['title','url','source','resource_type','snippet','relevance_score','term_coverage','license','readme_url','stars','file_formats','source_reported_bytes','section_headings'])
     write_csv(folder/'files.csv',state.get('files',[]),['result_index','result_title','result_url','title','url','source_page','extension','destination','approval_status','download_status','file_path','error'])
     return state
 
@@ -72,7 +72,7 @@ def refresh(state,finished=False):
         missing_metadata=state['goal'].get('include_readme') and any(r.get('readme_status')!='found' or r.get('documentation_scan_status')!='completed' for r in state['results'])
         unvisited=any(r.get('inspection',{}).get('status') not in ['verified_html','direct_file'] for r in state['results'])
         status='PARTIAL_SUCCESS' if missing_metadata or unvisited or candidate_shortfall or state['goal']['count_explicit'] and len(state['results'])<target else 'SUCCESS'
-    elif verified>=(state['goal'].get('file_limit') or target):status='PARTIAL_SUCCESS' if candidate_shortfall else 'SUCCESS'
+    elif verified>=(state['goal'].get('file_limit') or len(state['files'])) and verified>0:status='PARTIAL_SUCCESS' if candidate_shortfall else 'SUCCESS'
     elif available and not finished:status='AWAITING_APPROVAL'
     else:status='PARTIAL_SUCCESS' if verified or state['results'] else 'FAILED'
     state['status']=status
@@ -137,7 +137,7 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                 for provider in dict.fromkeys(provider_queue(goal)):
                     emit(state,'discovery_search',on_event,provider=provider)
                     try:
-                        result=api_search(provider,goal) if provider in ['kaggle','github','huggingface'] else browser_search(page,goal,provider,agent,trace)
+                        result=api_search(provider,{**goal,'result_limit':candidate_count}) if provider in ['kaggle','github','huggingface'] else browser_search(page,goal,provider,agent,trace)
                         found=ranked(result['rows'],goal)
                         state['attempts'].append({'provider':provider,'status':'success' if found else 'no_qualifying_results',
                             'retrieved':result['retrieved'],'request_url':result['request_url'],'search_submitted':result.get('search_submitted')})
@@ -176,6 +176,8 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                     budget=max(goal['result_limit'],min(goal['inspect_pages'],goal['result_limit']+3)) if goal.get('file_limit') else goal['inspect_pages']
                     if goal.get('include_readme') or goal.get('compare_files'):budget=min(budget,goal['result_limit'])
                     if explicit_candidates:budget=max(candidate_count,budget)
+                    required_formats=goal['resource_kind']=='dataset' and goal['find_files'] and set(goal['extensions'])!={'.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz'}
+                    if required_formats:budget=min(20,max(budget,candidate_count*2))
                     candidates=best[:budget]
                     discovered=[]
                     for index,row in enumerate(candidates,1):
@@ -196,11 +198,26 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                             emit(state,'generated_open_command',on_event,command='Open '+row['url'],raw_bilstm=nlu.predict('Open '+row['url']))
                             inspected=inspect_page(page,row,goal,agent,trace,index)
                             state['pages_inspected']+=1;row['inspection']=inspected
+                            row['section_headings']=inspected.get('section_headings',[])
+                            if goal['resource_kind']=='document' and row['section_headings']:row['snippet']='Sections: '+'; '.join(row['section_headings'][:12])
                             if goal['find_files']:
                                 for f in inspected['files']:
                                     if f['extension'] in goal['extensions']:discovered.append({**f,'source':row['source'],'relevance_score':row['relevance_score'],'result_url':row['url']})
                         except Exception as exc:row['inspection']={'status':'failed','error':str(exc)}
                         save(state)
+                        if required_formats:
+                            eligible_so_far=[r for r in candidates[:index] if any(f.get('extension') in goal['extensions'] for f in r.get('supported_files',[])+r.get('inspection',{}).get('files',[]))]
+                            if len(eligible_so_far)>=candidate_count:
+                                candidates=candidates[:index]
+                                break
+                    format_filter=goal['resource_kind']=='dataset' and goal['find_files'] and set(goal['extensions'])!={'.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz'}
+                    if format_filter:
+                        eligible=[row for row in candidates if any(f.get('extension') in goal['extensions'] for f in row.get('supported_files',[])+row.get('inspection',{}).get('files',[]))]
+                        state['format_exclusions']=[{'url':row['url'],'reason':'Required file format could not be verified in the inspected source listing'} for row in candidates if row not in eligible]
+                        state['candidates_before_format_filter']=state.get('candidates',[])
+                        state['candidates']=eligible
+                        state['results']=eligible[:goal['result_limit']]
+                        emit(state,'dataset_formats_filtered',on_event,eligible=len(eligible),excluded=len(state['format_exclusions']))
                     discovered=bind_selected_files(discovered,state['results'])
                     if goal.get('file_limit'):
                         within=[f for f in discovered if f.get('size_bytes') is None or int(f['size_bytes'])<=goal['max_mib']*1024**2]
@@ -227,7 +244,7 @@ def start(goal,nlu,channel='chrome',headless=True,mode='hybrid',forced=False,on_
                             'listed_file_count':r.get('listed_file_count'),'listed_file_bytes':r.get('listed_file_bytes'),
                             'formats':', '.join(r.get('file_formats',[])),'complete_file_listing':r.get('file_listing_complete',False),
                             'description':r.get('snippet',''),'github_stars':r.get('stars'),'relevance_score':r.get('relevance_score')}
-                            for r in candidates]
+                            for r in candidates if not format_filter or r in eligible]
                     if goal['download_requested'] and not state['files']:
                         state['warnings'].append('Matching results were found, but no permitted downloadable files could be verified from the inspected pages/source listings. No substitute file was invented.')
                 state['final_url']=page.url

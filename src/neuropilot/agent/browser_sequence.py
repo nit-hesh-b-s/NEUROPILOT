@@ -3,13 +3,22 @@ import re,uuid
 
 def browser_sequence(command,current_url):
     text=re.sub(r'^\s*(?:(?:can|could|would) you\s+)?(?:please\s+)?','',command,flags=re.I).strip()
+    section=re.fullmatch(r'open (https?://[^\s,<>"\']+),?\s+(?:then\s+)?navigate to the section about ([A-Za-z0-9 _-]{1,100}) and return the final URL\.?',text,re.I)
+    if section:
+        return {'id':uuid.uuid4().hex[:12],'command':command,'intent':'OPEN_WEBSITE','workflow':'browser_sequence','routing':'deterministic_browser_sequence',
+                'steps':[{'action':'navigate','url':section[1]},{'action':'open_result','target':section[2].strip()}]}
+    continuation=re.fullmatch(r'(?:go|navigate) back(?: to the previous page)? and search for (.+?)\.?',text,re.I)
+    if continuation:
+        query=continuation[1].strip()
+        if not current_url or not query or len(query)>300:raise ValueError('A current page and bounded search topic are required')
+        return {'id':uuid.uuid4().hex[:12],'command':command,'intent':'SEARCH','workflow':'browser_sequence','routing':'deterministic_browser_sequence','steps':[{'action':'back'},{'action':'search','query':query}]}
     parts=re.split(r',\s*(?:and\s+)?|\s+(?:and\s+then|then|and)\s+(?=open\b|scroll\b|navigate\b|go\b)',text,flags=re.I)
     if len(parts)<2:return None
     # Preserve the pre-existing arXiv search/open/PDF approval workflow.
     if re.fullmatch(r'download\s+(?:the\s+)?pdf\.?',parts[-1],re.I):return None
     search=re.fullmatch(r'(?:search(?:\s+for)?|look\s+(?:up|for))\s+(.+?)',parts[0],re.I)
     if not search:return None
-    opening=re.fullmatch(r'open\s+(?:the\s+)?(?:article|(?:top|first)(?:\s+relevant)?(?:\s+search)?\s+result)\.?',parts[1],re.I)
+    opening=re.fullmatch(r'open\s+(?:the\s+)?(?:article|(?:a )?relevant abstract|(?:top|first)(?:\s+relevant)?(?:\s+search)?\s+result)\.?',parts[1],re.I)
     if not opening:return None
     topic=search[1].strip()
     if not current_url or current_url=='about:blank':raise ValueError('Choose a starting website')

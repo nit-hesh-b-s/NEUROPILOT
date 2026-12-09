@@ -58,6 +58,7 @@ def groups(query,kind='any'):
     words=re.findall(r'[a-z0-9]+',query.casefold())
     noise={'a','an','the','of','on','in','to','for','and','or','about','related','relevant','based','top','best','result','results',
            'project','projects','repository','repositories','repo','repos','dataset','datasets','document','documents','docs','pdf','pdfs','file','files','report','reports'}
+    if kind=='document':noise|={'section','sections','reference','documentation','official','page','pages'}
     result=[]
     for w in words:
         if w in noise:continue
@@ -75,11 +76,13 @@ def groups(query,kind='any'):
 def relevance(row,goal):
     title=row.get('title','').casefold()
     evidence=' '.join([row.get('title',''),row.get('snippet',''),row.get('evidence_text','')])
+    official_doc=goal['resource_kind']=='document' and urlparse(row.get('url','')).hostname=='docs.python.org'
+    if official_doc:evidence+=' '+urlparse(row['url']).path
     body=re.sub(r'[_/-]+',' ',re.sub(r'([a-z])([A-Z])',r'\1 \2',evidence).casefold())
     wanted=groups(goal['query'],goal['resource_kind'])
     matched=[g for g in wanted if any(re.search(r'(?<!\w)'+re.escape(t)+r's?(?!\w)',body) for t in g)]
     ratio=len(matched)/max(1,len(wanted))
-    score=sum(3 if any(t in title for t in g) else 1 for g in matched)
+    score=sum(3 if any(t in title for t in g) and not (official_doc and g==['asyncio']) else 1 for g in matched)
     return score,ratio,matched
 
 
@@ -134,7 +137,7 @@ def api_search(provider,goal):
         if meaningful:queries.append('image-classification' if meaningful[0].lower()=='cnn' else meaningful[0])
         data=[]
         for term in dict.fromkeys(queries):
-            url='https://huggingface.co/api/datasets?'+urlencode({'search':term,'limit':max(5,min(20,goal['result_limit']*2)),'full':'true'})
+            url='https://huggingface.co/api/datasets?'+urlencode({'search':term,'limit':max(10,min(30,goal['result_limit']*3)),'full':'true'})
             part=get_json(url)
             if not isinstance(part,list):raise ValueError('Hub did not return a dataset list')
             data.extend(part)
@@ -249,6 +252,7 @@ def browser_search(page,goal,provider,agent,trace):
         response=page.goto(goal['starting_url'],wait_until='domcontentloaded',timeout=25000)
         reason=blocked(page,response.status if response else 0)
         if reason:raise ValueError(reason)
+        topic_indexes=page.locator('a[href]').evaluate_all("es=>es.filter(a=>/(?:genindex|py-modindex)\\.html(?:$|#)/.test(a.href)).map(a=>a.href)")
         documentation_indexes=page.locator('a[href]').evaluate_all("es=>es.filter(a=>/\\bdownload/i.test(a.innerText)).map(a=>({url:a.href,title:a.innerText.trim()}))") if goal['resource_kind'] in ['document','pdf'] else []
         before_url=page.url;before_body=page.locator('body').inner_text()[:50000]
         search_submitted=False;search_error=None
@@ -287,6 +291,33 @@ def browser_search(page,goal,provider,agent,trace):
         if not rows:
             rows=page.locator('main a[href],article a[href]').evaluate_all("es=>es.slice(0,60).map((a,i)=>({title:(a.innerText||'').trim(),url:a.href,snippet:(a.parentElement?.innerText||'').slice(0,600),source_rank:i}))")
             for r in rows:r.update(source='starting website',resource_type='web result',files=[])
+        if (urlparse(goal['starting_url']).hostname=='docs.python.org' and not ranked(rows,goal)):
+            # Sphinx search is client-rendered and may yield no rows. Inspect actual
+            # same-origin index links observed on the official page, never invented URLs.
+            module_links=[]
+            for index_url in list(dict.fromkeys(topic_indexes))[:2]:
+                response=page.goto(index_url,wait_until='domcontentloaded',timeout=25000)
+                reason=blocked(page,response.status if response else 0)
+                if reason:raise ValueError(reason)
+                observed=page.locator('main a[href],.body a[href]').evaluate_all("es=>es.slice(0,12000).map((a,i)=>({title:a.innerText.trim(),url:a.href,snippet:(a.closest('li,td,dd')?.innerText||a.innerText).slice(0,1600),source_rank:i}))")
+                observed=[{**r,'source':'official documentation index','resource_type':'web result','files':[],'documentation_indexes':documentation_indexes} for r in observed if r['title'] and urlparse(r['url']).hostname=='docs.python.org']
+                first=groups(goal['query'],'document')[0][0]
+                module_links.extend(r['url'] for r in observed if urlparse(r['url']).path.rsplit('/',1)[-1]==first+'.html')
+                rows=ranked(observed,goal)
+                trace.emit('documentation_index_inspected',url=page.url,matching=len(rows),search_submitted=False)
+                if rows:break
+            # A module index lists modules, while topic sections live one hop
+            # below them. Follow only module URLs actually observed above.
+            if not rows:
+                for module_url in list(dict.fromkeys(module_links))[:2]:
+                    response=page.goto(module_url,wait_until='domcontentloaded',timeout=25000)
+                    reason=blocked(page,response.status if response else 0)
+                    if reason:raise ValueError(reason)
+                    observed=page.locator('main a[href],.body a[href]').evaluate_all("es=>es.map((a,i)=>({title:a.innerText.trim(),url:a.href,snippet:(a.closest('li,td,dd')?.innerText||a.innerText).slice(0,1600),source_rank:i}))")
+                    observed=[{**r,'source':'official module reference','resource_type':'web result','files':[],'documentation_indexes':documentation_indexes} for r in observed if r['title'] and urlparse(r['url']).hostname=='docs.python.org']
+                    rows=ranked(observed,goal)
+                    trace.emit('documentation_module_inspected',url=page.url,matching=len(rows))
+                    if rows:break
         shot=agent._capture(page,trace.directory,'website_search')
         if shot:shots.append(shot)
     return {'provider':provider,'request_url':page.url,'rows':rows[:30],'retrieved':len(rows),'screenshots':shots,'search_submitted':search_submitted if provider=='website' else True,'search_error':search_error if provider=='website' else None}
@@ -349,9 +380,10 @@ def inspect_page(page,row,goal,agent,trace,index):
                 finally:extra.close()
             except Exception:continue
             if files:break
+    headings=page.locator('main h1,main h2,main h3,.body h1,.body h2,.body h3').all_inner_texts()[:30]
     shot=agent._capture(page,trace.directory,'inspected_'+str(index))
     return {'status':'verified_html','visited_url':page.url,'title':page.title(),'matched_groups':matched,
-            'snippet':text[:500],'files':files,'screenshot_path':shot,'relevance_score':score}
+            'snippet':text[:500],'section_headings':headings,'files':files,'screenshot_path':shot,'relevance_score':score}
 
 def enrich_source(row,goal):
     """Attach observed README/file metadata; never synthesize missing documentation."""

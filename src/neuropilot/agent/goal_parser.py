@@ -3,14 +3,14 @@ import calendar
 from datetime import date
 import re
 
-WORDS={'one':1,'two':2,'three':3,'four':4,'five':5}
+WORDS=dict(zip('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(),range(1,21)))
 EXAMPLE='Find three research papers about CNN-based image classification published recently, open their abstracts, download the available PDFs, and give me a list of the downloaded papers.'
 
 
 def research_request(text):
     return bool(re.search(r'\b(?:find|search|collect)\b',text,re.I) and
         re.search(r'\bpapers?\b',text,re.I) and
-        re.search(r'\b(?:\d+|one|two|three|four|five|six|latest|newest|recent|recently|abstracts|pdfs|report|list)\b',text,re.I))
+        re.search(r'\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|latest|newest|recent|recently|abstracts|pdfs|report|list)\b',text,re.I))
 
 
 def parse_goal(text,recent_months=12,today=None):
@@ -22,17 +22,17 @@ def parse_goal(text,recent_months=12,today=None):
     fail=lambda reason:{'kind':'clarification_required','parser':'deterministic','reason':reason}
     if not isinstance(recent_months,int) or isinstance(recent_months,bool) or not 1<=recent_months<=60:
         return fail('Recent window must be 1–60 months.')
-    if len(text)>1500:return fail('Research instruction is too long; specify one topic and 1–5 papers.')
+    if len(text)>1500:return fail('Research instruction is too long; specify one topic and 1–20 papers.')
     if re.search(r'\b(?:email|upload|purchase|delete|pay|pubmed|kaggle|wikipedia|scholar)\b',text,re.I):
         return fail('Only arXiv paper collection, abstract navigation and confirmed PDF downloads are supported.')
-    m=re.match(r'^(?:find|collect|search(?:\s+for)?)\s+(?:the\s+)?(?:(?:latest|newest|recent)\s+)?(\d+|one|two|three|four|five|six)?\s*(?:recent\s+)?(?:research\s+)?papers?\s+(?:about|on)\s+(.+)$',text,re.I)
+    m=re.match(r'^(?:find|collect|search(?:\s+for)?)\s+(?:the\s+)?(?:(?:latest|newest|recent)\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)?\s*(?:recent\s+)?(?:research\s+)?papers?\s+(?:about|on)\s+(.+)$',text,re.I)
     if not m:return fail('Use: Find three research papers about TOPIC, open their abstracts, and download their PDFs.')
-    if not m[1]:return fail('How many papers should I collect? Specify 1–5.')
+    if not m[1]:return fail('How many papers should I collect? Specify 1–20.')
     count=WORDS.get(m[1].lower(),int(m[1]) if m[1].isdigit() else 0)
-    if not 1<=count<=5:return fail('Choose between 1 and 5 papers.')
+    if not 1<=count<=20:return fail('Choose between 1 and 20 papers.')
     body=m[2].rstrip('. ')
     # Split only outside quoted titles/topics.
-    pattern=r'"[^"]*"|\'[^\']*\'|\bpublished\b|\bsince\b|,\s*(?:and\s+)?(?=open|download|give|generate)|\s+(?:and\s+)?(?=open their abstracts|open their abstract pages|download (?:their|the|available)|give me|generate a)'
+    pattern=r'"[^"]*"|\'[^\']*\'|\bpublished\b|\bsince\b|,\s*(?:and\s+)?(?=open|download|give|generate|sort by)|\s+(?:and\s+)?(?=open their abstracts|open their abstract pages|download (?:their|the|available)|give me|generate a)'
     boundary=None
     for token in re.finditer(pattern,body,re.I):
         if not token.group().startswith(('"',"'")):
@@ -43,7 +43,7 @@ def parse_goal(text,recent_months=12,today=None):
     if not topic or len(topic)>250:return fail('Specify one research topic of at most 250 characters.')
     today=today or date.today()
     recent=bool(re.search(r'\brecent(?:ly)?\b',text,re.I))
-    newest=recent or bool(re.search(r'\b(?:latest|newest)\b',text,re.I))
+    newest=(recent or bool(re.search(r'\b(?:latest|newest)\b',text,re.I))) and not re.search(r'\bsort by relevance\b',text,re.I)
     constraint=None;start=None;end=today
     explicit=re.search(r'\bsince\s+(\d{4}-\d{2}-\d{2})\b',tail,re.I)
     year=re.search(r'\bpublished\s+in\s+(\d{4})\b',tail,re.I)
@@ -66,6 +66,7 @@ def parse_goal(text,recent_months=12,today=None):
     if start and start>today:return fail('The date window starts in the future.')
     # Reject unknown action clauses instead of truncating them.
     rest=tail
+    rest=re.sub(r'\bsort by (?:relevance|newest)\b','',rest,flags=re.I)
     rest=re.sub(r'\bpublished\s+(?:recently|recent|in\s+\d{4}|(?:in\s+)?the\s+last\s+\d+\s+months?)\b','',rest,flags=re.I)
     rest=re.sub(r'\bsince\s+\d{4}-\d{2}-\d{2}\b','',rest,flags=re.I)
     rest=re.sub(r'\bopen\s+(?:their|the)\s+abstracts?(?:\s+pages?)?\b','',rest,flags=re.I)

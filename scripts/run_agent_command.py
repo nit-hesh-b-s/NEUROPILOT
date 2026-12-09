@@ -68,6 +68,8 @@ def main():
         else:
             from neuropilot.agent.discovery_runner import save
             save(result)
+    if interpretation and action=='run':
+        result.update(original_instruction=interpretation['original_instruction'],execution_command=request['command'],interpretation=interpretation,raw_bilstm_original=request.get('raw_bilstm_original'))
     Path(request['result_path']).write_text(json.dumps(result,indent=2,default=str),encoding='utf-8')
 
 if __name__=='__main__':

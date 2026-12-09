@@ -3,6 +3,7 @@ from urllib.parse import urlparse
 import jsonschema
 import re
 import uuid
+import ipaddress
 
 SUPPORTED=['OPEN_WEBSITE','SEARCH','FIND_DOCUMENT','DOWNLOAD_FILE','NAVIGATE_BACK','SCROLL']
 STEP_SCHEMAS=[
@@ -34,6 +35,9 @@ def safe_url(value):
     parsed=urlparse(value)
     if parsed.scheme not in ['http','https'] or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError('Only ordinary HTTP(S) navigation is supported')
+    try:address=ipaddress.ip_address(parsed.hostname)
+    except ValueError:address=None
+    if address and not address.is_global and not address.is_loopback:raise ValueError('Private/link-local navigation is not supported')
     return value
 
 
@@ -50,6 +54,17 @@ def make_plan(command, prediction, current_url=None):
     from .browser_sequence import browser_sequence
     sequence=browser_sequence(command,current_url)
     if sequence:return validate_plan(sequence)
+    direct=re.fullmatch(r'\s*(?:open|visit|go to)\s+(https?://[^\s<>"\']+)\s*',command,re.I)
+    if direct:
+        # An explicit bounded navigation needs no inferred intent or slot repair.
+        # The caller retains the unchanged neural prediction as provenance.
+        return validate_plan({'id':uuid.uuid4().hex[:12],'command':command,'intent':'OPEN_WEBSITE','workflow':'single',
+            'steps':[{'action':'navigate','url':safe_url(direct[1].rstrip('.,);'))}]})
+    literal_search=re.fullmatch(r'\s*search for\s+([^\n\r]{1,300}?)\.?\s*',command,re.I)
+    if literal_search and current_url and not re.search(r',|\b(?:and|then)\s+(?:open|download|save|go|navigate)\b',literal_search[1],re.I):
+        query=re.sub(r'\s+on\s+(?:arxiv(?:\.org)?|wikipedia)\.?\s*$','',literal_search[1],flags=re.I).strip()
+        return validate_plan({'id':uuid.uuid4().hex[:12],'command':command,'intent':'SEARCH','workflow':'single',
+            'steps':[{'action':'search','query':query}]})
     routing=parse_goal(command)
     if routing['kind']=='research_collection':
         raise ClarificationNeeded('This is a research collection goal. Use the Research Collection plan rather than a single download action.')

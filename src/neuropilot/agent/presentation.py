@@ -34,8 +34,11 @@ def result_rows(state):
             str(r['stars'])+' GitHub stars' if r.get('stars') is not None else '',
             ', '.join(r.get('file_formats',[])),
             str(r['source_reported_bytes'])+' bytes' if r.get('source_reported_bytes') is not None else ''] if x)
+        description=r.get('abstract',r.get('snippet',''))[:700]
+        if r.get('authors'):metadata+='; Authors: '+'; '.join(r['authors'])
+        if r.get('pdf_url'):description='PDF: '+r['pdf_url']+'\n'+description
         rows.append([i,r.get('title',''),r.get('source',''),metadata,r.get('relevance_score',''),
-                     r.get('abstract_url',r.get('url','')),r.get('readme_url',''),r.get('abstract',r.get('snippet',''))[:700]])
+                     r.get('abstract_url',r.get('url','')),r.get('readme_url',''),description])
     return rows
 
 def file_rows(state):
@@ -66,7 +69,7 @@ def final_text(state):
     status=state.get('status','READY').upper()
     if status in ['READY','RUNNING']:return 'Results appear automatically as the workflow completes.'
     lines=[f"### Final results — {status}"]
-    if status=='AWAITING_APPROVAL':lines.append('Browsing is complete. Review the exact selected targets below, then approve the batch once. No files have been approved by the model.')
+    if status=='AWAITING_APPROVAL':lines.append('Review the available exact targets below, then approve the batch once. Check verified page counts and warnings for any incomplete browsing. No files have been approved by the model.')
     elif status=='SUCCESS':lines.append('The recorded requested operations completed successfully.')
     else:lines.append('Some requested operations remain incomplete; see the recorded issues below.')
     if state.get('final_url'):lines.append('Last recorded browser page: '+clean(state['final_url']))

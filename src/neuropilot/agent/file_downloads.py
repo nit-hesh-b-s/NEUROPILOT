@@ -10,6 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+import ipaddress
 from .executor import APPROVED_DOWNLOAD_ROOT,verify_pdf
 
 SUPPORTED={'.pdf','.csv','.tsv','.json','.jsonl','.parquet','.zip','.gz','.doc','.docx','.txt','.md','.rtf','.odt','.xlsx','.xls','.pptx'}
@@ -23,6 +24,14 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         target=urllib.parse.urlparse(newurl)
         if target.scheme not in ['http','https'] or target.username or target.password:raise ValueError('Unsupported download redirect')
+        original=urllib.parse.urlparse(req.full_url)
+        # An approved public URL must not redirect into a local/private service.
+        # Explicit loopback fixtures remain usable on the same host.
+        if target.hostname!=original.hostname:
+            local=target.hostname in ['localhost','localhost.localdomain']
+            try:local=local or not ipaddress.ip_address(target.hostname).is_global
+            except ValueError:pass
+            if local:raise ValueError('Download redirect into a local/private network is refused')
         result=super().redirect_request(req,fp,code,msg,headers,newurl)
         if result and target.netloc!=urllib.parse.urlparse(req.full_url).netloc:
             for name in list(result.headers):
@@ -54,6 +63,9 @@ def open_url(url,method='GET',timeout=25):
     parsed=urllib.parse.urlparse(url)
     if parsed.scheme not in ['http','https'] or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError('Only ordinary HTTP(S) file URLs are supported')
+    try:address=ipaddress.ip_address(parsed.hostname)
+    except ValueError:address=None
+    if address and not address.is_global and not address.is_loopback:raise ValueError('Private/link-local downloads are not supported')
     headers={'User-Agent':'NeuroPilot-academic-prototype/1.0','Accept':'*/*',**auth_headers(url)}
     opener=urllib.request.build_opener(SafeRedirect())
     return opener.open(urllib.request.Request(url,headers=headers,method=method),timeout=timeout)
@@ -82,7 +94,7 @@ def validate_file(path,expected=None):
     elif ext in ['.zip','.docx','.xlsx','.pptx','.odt']:
         with zipfile.ZipFile(path) as archive:
             entries=archive.infolist()
-            if len(entries)>20000 or sum(e.file_size for e in entries)>2*1024**3:raise ValueError('Archive expansion exceeds validation limits')
+            if len(entries)>20000 or sum(e.file_size for e in entries)>256*1024**2 or any(e.file_size>1024*1024 and e.file_size/max(1,e.compress_size)>1000 for e in entries):raise ValueError('Archive expansion exceeds validation limits')
             for e in entries:
                 name=e.filename.replace('\\','/')
                 if name.startswith('/') or '..' in name.split('/') or re.match(r'^[A-Za-z]:',name):
@@ -96,9 +108,17 @@ def validate_file(path,expected=None):
         if not head.startswith(bytes.fromhex('D0CF11E0A1B11AE1')):raise ValueError('Invalid legacy Office container signature')
         details['validation']='Legacy Office container signature; contents not executed'
     elif ext=='.parquet':
-        with path.open('rb') as f:f.seek(-4,2);tail=f.read()
-        if not head.startswith(b'PAR1') or tail!=b'PAR1':raise ValueError('Invalid Parquet container signature')
-        details['validation']='Parquet header/footer; rows not independently evaluated'
+        if size<12:raise ValueError('Invalid Parquet footer length')
+        with path.open('rb') as f:f.seek(-8,2);footer=f.read()
+        metadata_bytes=int.from_bytes(footer[:4],'little')
+        if not head.startswith(b'PAR1') or footer[4:]!=b'PAR1' or not 0<metadata_bytes<=size-12:raise ValueError('Invalid Parquet container signature or metadata length')
+        try:
+            import pyarrow.parquet as parquet
+        except ImportError:
+            details['validation']='Parquet signature and metadata bounds only; parser unavailable'
+        else:
+            meta=parquet.read_metadata(path)
+            details.update(rows=meta.num_rows,columns=meta.num_columns,validation='Parquet footer/schema parser; row content not independently evaluated')
     elif ext=='.gz':
         expanded=0
         with gzip.open(path,'rb') as f:
@@ -106,7 +126,7 @@ def validate_file(path,expected=None):
                 block=f.read(65536)
                 if not block:break
                 expanded+=len(block)
-                if expanded>2*1024**3:raise ValueError('Gzip expansion exceeds validation limit')
+                if expanded>256*1024**2:raise ValueError('Gzip expansion exceeds validation limit')
         details.update(expanded_bytes=expanded,validation='Gzip stream and CRC checks; no extraction')
     else:
         with path.open('r',encoding='utf-8-sig',errors='strict') as f:
@@ -144,6 +164,8 @@ def _download_once(pending,approval):
     if destination.exists():raise ValueError('Destination already exists; duplicate download refused')
     destination.parent.mkdir(parents=True,exist_ok=True)
     part=destination.with_name(destination.name+'.part')
+    own_part=False
+    own_destination=False
     try:
         with open_url(pending['url'],timeout=30) as response:
             mime=response.headers.get('Content-Type','').lower()
@@ -155,6 +177,7 @@ def _download_once(pending,approval):
                 raise ValueError('Response file type differs from the approved target')
             total=0
             with part.open('xb') as stream:
+                own_part=True
                 while True:
                     block=response.read(65536)
                     if not block:break
@@ -165,13 +188,18 @@ def _download_once(pending,approval):
         checked=validate_file(part,pending['extension'])
         # Atomic exclusive destination creation; never overwrite a pre-existing file.
         with destination.open('xb') as target,part.open('rb') as source:
+            own_destination=True
             import shutil;shutil.copyfileobj(source,target)
         return {'status':'verified','file_path':str(destination),'url':pending['url'],
                 'verification':checked,'download_transport':'bounded HTTP streaming; no execution or extraction'}
     except urllib.error.HTTPError as exc:
         if exc.code in [401,403]:raise ValueError(f'Source requires authorization or denied access (HTTP {exc.code}); configure the source account if required') from exc
         raise ValueError(f'File request failed: HTTP {exc.code}') from exc
-    finally:part.unlink(missing_ok=True)
+    except BaseException:
+        if own_destination:destination.unlink(missing_ok=True)
+        raise
+    finally:
+        if own_part:part.unlink(missing_ok=True)
 
 
 def approved_download(pending,approval):

@@ -311,7 +311,7 @@ class AgentExecutor:
                         trace.emit('step_started',step=index,action=step,attempt=attempt+1,url=page.url)
                         try:
                             if plan.get('workflow')=='browser_sequence':
-                                commands={'search':'Search for '+step.get('query','')+'.','open_result':'Open the first relevant search result',
+                                commands={'navigate':'Open '+step.get('url',''),'search':'Search for '+step.get('query','')+'.','open_result':'Open the first relevant search result',
                                     'scroll':'Scroll '+step.get('direction','down')+' '+str(step.get('amount',650))+' pixels.','back':'Go back.'}
                                 generated=commands[step['action']]
                                 raw=self.nlu.predict(generated)

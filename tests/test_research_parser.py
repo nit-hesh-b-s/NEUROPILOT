@@ -20,7 +20,7 @@ def test_simple_unchanged(command):
     assert parse_goal(command)['kind']=='simple'
 
 
-@pytest.mark.parametrize('count',['0','6','six','100'])
+@pytest.mark.parametrize('count',['0','21','twenty one','100'])
 def test_out_of_bounds(count):
     assert parse_goal(f'Find {count} research papers about cats')['kind']=='clarification_required'
 

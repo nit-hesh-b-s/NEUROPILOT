@@ -6,7 +6,7 @@ from .goal_parser import parse_goal
 STAGES=['search_metadata','filter_rank_select','open_verify_abstracts','show_exact_pdf_targets','await_per_paper_approval','download_verify_approved','export_collection_report']
 SCHEMA={'type':'object','required':['workflow_type','topic','requested_count','source','date_constraint','date_range','sort_order','open_abstracts','download_pdfs','generate_report'],
  'properties':{'workflow_type':{'const':'research_collection'},'topic':{'type':'string','minLength':1,'maxLength':250},
- 'requested_count':{'type':'integer','minimum':1,'maximum':5},'source':{'const':'arxiv'},
+ 'requested_count':{'type':'integer','minimum':1,'maximum':20},'source':{'const':'arxiv'},
  'date_constraint':{'type':['object','null']},'date_range':{'type':'object','required':['start','end','anchored_today']},
  'sort_order':{'enum':['newest','relevance']},'open_abstracts':{'type':'boolean'},'download_pdfs':{'type':'boolean'},'generate_report':{'type':'boolean'}},'additionalProperties':False}
 

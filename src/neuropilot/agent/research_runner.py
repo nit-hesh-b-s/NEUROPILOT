@@ -43,17 +43,17 @@ def emit(state,event,on_event=None,**fields):
 def refresh(state):
     papers=state['papers']
     waiting=any(p['approval_status']=='pending' for p in papers)
-    incomplete=(bool(state.get('error')) or len(papers)<state['goal']['requested_count'] or
-        len(state.get('candidate_papers',papers))<state.get('candidate_count',state['goal']['requested_count']) or
+    incomplete=(bool(state.get('error')) or len(papers)<state.get('effective_requested_count',state['goal']['requested_count']) or
+        (not state.get('condition') and len(state.get('candidate_papers',papers))<state.get('candidate_count',state['goal']['requested_count'])) or
         (state['goal']['download_pdfs'] and any(p['download_status']!='verified' for p in papers)) or any(
         p.get('error') or p['download_status'] in ['failed','unavailable','cancelled'] or
         p.get('abstract_verification',{}).get('status')=='failed' for p in papers))
-    state['status']='AWAITING_APPROVAL' if waiting else ('FAILED' if not papers else 'PARTIAL_SUCCESS' if incomplete else 'SUCCESS')
+    state['status']='AWAITING_APPROVAL' if waiting else ('FAILED' if not papers and state.get('error') else 'PARTIAL_SUCCESS' if incomplete or not papers else 'SUCCESS')
     for step in state['plan']['stages']:
         if step['name']=='await_per_paper_approval':step['state']='waiting' if waiting else 'completed'
         if step['name']=='download_verify_approved':step['state']='pending' if waiting else ('partial' if incomplete else 'completed')
         if step['name']=='export_collection_report':step['state']='completed'
-    state['summary']={'requested':state['goal']['requested_count'],'selected':len(papers),
+    state['summary']={'requested':state.get('effective_requested_count',state['goal']['requested_count']),'selected':len(papers),
         'abstracts_verified':sum(p.get('abstract_verification',{}).get('status')=='verified' for p in papers),
         'approved':sum(p['approval_status']=='approved' for p in papers),
         'downloaded_verified':sum(p['download_status']=='verified' for p in papers),
@@ -61,26 +61,33 @@ def refresh(state):
     return state
 
 
-def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_event=None,candidate_count=None):
+def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_event=None,candidate_count=None,condition=None):
     # Rebuild and validate the complete plan before any source/browser operation.
     validated=make_research_plan(plan['command'],plan['goal'])
     if plan.get('workflow_type')!='research_collection' or [x['name'] for x in plan['stages']]!=[x['name'] for x in validated['stages']]:
         raise ValueError('Invalid research stage order')
     candidate_count=candidate_count or plan['goal']['requested_count']
-    if not plan['goal']['requested_count']<=candidate_count<=5:raise ValueError('Invalid research candidate count')
+    if condition and (set(condition)!={'minimum_candidates','otherwise'} or condition['otherwise']!='all_available' or type(condition['minimum_candidates']) is not int or not 1<=condition['minimum_candidates']<=candidate_count):raise ValueError('Invalid conditional selection')
+    if not plan['goal']['requested_count']<=candidate_count<=20:raise ValueError('Invalid research candidate count')
     run_id=validated['id'];directory=RUNS/run_id;directory.mkdir(parents=True,exist_ok=False)
     trace=Trace(directory/'events')
     state={'id':run_id,'state_path':str(directory/'state.json'),'trace_path':str(trace.path),
         'original_instruction':plan['command'],'goal':plan['goal'],'plan':validated,'papers':[],
         'status':'RUNNING','source':'LOCAL FICTIONAL TEST FIXTURE' if fixture else 'arxiv',
-        'browser_channel':channel,'headless':headless,'_started':time.perf_counter(),'candidate_count':candidate_count}
+        'browser_channel':channel,'headless':headless,'_started':time.perf_counter(),'candidate_count':candidate_count,'condition':condition}
+    state['ordering_explanation']='Date filter uses initial submission dates within '+str(state['goal']['date_range'])+'. Selection order: '+state['goal']['sort_order']+'. Relevance is the recorded topic-term match score, not a scientific-quality estimate.'
     emit(state,'research_started',on_event,goal=state['goal'],source=state['source'],raw_bilstm=nlu.predict(plan['command']))
     save_state(state)
     try:
         emit(state,'search_metadata',on_event)
         result=ArxivSource(fixture=fixture).search({**state['goal'],'requested_count':candidate_count})
         state['candidate_papers']=result['papers']
-        result['papers']=result['papers'][:state['goal']['requested_count']]
+        available=result['papers']
+        fallback=bool(condition and len(available)<condition['minimum_candidates'])
+        effective=len(available) if fallback else state['goal']['requested_count']
+        state['effective_requested_count']=effective
+        if fallback:state['conditional_explanation']=f"Only {len(available)} qualifying candidates in the inspected pool; below threshold {condition['minimum_candidates']}. Returning all available as requested."
+        result['papers']=available[:effective]
         state['source_result']={k:v for k,v in result.items() if k!='papers'}
         state['plan']['stages'][0]['state']='completed';state['plan']['stages'][1]['state']='completed'
         emit(state,'metadata_selected',on_event,selected=len(result['papers']),retrieved=result['retrieved_count'],query_url=result['query_url'])
@@ -106,9 +113,9 @@ def start_collection(plan,nlu,fixture=False,channel='chrome',headless=True,on_ev
                                  'browser_channel':channel,'grounding':{'method':'source_metadata'}})
             state['papers'].append(p);save_state(state)
         for i in [2,3]:state['plan']['stages'][i]['state']='completed'
-        if len(state['papers'])<state['goal']['requested_count']:
+        if len(state['papers'])<state.get('effective_requested_count',state['goal']['requested_count']):
             state['shortfall']=f"Only {len(state['papers'])} qualifying papers in the inspected candidate pool; requested {state['goal']['requested_count']}. No substitutes were invented."
-        elif len(state['candidate_papers'])<candidate_count:
+        elif not condition and len(state['candidate_papers'])<candidate_count:
             state['shortfall']=f"Selected {len(state['papers'])} papers, but only {len(state['candidate_papers'])} qualifying candidates were available; requested a pool of {candidate_count}."
         refresh(state)
     except Exception as exc:
