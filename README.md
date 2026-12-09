@@ -1,3 +1,46 @@
+# NeuroPilot
+
+A local research and browser automation assistant with a React interface, Python
+backend, BiLSTM baseline, external LLM planning, DOM/YOLO grounding, Playwright
+execution, and explicit approval for exact file downloads.
+
+## Start here
+
+See **[installation and launch instructions](docs/GITHUB_SETUP.md)** for a fresh
+Windows checkout, required runtime assets, and supported workflows.
+
+From the existing prepared project folder:
+
+```powershell
+npm.cmd --prefix frontend run build
+.\.venv-gemini\Scripts\python.exe scripts/start_llm.py --port 7861
+```
+
+Enter the API key privately at the hidden prompt, keep the terminal open, and open
+**[http://127.0.0.1:7861/](http://127.0.0.1:7861/)**.
+
+Model checkpoints, datasets, credentials, downloaded files and virtual environments
+are excluded from this repository. **Restore the runtime assets before running
+instructions in a fresh clone**; [the setup guide](docs/GITHUB_SETUP.md) lists their
+exact paths and [hashes](docs/RUNTIME_ASSETS.json). The prepared local workspace
+already contains them. Model retraining is not part of startup.
+
+Download approval remains explicit. Website availability, authentication, API
+quota and supported action constraints can still limit a task. Check the actual
+result and trace rather than assuming every operation succeeded.
+
+- [React interface and verification](docs/REACT_FRONTEND.md)
+- [Publication-time build and regression checks](docs/GITHUB_PUBLISH_CHECKS.md)
+- [Browser verification and limitations](docs/AUTONOMY_VERIFICATION_REPORT.md)
+- [Dataset readiness](docs/DATASET_READINESS_REPORT.md)
+- [Final IEEE paper (PDF)](reports/IEEE_LaTeX_Final/NeuroPilot_Final_IEEE.pdf)
+- [Final IEEE paper (editable Word)](reports/IEEE_WORD_CONVERSION/NeuroPilot_Final_IEEE.docx)
+
+## Earlier workspace and experiment notes
+
+The following retained notes describe previous phases, interfaces and experiments.
+Use the launch instructions above for the current React interface.
+
 # NeuroPilot browser agent and dataset workspace
 
 The Gradio browser agent uses Gemini for bounded complex plans, existing BiLSTM inference,

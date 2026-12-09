@@ -26,7 +26,7 @@ def main():
             # Refuse getpass's echoing fallback when no secure terminal is available.
             with warnings.catch_warnings():
                 warnings.simplefilter('error', getpass.GetPassWarning)
-                key = getpass.getpass('Google Gemini API key (hidden; not saved): ')
+                key = getpass.getpass('External LLM API key (hidden; not saved): ')
         except (getpass.GetPassWarning, EOFError):
             parser.error('A normal interactive terminal is required for hidden key entry.')
     if not key or len(key) > 512 or any(ord(c) <= 32 or ord(c) > 126 for c in key):
@@ -34,7 +34,7 @@ def main():
     child_env = {**os.environ, 'GEMINI_API_KEY': key,
                  'YOLO_CONFIG_DIR': str(root / '.tools/ultralytics'),
                  'MPLCONFIGDIR': str(root / '.tools/matplotlib')}
-    print(f'Open http://127.0.0.1:{args.port}/'+(' and select Gemini API under Instruction interpreter.' if args.frontend=='streamlit' else ' for the automatic-source console.'))
+    print(f'Open http://127.0.0.1:{args.port}/'+(' and select LLM API under Instruction interpreter.' if args.frontend=='streamlit' else ' for the automatic-source console.'))
     print('Using .venv-gemini. The key stays in process memory only. Press Ctrl+C to stop.')
     print('Use a free-tier project; this launcher cannot determine Google billing settings.')
     try:

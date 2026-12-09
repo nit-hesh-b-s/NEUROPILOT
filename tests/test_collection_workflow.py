@@ -54,6 +54,15 @@ def test_document_identification_does_not_invent_pdf_or_download_requirement():
     task['interpretation']['original_instruction']='Find documentation and download PDF files after approval.'
     assert w.normalize_document_identification(task)==(task,None)
 
+
+def test_locate_downloadable_documentation_is_identification_only():
+    task=compiled(task='document',topic='asyncio',source='python_docs',formats=['pdf'],date_type='none',open_abstracts=False)
+    task['interpretation']['original_instruction']='Find official asyncio reference sections and locate downloadable documentation if available.'
+    effective,note=w.normalize_document_identification(task)
+    assert note and not effective['goal']['download_requested']
+    assert '.zip' in effective['goal']['extensions']
+    assert task['interpretation']['decision']['download'] is True
+
 def test_mixed_requests_cannot_discard_either_resource_category():
     a=decision(count=2,download=False)
     b=decision(task='dataset',count=3,topic='image classification',date_type='none',open_abstracts=False,formats=['csv'],file_count=1)

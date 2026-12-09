@@ -155,11 +155,23 @@ class Grounder:
             'checkpoint_sha256':self.detector_sha256},indent=2),encoding='utf-8')
         choice=self._choose(rows,action)
         if choice:
+            if action=='open_result':self._validate_visual_label(choice,target)
             choice.update(overlay_path=str(overlay),screenshot_path=str(screenshot),
                           detections=all_boxes,checkpoint_sha256=self.detector_sha256)
         else:
             raise ClarificationNeeded(f'YOLO did not find a confident, relevant {action} control. Overlay: {overlay}')
         return choice
+
+    @staticmethod
+    def _validate_visual_label(choice,target):
+        """A detected clickable box alone cannot establish a requested named link."""
+        if target.casefold().strip() in ['top result','the top result']:
+            return
+        words=set(re.findall(r'\w+',target.casefold()))-{'the','a','an'}
+        label=' '.join(str(choice.get(k,'')) for k in ['text','aria'])
+        visible=set(re.findall(r'\w+',label.casefold()))
+        if words and not words.issubset(visible):
+            raise ClarificationNeeded('Detected link does not fully match the requested label. Specify the exact visible link text.')
 
     def ground(self,page,action,target,directory):
         if not self.dom_disabled:

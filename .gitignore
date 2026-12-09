@@ -1,4 +1,7 @@
 .venv*/
+frontend/node_modules/
+frontend/dist/
+.pytest_tmp/
 .env
 .env.*
 .streamlit/secrets.toml
@@ -27,3 +30,16 @@ reports/emergency_debug/runs/
 reports/emergency_debug/current_run.txt
 
 reports/research_workflow/runs/
+
+# Local test runs and document-build intermediates stay on this computer.
+reports/**/tmp_*/
+reports/**/_qa/
+reports/**/*.log
+reports/**/*.aux
+reports/**/*.out
+reports/**/*.blg
+*.pem
+*.p12
+*.pfx
+**/credentials.json
+**/secrets.toml

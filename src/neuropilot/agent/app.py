@@ -44,7 +44,7 @@ def discovery_settings(start_url,mode,forced,visible,channel):
 
 
 def prepare_command(command,source,current_url,start_url,mode,forced,visible,channel):
-    if st.session_state.get('instruction_interpreter')=='Gemini API':
+    if st.session_state.get('instruction_interpreter')=='LLM API':
         return prepare_gemini(command,source,current_url,start_url,mode,forced,visible,channel)
     st.session_state.pop('gemini_preview',None)
     return prepare_existing(command,source,current_url,start_url,mode,forced,visible,channel)
@@ -101,7 +101,7 @@ def prepare_gemini(command,source,current_url,start_url,mode,forced,visible,chan
     for key in ['prepared','research_prepared','discovery_prepared','gemini_preview']:
         st.session_state.pop(key,None)
     try:
-        with st.spinner('Interpreting with Google Gemini API...'):
+        with st.spinner('Interpreting with External LLM API...'):
             interpretation=interpret(command,result_count=st.session_state.get('search_result_limit',5),
                 recent_months=st.session_state.get('research_recent_months',12))
             compiled=compile_decision(interpretation,current_url,
@@ -115,10 +115,10 @@ def prepare_gemini(command,source,current_url,start_url,mode,forced,visible,chan
             ready=prepare_existing(command,source,current_url,start_url,mode,forced,visible,channel)
             for key in ['prepared','research_prepared','discovery_prepared']:
                 if st.session_state.get(key):
-                    st.session_state[key]['interpreter_mode']='Gemini API'
+                    st.session_state[key]['interpreter_mode']='LLM API'
             return ready
         shared={'id':uuid.uuid4().hex,'command':command,'prediction':prediction,'channel':channel,
-                'visible':visible,'interpretation':interpretation,'input_source':source,'interpreter_mode':'Gemini API'}
+                'visible':visible,'interpretation':interpretation,'input_source':source,'interpreter_mode':'LLM API'}
         if compiled['kind']=='research':
             st.session_state['research_prepared']={**shared,'plan':compiled['plan'],
                 'source':st.session_state.get('research_source','arXiv (live)'),
@@ -209,9 +209,9 @@ demo,metrics=st.tabs(['Agent','Metrics'])
 with demo:
     with st.sidebar:
         st.subheader('Browser context')
-        st.selectbox('Instruction interpreter',['Existing interpreter','Gemini API'],key='instruction_interpreter')
-        if st.session_state['instruction_interpreter']=='Gemini API':
-            st.caption('Google Gemini API: '+os.environ.get('NEUROPILOT_GEMINI_MODEL',DEFAULT_MODEL)+'. This is API inference, not NeuroPilot model training.')
+        st.selectbox('Instruction interpreter',['Existing interpreter','LLM API'],key='instruction_interpreter')
+        if st.session_state['instruction_interpreter']=='LLM API':
+            st.caption('External LLM API. This is API inference, not NeuroPilot model training.')
             st.caption('Preview sends your typed/edited instruction to Google. Browser pages, audio, files and credentials are not sent. Use a free-tier project; billing/quota are controlled by Google.')
             if not configured():st.info('Set GEMINI_API_KEY in the launching terminal and restart. No API key is stored in the app.')
         start_url=st.text_input('Starting page URL',value='https://arxiv.org')
@@ -291,7 +291,7 @@ with demo:
             st.write('Compiled instruction for the restricted executor:',gemini_preview['canonical_instruction'])
         st.caption('Review the interpretation before running. Exact file approval is still required.')
         if technical:
-            with st.expander('Gemini interpretation details'):st.json(info)
+            with st.expander('LLM interpretation details'):st.json(info)
     if pending_now:
         st.info('Confirm or cancel the pending PDF before submitting another instruction.')
     prepared=st.session_state.get('prepared')

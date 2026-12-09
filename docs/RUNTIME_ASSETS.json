@@ -1,0 +1,35 @@
+{
+  "description": "Retained runtime assets for copying from the prepared workspace; hashes only, no model or dataset content.",
+  "assets": [
+    {
+      "path": "artifacts/phase2/selection.json",
+      "bytes": 11041,
+      "sha256": "76b638e16e9416b1f6614665ae014a778427a7e2d6604bcb69f059669e681542",
+      "included_in_git": false
+    },
+    {
+      "path": "artifacts/phase2/bilstm_s2/best.pt",
+      "bytes": 1288636,
+      "sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "included_in_git": false
+    },
+    {
+      "path": "artifacts/agent/calibration.json",
+      "bytes": 568,
+      "sha256": "eb8b3fdd213eace1908bd12563c4688c3a446832c7d79e8a71424dbbda32a400",
+      "included_in_git": false
+    },
+    {
+      "path": "data/processed/training_tiered/nlp/val.jsonl",
+      "bytes": 138644,
+      "sha256": "6527072e15bad8b841883cb7917d8aa52a9928b86d957ae65dc9495973b04771",
+      "included_in_git": false
+    },
+    {
+      "path": "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt",
+      "bytes": 5433050,
+      "sha256": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117",
+      "included_in_git": false
+    }
+  ]
+}
