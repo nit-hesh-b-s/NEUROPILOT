@@ -46,7 +46,7 @@ One synthetic YOLO training experiment was explicitly deselected. No model retra
 
 All 16 artifacts in the existing model/dataset/report hash snapshot remain unchanged: [preservation evidence](preservation_final.json). This is a bounded snapshot check, not a claim of hashing every raw file.
 
-Git revision at report generation: `bde52ef72a587b97f1df7c7e52509391824614f3`. Recoverable source checkpoint: `source_checkpoint_before_fixes.zip`. Task-modified existing files are listed in `changed_from_checkpoint.json`; unrelated workspace changes were preserved.
+Git revision at report generation: `c6c0c38cfa0a2d45156ea4e36e0e6f2cd0c6bc58`. Recoverable source checkpoint: `source_checkpoint_before_fixes.zip`. Task-modified existing files are listed in `changed_from_checkpoint.json`; unrelated workspace changes were preserved.
 
 Root causes, corrections and verification scopes are recorded in [the defect log](DEFECTS_FIXED.md). Original failure attempts remain in the complete report and phase JSON/XML files.
 

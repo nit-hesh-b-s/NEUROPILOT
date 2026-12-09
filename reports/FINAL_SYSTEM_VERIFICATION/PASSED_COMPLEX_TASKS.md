@@ -140,7 +140,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PASS; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -177,8 +177,8 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_worker_retest: PASS; [acceptance_worker_retest.json](acceptance_worker_retest.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: Exclude datasets with unverified formats Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191117_6a406ae3\trace.jsonl 
--  — PARTIAL_SUCCESS  Some requested operations remain incomplete; see the recorded issues below.  Last recorded browser page: https://huggingface.co/datasets/Lais/Sentiment-Analysis-on-Movie-Reviews  Supported constraint validated against the executor: exclude datasets with unverified formats  Dataset suitability is ranked using topic and reported metadata; no measured classifier accuracy or independent scientific-quality review is claimed.  
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: Exclude datasets with unverified formats Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191117_6a406ae3\trace.jsonl
+- — PARTIAL_SUCCESS  Some requested operations remain incomplete; see the recorded issues below.  Last recorded browser page: https://huggingface.co/datasets/Lais/Sentiment-Analysis-on-Movie-Reviews  Supported constraint validated against the executor: exclude datasets with unverified formats  Dataset suitability is ranked using topic and reported metadata; no measured classifier accuracy or independent scientific-quality review is claimed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -221,7 +221,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PASS; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: If a source requires sign-in, state that and try another permitted public source Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191128_3a2a231a\trace.jsonl 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: If a source requires sign-in, state that and try another permitted public source Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191128_3a2a231a\trace.jsonl
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -305,9 +305,9 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - None: None; [acceptance_module_reference_final.json](acceptance_module_reference_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  Topic is empty or contains action clauses. Use one clear topic. Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191225_06e8c45c\trace.jsonl 
--  — AWAITING_APPROVAL  Review the available exact targets below, then approve the batch once. Check verified page counts and warnings for any incomplete browsing. No files have been approved by the model.  Last recorded browser page: https://html.duckduckgo.com/html/?q=site%3Adocs.python.org+asyncio+synchronization+primitives+section  No usable matching results from the attempted sources. Review the source errors; complete any required verification manually or choose another starting URL.  duckduckgo: duckduckgo: no readable search results were returned  
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  Topic is empty or contains action clauses. Use one clear topic. Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191225_06e8c45c\trace.jsonl
+- — AWAITING_APPROVAL  Review the available exact targets below, then approve the batch once. Check verified page counts and warnings for any incomplete browsing. No files have been approved by the model.  Last recorded browser page: https://html.duckduckgo.com/html/?q=site%3Adocs.python.org+asyncio+synchronization+primitives+section  No usable matching results from the attempted sources. Review the source errors; complete any required verification manually or choose another starting URL.  duckduckgo: duckduckgo: no readable search results were returned
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -342,7 +342,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - None: None; [acceptance_short_reference_replay.json](acceptance_short_reference_replay.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -382,7 +382,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PASS; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: rank separately; create a combined CSV report Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191313_f974ec35\trace.jsonl 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: rank separately; create a combined CSV report Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191313_f974ec35\trace.jsonl
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -424,7 +424,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PASS; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: compare results by source Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191325_7413c3be\trace.jsonl 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: compare results by source Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191325_7413c3be\trace.jsonl
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -473,8 +473,8 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - None: None; [acceptance_recorded_replays.json](acceptance_recorded_replays.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: Search reliable sites Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191336_44e38dba\trace.jsonl 
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The search interpretation cannot be represented by the restricted planner. Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T192545_633ceb67\trace.jsonl 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: Search reliable sites Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191336_44e38dba\trace.jsonl
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The search interpretation cannot be represented by the restricted planner. Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T192545_633ceb67\trace.jsonl
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -543,8 +543,8 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_availability_retest: PASS; [acceptance_availability_retest.json](acceptance_availability_retest.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: explain the date and relevance ordering separately Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191417_3c7e3b10\trace.jsonl 
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: explain the date and relevance ordering separately Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191417_3c7e3b10\trace.jsonl
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -574,7 +574,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_worker_retest: PASS; [acceptance_worker_retest.json](acceptance_worker_retest.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -604,8 +604,8 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_worker_retest: PASS; [acceptance_worker_retest.json](acceptance_worker_retest.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  Last recorded browser page: about:blank  Completed browser actions: 0; retries: 2.  'navigate' 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  Last recorded browser page: about:blank  Completed browser actions: 0; retries: 2.  'navigate'
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -898,7 +898,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PASS; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 

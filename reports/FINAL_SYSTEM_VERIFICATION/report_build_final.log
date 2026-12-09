@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "PASS": 28,
+    "PARTIAL": 3,
+    "EXPECTED_REFUSAL": 2,
+    "BLOCKED": 2
+  },
+  "cases": 35,
+  "modes": {
+    "Fresh live interpretation through actual Chrome Gradio UI; browser actions only where permitted": 21,
+    "Recorded real provider response replay through corrected compiler and actual Chrome workers; NOT fresh live interpretation": 4,
+    "Validated deterministic explicit-URL/section grammar in actual Chrome through configured Gradio app; no LLM interpretation claimed": 1,
+    "Local fixture procedure using actual application components; no fresh LLM interpretation": 5,
+    "Local fixture: real Gradio Stop during slow browser search and actual recovery command": 1,
+    "Actual Chrome with two independent Gradio sessions, deterministic/trained fallback; no live LLM": 1,
+    "Synthetic audio upload/transcription plus fresh live LLM and Chrome supplement; physical microphone not executed": 1,
+    "Controlled loopback HTTP reasoning-service fixture through actual Chrome Gradio UI; no real key and no external provider call": 1
+  }
+}

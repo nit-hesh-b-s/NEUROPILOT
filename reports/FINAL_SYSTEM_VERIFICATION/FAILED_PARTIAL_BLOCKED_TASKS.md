@@ -40,8 +40,8 @@ Earlier failures are also retained in the complete report and original phase JSO
 - None: None; [acceptance_recorded_replays.json](acceptance_recorded_replays.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed. 
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: request a single approval for all three downloads with exact URLs, filenames, destination and size limits Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T192558_5019c92f\trace.jsonl 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  External LLM API HTTP 503. Check the key, model access or quota; no action executed.
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: request a single approval for all three downloads with exact URLs, filenames, destination and size limits Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T192558_5019c92f\trace.jsonl
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -78,7 +78,7 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PASS; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: show proposed destination Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191344_27ecb461\trace.jsonl 
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: show proposed destination Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191344_27ecb461\trace.jsonl
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 
@@ -108,8 +108,8 @@ Actual interpreted fields, validated plan, record metadata, postconditions, timi
 - acceptance_live_final: PARTIAL; [acceptance_live_final.json](acceptance_live_final.json)
 
 **Encountered errors (preserved):**
--  — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: include only genuinely relevant matches Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191513_c98e30b7\trace.jsonl 
--  — PARTIAL_SUCCESS  Some requested operations remain incomplete; see the recorded issues below.  Supported constraint validated against the executor: include only genuinely relevant matches  Supported constraint validated against the executor: Exact phrase retained as one quoted source-search term  Only 0 qualifying papers in the inspected candidate pool; requested 20. No substitutes were invented.  Date filter uses initial submission dates within {'start': None, 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate.  
+- — FAILED  Some requested operations remain incomplete; see the recorded issues below.  The current executor cannot satisfy: include only genuinely relevant matches Diagnostic trace: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\artifacts\interpretation_failures\20261208T191513_c98e30b7\trace.jsonl
+- — PARTIAL_SUCCESS  Some requested operations remain incomplete; see the recorded issues below.  Supported constraint validated against the executor: include only genuinely relevant matches  Supported constraint validated against the executor: Exact phrase retained as one quoted source-search term  Only 0 qualifying papers in the inspected candidate pool; requested 20. No substitutes were invented.  Date filter uses initial submission dates within {'start': None, 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate.
 
 Actual interpreted fields, validated plan, record metadata, postconditions, timings and retry fields are stored in the linked machine evidence. Missing fields are not invented.
 

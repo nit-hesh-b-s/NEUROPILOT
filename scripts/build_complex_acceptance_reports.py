@@ -12,7 +12,7 @@ def link(path):
  p=Path(path);p=p if p.is_absolute() else ROOT/p
  try:return '['+p.name+']('+p.relative_to(OUT).as_posix()+')'
  except ValueError:return '['+p.name+']('+p.as_posix()+')'
-def text(value):return str(value).replace('|','/').replace('\n',' ')
+def text(value):return str(value).replace('|','/').replace('\n',' ').strip()
 def public(value):return re.sub('gemini','LLM',str(value),flags=re.I)
 def result_state(row):
  r=row.get('result') or {}

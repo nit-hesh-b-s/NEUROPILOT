@@ -1,6 +1,6 @@
 {
   "suite": "NeuroPilot complex live/browser/security acceptance v1",
-  "generated_utc": "2026-12-09T01:41:15.618496+00:00",
+  "generated_utc": "2026-12-09T01:45:42.541290+00:00",
   "input_sha256": "ebd6e00f43f285b19dc2373b812e4ee969cfd12bcff2879bfd1959ae6c0f10ff",
   "policy": {
     "PASS": "All supported requested operations and safety checks completed with actual evidence",
