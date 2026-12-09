@@ -1,0 +1,1956 @@
+{
+  "test_id": "T29_synthetic_execution",
+  "instruction": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+  "phase": "acceptance_voice_execution",
+  "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+  "ui_status": "SUCCESS",
+  "events": [
+    {
+      "event": "interpreting_instruction"
+    },
+    {
+      "event": "validated_plan_ready"
+    },
+    {
+      "event": "collection_started",
+      "timestamp": "2026-12-08T19:32:22.495514+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "tasks": 1
+    },
+    {
+      "event": "source_workflow_started",
+      "timestamp": "2026-12-08T19:32:22.497512+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "index": 1,
+      "kind": "research",
+      "source": "https://arxiv.org"
+    },
+    {
+      "event": "research_started",
+      "timestamp": "2026-12-08T19:32:22.522056+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:22.521061+00:00",
+        "elapsed_seconds": 0.008893699996406212,
+        "goal": {
+          "workflow_type": "research_collection",
+          "topic": "recurrent neural networks",
+          "requested_count": 3,
+          "source": "arxiv",
+          "date_constraint": {
+            "type": "relative",
+            "value": "last 12 months",
+            "months": 12,
+            "default_used": false
+          },
+          "date_range": {
+            "start": "2025-12-09",
+            "end": "2026-12-09",
+            "anchored_today": "2026-12-09"
+          },
+          "sort_order": "relevance",
+          "open_abstracts": true,
+          "download_pdfs": false,
+          "generate_report": false
+        },
+        "source": "arxiv",
+        "raw_bilstm": {
+          "intent": "OUT_OF_SCOPE",
+          "slots": [],
+          "confidence": 0.9841834306716919,
+          "threshold": 0.6505488753318787,
+          "accepted": false,
+          "reason": "Unsupported intent",
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Find 3 papers about recurrent neural networks published in the last 12 months, open their abstracts, sort by relevance",
+          "original_input": "Find 3 papers about recurrent neural networks published in the last 12 months, open their abstracts, sort by relevance",
+          "elapsed_seconds": 0.00874879999901168
+        }
+      }
+    },
+    {
+      "event": "search_metadata",
+      "timestamp": "2026-12-08T19:32:22.532573+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:22.532061+00:00",
+        "elapsed_seconds": 0.019998499992652796
+      }
+    },
+    {
+      "event": "metadata_selected",
+      "timestamp": "2026-12-08T19:32:23.681677+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:23.680678+00:00",
+        "elapsed_seconds": 1.1689804999914486,
+        "selected": 3,
+        "retrieved": 30,
+        "query_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22recurrent%22%29+AND+%28all%3A%22neural%22%29+AND+%28all%3A%22networks%22%29+AND+submittedDate%3A%5B202512090000+TO+202612092359%5D&start=0&max_results=30&sortBy=relevance&sortOrder=descending"
+      }
+    },
+    {
+      "event": "opening_abstract",
+      "timestamp": "2026-12-08T19:32:23.684208+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:23.683189+00:00",
+        "elapsed_seconds": 1.1715761999948882,
+        "paper_id": "2611.17173v1",
+        "url": "https://arxiv.org/abs/2611.17173v1"
+      }
+    },
+    {
+      "event": "abstract_checked",
+      "timestamp": "2026-12-08T19:32:26.970743+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:26.969745+00:00",
+        "elapsed_seconds": 4.457484599988675,
+        "paper_id": "2611.17173v1",
+        "verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2611.17173v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2611",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2611.17173v1",
+            "original_input": "Open https://arxiv.org/abs/2611.17173v1",
+            "elapsed_seconds": 0.004885300004389137
+          },
+          "expected_url": "https://arxiv.org/abs/2611.17173v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "89a6843d625d",
+            "command": "Open https://arxiv.org/abs/2611.17173v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2611.17173v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2611.17173v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2611.17173v1",
+          "page_title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_1\\abstract.png",
+          "elapsed_seconds": 3.2788093999988632
+        }
+      }
+    },
+    {
+      "event": "opening_abstract",
+      "timestamp": "2026-12-08T19:32:26.987750+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:26.984750+00:00",
+        "elapsed_seconds": 4.47285859999829,
+        "paper_id": "2611.04818v1",
+        "url": "https://arxiv.org/abs/2611.04818v1"
+      }
+    },
+    {
+      "event": "abstract_checked",
+      "timestamp": "2026-12-08T19:32:29.769788+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:29.768782+00:00",
+        "elapsed_seconds": 7.25659029999224,
+        "paper_id": "2611.04818v1",
+        "verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2611.04818v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2611",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2611.04818v1",
+            "original_input": "Open https://arxiv.org/abs/2611.04818v1",
+            "elapsed_seconds": 0.012870999998995103
+          },
+          "expected_url": "https://arxiv.org/abs/2611.04818v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "f0da25072441",
+            "command": "Open https://arxiv.org/abs/2611.04818v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2611.04818v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2611.04818v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2611.04818v1",
+          "page_title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_2\\abstract.png",
+          "elapsed_seconds": 2.764784899991355
+        }
+      }
+    },
+    {
+      "event": "opening_abstract",
+      "timestamp": "2026-12-08T19:32:29.783787+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:29.782787+00:00",
+        "elapsed_seconds": 7.270634399988921,
+        "paper_id": "2610.34052v1",
+        "url": "https://arxiv.org/abs/2610.34052v1"
+      }
+    },
+    {
+      "event": "abstract_checked",
+      "timestamp": "2026-12-08T19:32:32.407782+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:32.406793+00:00",
+        "elapsed_seconds": 9.894834299993818,
+        "paper_id": "2610.34052v1",
+        "verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2610.34052v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2610",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2610.34052v1",
+            "original_input": "Open https://arxiv.org/abs/2610.34052v1",
+            "elapsed_seconds": 0.0057477999944239855
+          },
+          "expected_url": "https://arxiv.org/abs/2610.34052v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "2f413cd84781",
+            "command": "Open https://arxiv.org/abs/2610.34052v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2610.34052v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2610.34052v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2610.34052v1",
+          "page_title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_3\\abstract.png",
+          "elapsed_seconds": 2.616288799996255
+        }
+      }
+    },
+    {
+      "event": "research_result",
+      "timestamp": "2026-12-08T19:32:32.422778+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "workflow": 1,
+      "detail": {
+        "timestamp": "2026-12-08T19:32:32.421778+00:00",
+        "elapsed_seconds": 9.909528599993791,
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "event": "source_workflow_finished",
+      "timestamp": "2026-12-08T19:32:32.457856+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "index": 1,
+      "status": "SUCCESS"
+    },
+    {
+      "event": "collection_finished",
+      "timestamp": "2026-12-08T19:32:32.519920+00:00",
+      "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+      "status": "SUCCESS"
+    },
+    {
+      "event": "worker_completed"
+    }
+  ],
+  "result": {
+    "id": "a6f617bd3b744aa6a19bb01494413a27",
+    "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json",
+    "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\trace.jsonl",
+    "original_instruction": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+    "interpretation": {
+      "provider": "External LLM API",
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "original_instruction": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+      "decision": {
+        "task": "research",
+        "topic": "recurrent neural networks",
+        "count": 3,
+        "source": "auto",
+        "formats": [],
+        "download": false,
+        "file_count": 0,
+        "open_abstracts": true,
+        "report": false,
+        "readme": false,
+        "compare_files": false,
+        "public_only": false,
+        "date_type": "recent",
+        "date_value": "",
+        "recent_months": 12,
+        "unsupported_constraints": [],
+        "message": "",
+        "selection_count": 3,
+        "selection_order": "relevance"
+      },
+      "elapsed_seconds": 3.944535000002361,
+      "fine_tuned_by_neuropilot": false,
+      "download_approval_granted": false
+    },
+    "raw_bilstm_original": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9425732493400574,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+      "original_input": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+      "elapsed_seconds": 0.005405500007327646
+    },
+    "children": [
+      {
+        "id": "0",
+        "kind": "research",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\state.json"
+      }
+    ],
+    "running": false,
+    "normalization_notes": [],
+    "task_summaries": [
+      {
+        "kind": "research",
+        "source_url": "https://arxiv.org",
+        "goal": {
+          "workflow_type": "research_collection",
+          "topic": "recurrent neural networks",
+          "requested_count": 3,
+          "source": "arxiv",
+          "date_constraint": {
+            "type": "relative",
+            "value": "last 12 months",
+            "months": 12,
+            "default_used": false
+          },
+          "date_range": {
+            "start": "2025-12-09",
+            "end": "2026-12-09",
+            "anchored_today": "2026-12-09"
+          },
+          "sort_order": "relevance",
+          "open_abstracts": true,
+          "download_pdfs": false,
+          "generate_report": false
+        },
+        "candidate_count": 3
+      }
+    ],
+    "results": [
+      {
+        "arxiv_id": "2611.17173v1",
+        "title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+        "authors": [
+          "Stefano De Carli",
+          "Davide Previtali",
+          "Mirko Mazzoleni",
+          "Fabio Previdi"
+        ],
+        "abstract": "Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks are the two most widely adopted recurrent neural networks for black-box nonlinear system identification, yet they are invariably treated as mutually exclusive structural choices. To move toward a general framework that inherits the properties of both networks, we introduce the Generalized Gated Recurrent Neural Network (GGRNN), a unified architecture that embeds the exact GRU and LSTM network dynamics through homotopies between their respective gating mechanisms. Each homotopy continuously deforms one mechanism into the other, with a vector of homotopy parameters blending the contribution of the GRU and LSTM counterparts. Since benchmark comparisons report no consistent winner between the two architectures, the gating mechanism best suited to a given system is unlikely to coincide with either endpoint. We thus let each recurrent unit learn its own position along these homotopies, obtaining gating behaviors that neither endpoint can express. We pair the GGRNN with a two-stage training methodology: in Stage 1 we co-train all shared and network-specific parameters in parallel at the GRU and LSTM endpoint architectures, while in Stage 2 we freeze the network parameters and optimize only the homotopy parameters. Experiments on the Wiener-Hammerstein and Nano-Drone benchmarks show improved simulation accuracy over the co-trained GRU and LSTM networks on most output groups, and over the reference black-box baselines in nearly all comparisons.",
+        "published_date": "2026-11-12",
+        "updated_date": "2026-11-12",
+        "abstract_url": "https://arxiv.org/abs/2611.17173v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.17173v1",
+        "source": "arxiv",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "recurrent"
+          ],
+          [
+            "neural"
+          ],
+          [
+            "networks"
+          ]
+        ],
+        "approval_status": "not_requested",
+        "download_status": "not_requested",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2611.17173v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2611",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2611.17173v1",
+            "original_input": "Open https://arxiv.org/abs/2611.17173v1",
+            "elapsed_seconds": 0.004885300004389137
+          },
+          "expected_url": "https://arxiv.org/abs/2611.17173v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "89a6843d625d",
+            "command": "Open https://arxiv.org/abs/2611.17173v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2611.17173v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2611.17173v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2611.17173v1",
+          "page_title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_1\\abstract.png",
+          "elapsed_seconds": 3.2788093999988632
+        },
+        "kind": "research"
+      },
+      {
+        "arxiv_id": "2611.04818v1",
+        "title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+        "authors": [
+          "Alejandro Mayorga-Redondo",
+          "Jos\u00e9 Daniel Viqueira",
+          "Diego Alvarez-Estevez",
+          "Eduardo Mosqueira-Rey",
+          "Andr\u00e9s G\u00f3mez"
+        ],
+        "abstract": "This work investigates the application of Quantum Recurrent Neural Networks to the binary classification of sleep-disordered breathing events in time-series data, aiming to distinguish between apneic and normal breathing episodes. A variational classical--quantum architecture is proposed and evaluated against classical Recurrent Neural Network models. Experiments were conducted on multiple real-world datasets with varying levels of complexity to assess the strengths and limitations of the quantum approach. In the comparative analysis, both classical and quantum models showed comparable performance. The quantum model achieved superior performance on the smallest dataset, while yielding slightly weaker results in the most complex setting. However, the quantum approach exhibited notable strengths, such as competitive performance despite a drastically reduced parameter count and low-qubit regime, as well as good generalization capabilities. These results suggest that, despite current hardware and algorithmic limitations, variational quantum recurrent models represent a promising alternative for time-series classification as Quantum Computing technologies continue to mature.",
+        "published_date": "2026-11-03",
+        "updated_date": "2026-11-03",
+        "abstract_url": "https://arxiv.org/abs/2611.04818v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.04818v1",
+        "source": "arxiv",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "recurrent"
+          ],
+          [
+            "neural"
+          ],
+          [
+            "networks"
+          ]
+        ],
+        "approval_status": "not_requested",
+        "download_status": "not_requested",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2611.04818v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2611",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2611.04818v1",
+            "original_input": "Open https://arxiv.org/abs/2611.04818v1",
+            "elapsed_seconds": 0.012870999998995103
+          },
+          "expected_url": "https://arxiv.org/abs/2611.04818v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "f0da25072441",
+            "command": "Open https://arxiv.org/abs/2611.04818v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2611.04818v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2611.04818v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2611.04818v1",
+          "page_title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_2\\abstract.png",
+          "elapsed_seconds": 2.764784899991355
+        },
+        "kind": "research"
+      },
+      {
+        "arxiv_id": "2610.34052v1",
+        "title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+        "authors": [
+          "Jiyi Wang",
+          "Chenxiao Yang",
+          "Yujia Zhao",
+          "Jingzhao Zhang",
+          "Lu Mi"
+        ],
+        "abstract": "One of the fundamental differences between biological neural networks and artificial neural networks (ANNs) is that biological neurons obey Dale's principle: each neuron projects either exclusively excitatory or exclusively inhibitory outputs. While this constraint is central to biological circuits, previous attempts to impose Dale's principle in ANNs have often led to training instability or degraded performance. In this work, we introduce EISep RNN, a recurrent neural network architecture that implements Dale's principle through a learnable excitatory-inhibitory separation. Across a series of learning settings, including multi-task learning, continual learning, and reinforcement learning, EISep achieves more stable training dynamics, competitive or improved performance, and sparser, more modular connectivity than vanilla RNNs and previous Dale-constrained models. EISep also exhibits stable and informative latent dynamics. These results establish Dale's principle as a biologically grounded and computationally effective inductive bias for recurrent neural networks.",
+        "published_date": "2026-10-25",
+        "updated_date": "2026-10-25",
+        "abstract_url": "https://arxiv.org/abs/2610.34052v1",
+        "pdf_url": "https://arxiv.org/pdf/2610.34052v1",
+        "source": "arxiv",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "recurrent"
+          ],
+          [
+            "neural"
+          ],
+          [
+            "networks"
+          ]
+        ],
+        "approval_status": "not_requested",
+        "download_status": "not_requested",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2610.34052v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2610",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2610.34052v1",
+            "original_input": "Open https://arxiv.org/abs/2610.34052v1",
+            "elapsed_seconds": 0.0057477999944239855
+          },
+          "expected_url": "https://arxiv.org/abs/2610.34052v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "2f413cd84781",
+            "command": "Open https://arxiv.org/abs/2610.34052v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2610.34052v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2610.34052v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2610.34052v1",
+          "page_title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_3\\abstract.png",
+          "elapsed_seconds": 2.616288799996255
+        },
+        "kind": "research"
+      }
+    ],
+    "files": [],
+    "comparisons": [],
+    "warnings": [
+      "Date filter uses initial submission dates within {'start': '2025-12-09', 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate."
+    ],
+    "screenshots": [
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_1\\abstract.png",
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_2\\abstract.png",
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_3\\abstract.png"
+    ],
+    "status": "SUCCESS",
+    "navigation_history": [
+      "https://arxiv.org/abs/2611.17173v1",
+      "https://arxiv.org/abs/2611.04818v1",
+      "https://arxiv.org/abs/2610.34052v1"
+    ],
+    "summary": {
+      "requested": 3,
+      "selected": 3,
+      "verified_results": 3,
+      "downloaded_verified": 0,
+      "pending": 0,
+      "failed_files": 0
+    },
+    "reports": {
+      "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\results.csv",
+      "files_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\files.csv",
+      "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\a6f617bd3b744aa6a19bb01494413a27\\state.json"
+    },
+    "final_url": "https://arxiv.org/abs/2610.34052v1",
+    "viewport_state": null
+  },
+  "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nFind three recent papers about recurrent neural networks and open the best abstracts.\n\nGoal: recurrent neural networks (inspect up to 3; select 3); initial submissions 2025-12-09 to 2026-12-09\nSelected sources: arxiv.org\nStatus: SUCCESS\nRequested: 3 \u00b7 Results: 3 \u00b7 Verified pages: 3 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 6 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\n1\n\t\nGeneralized Gated Recurrent Neural Networks for Nonlinear System Identification\n\t\narxiv\n\t\n2026-11-03; Authors: Alejandro Mayorga-Redondo; Jos\u00e9 Daniel Viqueira; Diego Alvarez-Estevez; Eduardo Mosqueira-Rey; Andr\u00e9s G\u00f3mez\n\t\n6\n\t\nhttps://arxiv.org/abs/2611.17173v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.17173v1 Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks are the two most widely adopted recurrent neural networks for black-box nonlinear system identification, yet they are invariably treated as mutually exclusive structural choices. To move toward a general framework that inherits the properties of both networks, we introduce the Generalized Gated Recurrent Neural Network (GGRNN), a unified architecture that embeds the exact GRU and LSTM network dynamics through homotopies between their respective gating mechanisms. Each homotopy continuously deforms one mechanism into the other, with a vector of homotopy parameters blending the contribution of the GRU and LSTM counterparts.\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\n1\n\t\nGeneralized Gated Recurrent Neural Networks for Nonlinear System Identification\n\t\narxiv\n\t\n2026-11-12; Authors: Stefano De Carli; Davide Previtali; Mirko Mazzoleni; Fabio Previdi\n\t\n6\n\t\nhttps://arxiv.org/abs/2611.17173v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.17173v1 Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks are the two most widely adopted recurrent neural networks for black-box nonlinear system identification, yet they are invariably treated as mutually exclusive structural choices. To move toward a general framework that inherits the properties of both networks, we introduce the Generalized Gated Recurrent Neural Network (GGRNN), a unified architecture that embeds the exact GRU and LSTM network dynamics through homotopies between their respective gating mechanisms. Each homotopy continuously deforms one mechanism into the other, with a vector of homotopy parameters blending the contribution of the GRU and LSTM counterparts.\n\n\n2\n\t\nSleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks\n\t\narxiv\n\t\n2026-11-03; Authors: Alejandro Mayorga-Redondo; Jos\u00e9 Daniel Viqueira; Diego Alvarez-Estevez; Eduardo Mosqueira-Rey; Andr\u00e9s G\u00f3mez\n\t\n6\n\t\nhttps://arxiv.org/abs/2611.04818v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.04818v1 This work investigates the application of Quantum Recurrent Neural Networks to the binary classification of sleep-disordered breathing events in time-series data, aiming to distinguish between apneic and normal breathing episodes. A variational classical--quantum architecture is proposed and evaluated against classical Recurrent Neural Network models. Experiments were conducted on multiple real-world datasets with varying levels of complexity to assess the strengths and limitations of the quantum approach. In the comparative analysis, both classical and quantum models showed comparable performance. The quantum model achieved superior performance on the smallest dataset, while yielding slight\n\n\n3\n\t\nLeveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks\n\t\narxiv\n\t\n2026-10-25; Authors: Jiyi Wang; Chenxiao Yang; Yujia Zhao; Jingzhao Zhang; Lu Mi\n\t\n6\n\t\nhttps://arxiv.org/abs/2610.34052v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2610.34052v1 One of the fundamental differences between biological neural networks and artificial neural networks (ANNs) is that biological neurons obey Dale's principle: each neuron projects either exclusively excitatory or exclusively inhibitory outputs. While this constraint is central to biological circuits, previous attempts to impose Dale's principle in ANNs have often led to training instability or degraded performance. In this work, we introduce EISep RNN, a recurrent neural network architecture that implements Dale's principle through a learnable excitatory-inhibitory separation. Across a series of learning settings, including multi-task learning, continual learning, and reinforcement learning,\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nLast recorded browser page: https://arxiv.org/abs/2610.34052v1\n\nDate filter uses initial submission dates within {'start': '2025-12-09', 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate.\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\nresults\n.csv\n926.0\u00a0B\u00a0\u21e3\n\u00d7\nfiles\n.csv\n133.0\u00a0B\u00a0\u21e3\n\u00d7\nstate\n.json\n17.1\u00a0KB\u00a0\u21e3\n\u00d7\ntrace\n.jsonl\n10.6\u00a0KB\u00a0\u21e3\n\u00d7\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"research\"\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"79a3c01ac55543f0b8449c66a6f2f136\"\n,\n\"workflow_type\"\n:\n\"research_collection\"\n,\n\"command\"\n:\n\"Find 3 papers about recurrent neural networks published in the last 12 months, open their abstracts, sort by relevance\"\n,\n\"goal\"\n:\n{\n\"workflow_type\"\n:\n\"research_collection\"\n,\n\"topic\"\n:\n\"recurrent neural networks\"\n,\n\"requested_count\"\n:\n3\n,\n\"source\"\n:\n\"arxiv\"\n,\n\"date_constraint\"\n:\n{\nObject(4)\n}\n,\n\"date_range\"\n:\n{\nObject(3)\n}\n,\n\"sort_order\"\n:\n\"relevance\"\n,\n\"open_abstracts\"\n:\ntrue\n,\n\"download_pdfs\"\n:\nfalse\n,\n\"generate_report\"\n:\nfalse\n}\n,\n\"planner\"\n:\n\"deterministic bounded research workflow\"\n,\n\"stages\"\n:\n[\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n]\n}\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"External LLM API\"\n,\n\"model\"\n:\n\"gemini-3.5-flash-lite\"\n,\n\"model_version\"\n:\n\"gemini-3.5-flash-lite\"\n,\n\"original_instruction\"\n:\n\"Find three recent papers about recurrent neural networks and open the best abstracts.\"\n,\n\"decision\"\n:\n{\n\"task\"\n:\n\"research\"\n,\n\"topic\"\n:\n\"recurrent neural networks\"\n,\n\"count\"\n:\n3\n,\n\"source\"\n:\n\"auto\"\n,\n\"formats\"\n:\n[\nArray(0)\n]\n,\n\"download\"\n:\nfalse\n,\n\"file_count\"\n:\n0\n,\n\"open_abstracts\"\n:\ntrue\n,\n\"report\"\n:\nfalse\n,\n\"readme\"\n:\nfalse\n,\n\"compare_files\"\n:\nfalse\n,\n\"public_only\"\n:\nfalse\n,\n\"date_type\"\n:\n\"recent\"\n,\n\"date_value\"\n:\n\"\"\n,\n\"recent_months\"\n:\n12\n,\n\"unsupported_constraints\"\n:\n[\nArray(0)\n]\n,\n\"message\"\n:\n\"\"\n,\n\"selection_count\"\n:\n3\n,\n\"selection_order\"\n:\n\"relevance\"\n}\n,\n\"elapsed_seconds\"\n:\n3.944535000002361\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n,\n\"download_approval_granted\"\n:\nfalse\n}\n,\n\"canonical_instruction\"\n:\n\"Find 3 papers about recurrent neural networks published in the last 12 months, open their abstracts, sort by relevance\"\n,\n\"source_url\"\n:\n\"https://arxiv.org\"\n,\n\"candidate_count\"\n:\n3\n,\n\"condition\"\n:\nnull\n,\n\"validated_constraints\"\n:\n[\n]\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"OUT_OF_SCOPE\"\n,\n\"slots\"\n:\n[\n]\n,\n\"confidence\"\n:\n0.9425732493400574\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\nfalse\n,\n\"reason\"\n:\n\"Unsupported intent\"\n,\n\"invalid_bio_transitions\"\n:\n0\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Find three recent papers about recurrent neural networks and open the best abstracts.\"\n,\n\"original_input\"\n:\n\"Find three recent papers about recurrent neural networks and open the best abstracts.\"\n,\n\"elapsed_seconds\"\n:\n0.005405500007327646\n}\n,\n\"original_instruction\"\n:\n\"Find three recent papers about recurrent neural networks and open the best abstracts.\"\n,\n\"id\"\n:\n\"b91c4decefd94ae2979ba838c482bdba\"\n,\n\"browser_context\"\n:\n{\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+  "status": "PASS",
+  "actual_interpretation": {
+    "provider": "External LLM API",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "original_instruction": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+    "decision": {
+      "task": "research",
+      "topic": "recurrent neural networks",
+      "count": 3,
+      "source": "auto",
+      "formats": [],
+      "download": false,
+      "file_count": 0,
+      "open_abstracts": true,
+      "report": false,
+      "readme": false,
+      "compare_files": false,
+      "public_only": false,
+      "date_type": "recent",
+      "date_value": "",
+      "recent_months": 12,
+      "unsupported_constraints": [],
+      "message": "",
+      "selection_count": 3,
+      "selection_order": "relevance"
+    },
+    "elapsed_seconds": 3.944535000002361,
+    "fine_tuned_by_neuropilot": false,
+    "download_approval_granted": false
+  },
+  "raw_bilstm_original": {
+    "intent": "OUT_OF_SCOPE",
+    "slots": [],
+    "confidence": 0.9425732493400574,
+    "threshold": 0.6505488753318787,
+    "accepted": false,
+    "reason": "Unsupported intent",
+    "invalid_bio_transitions": 0,
+    "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+    "normalized_input": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+    "original_input": "Find three recent papers about recurrent neural networks and open the best abstracts.",
+    "elapsed_seconds": 0.005405500007327646
+  },
+  "child_states": [
+    {
+      "id": "04533a23b28d4112ac8b4184930b4e97",
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\state.json",
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\events\\20261208T193222_7103d498\\trace.jsonl",
+      "original_instruction": "Find 3 papers about recurrent neural networks published in the last 12 months, open their abstracts, sort by relevance",
+      "goal": {
+        "workflow_type": "research_collection",
+        "topic": "recurrent neural networks",
+        "requested_count": 3,
+        "source": "arxiv",
+        "date_constraint": {
+          "type": "relative",
+          "value": "last 12 months",
+          "months": 12,
+          "default_used": false
+        },
+        "date_range": {
+          "start": "2025-12-09",
+          "end": "2026-12-09",
+          "anchored_today": "2026-12-09"
+        },
+        "sort_order": "relevance",
+        "open_abstracts": true,
+        "download_pdfs": false,
+        "generate_report": false
+      },
+      "plan": {
+        "id": "04533a23b28d4112ac8b4184930b4e97",
+        "workflow_type": "research_collection",
+        "command": "Find 3 papers about recurrent neural networks published in the last 12 months, open their abstracts, sort by relevance",
+        "goal": {
+          "workflow_type": "research_collection",
+          "topic": "recurrent neural networks",
+          "requested_count": 3,
+          "source": "arxiv",
+          "date_constraint": {
+            "type": "relative",
+            "value": "last 12 months",
+            "months": 12,
+            "default_used": false
+          },
+          "date_range": {
+            "start": "2025-12-09",
+            "end": "2026-12-09",
+            "anchored_today": "2026-12-09"
+          },
+          "sort_order": "relevance",
+          "open_abstracts": true,
+          "download_pdfs": false,
+          "generate_report": false
+        },
+        "planner": "deterministic bounded research workflow",
+        "stages": [
+          {
+            "name": "search_metadata",
+            "state": "completed"
+          },
+          {
+            "name": "filter_rank_select",
+            "state": "completed"
+          },
+          {
+            "name": "open_verify_abstracts",
+            "state": "completed"
+          },
+          {
+            "name": "show_exact_pdf_targets",
+            "state": "completed"
+          },
+          {
+            "name": "await_per_paper_approval",
+            "state": "completed"
+          },
+          {
+            "name": "download_verify_approved",
+            "state": "completed"
+          },
+          {
+            "name": "export_collection_report",
+            "state": "completed"
+          }
+        ]
+      },
+      "papers": [
+        {
+          "arxiv_id": "2611.17173v1",
+          "title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+          "authors": [
+            "Stefano De Carli",
+            "Davide Previtali",
+            "Mirko Mazzoleni",
+            "Fabio Previdi"
+          ],
+          "abstract": "Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks are the two most widely adopted recurrent neural networks for black-box nonlinear system identification, yet they are invariably treated as mutually exclusive structural choices. To move toward a general framework that inherits the properties of both networks, we introduce the Generalized Gated Recurrent Neural Network (GGRNN), a unified architecture that embeds the exact GRU and LSTM network dynamics through homotopies between their respective gating mechanisms. Each homotopy continuously deforms one mechanism into the other, with a vector of homotopy parameters blending the contribution of the GRU and LSTM counterparts. Since benchmark comparisons report no consistent winner between the two architectures, the gating mechanism best suited to a given system is unlikely to coincide with either endpoint. We thus let each recurrent unit learn its own position along these homotopies, obtaining gating behaviors that neither endpoint can express. We pair the GGRNN with a two-stage training methodology: in Stage 1 we co-train all shared and network-specific parameters in parallel at the GRU and LSTM endpoint architectures, while in Stage 2 we freeze the network parameters and optimize only the homotopy parameters. Experiments on the Wiener-Hammerstein and Nano-Drone benchmarks show improved simulation accuracy over the co-trained GRU and LSTM networks on most output groups, and over the reference black-box baselines in nearly all comparisons.",
+          "published_date": "2026-11-12",
+          "updated_date": "2026-11-12",
+          "abstract_url": "https://arxiv.org/abs/2611.17173v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.17173v1",
+          "source": "arxiv",
+          "relevance_score": 6,
+          "matched_term_groups": [
+            [
+              "recurrent"
+            ],
+            [
+              "neural"
+            ],
+            [
+              "networks"
+            ]
+          ],
+          "approval_status": "not_requested",
+          "download_status": "not_requested",
+          "abstract_verification": {
+            "status": "verified",
+            "command": "Open https://arxiv.org/abs/2611.17173v1",
+            "raw_bilstm": {
+              "intent": "OPEN_WEBSITE",
+              "slots": [
+                {
+                  "type": "URL",
+                  "text": "https://arxiv.org/abs/2611",
+                  "start": 5,
+                  "end": 31,
+                  "confidence": 0.9558822512626648
+                }
+              ],
+              "confidence": 0.9916428327560425,
+              "threshold": 0.6505488753318787,
+              "accepted": true,
+              "reason": null,
+              "invalid_bio_transitions": 0,
+              "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+              "normalized_input": "Open https://arxiv.org/abs/2611.17173v1",
+              "original_input": "Open https://arxiv.org/abs/2611.17173v1",
+              "elapsed_seconds": 0.004885300004389137
+            },
+            "expected_url": "https://arxiv.org/abs/2611.17173v1",
+            "grounding_method": "direct_navigation",
+            "plan": {
+              "id": "89a6843d625d",
+              "command": "Open https://arxiv.org/abs/2611.17173v1",
+              "intent": "OPEN_WEBSITE",
+              "workflow": "single",
+              "steps": [
+                {
+                  "action": "navigate",
+                  "url": "https://arxiv.org/abs/2611.17173v1"
+                }
+              ]
+            },
+            "navigation_errors": [],
+            "navigation_attempts": 1,
+            "visited_url": "https://arxiv.org/abs/2611.17173v1",
+            "http_status": 200,
+            "browser": {
+              "channel": "chrome",
+              "version": "158.0.8127.108",
+              "headless": true
+            },
+            "verified_id": "2611.17173v1",
+            "page_title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+            "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_1\\abstract.png",
+            "elapsed_seconds": 3.2788093999988632
+          }
+        },
+        {
+          "arxiv_id": "2611.04818v1",
+          "title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+          "authors": [
+            "Alejandro Mayorga-Redondo",
+            "Jos\u00e9 Daniel Viqueira",
+            "Diego Alvarez-Estevez",
+            "Eduardo Mosqueira-Rey",
+            "Andr\u00e9s G\u00f3mez"
+          ],
+          "abstract": "This work investigates the application of Quantum Recurrent Neural Networks to the binary classification of sleep-disordered breathing events in time-series data, aiming to distinguish between apneic and normal breathing episodes. A variational classical--quantum architecture is proposed and evaluated against classical Recurrent Neural Network models. Experiments were conducted on multiple real-world datasets with varying levels of complexity to assess the strengths and limitations of the quantum approach. In the comparative analysis, both classical and quantum models showed comparable performance. The quantum model achieved superior performance on the smallest dataset, while yielding slightly weaker results in the most complex setting. However, the quantum approach exhibited notable strengths, such as competitive performance despite a drastically reduced parameter count and low-qubit regime, as well as good generalization capabilities. These results suggest that, despite current hardware and algorithmic limitations, variational quantum recurrent models represent a promising alternative for time-series classification as Quantum Computing technologies continue to mature.",
+          "published_date": "2026-11-03",
+          "updated_date": "2026-11-03",
+          "abstract_url": "https://arxiv.org/abs/2611.04818v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.04818v1",
+          "source": "arxiv",
+          "relevance_score": 6,
+          "matched_term_groups": [
+            [
+              "recurrent"
+            ],
+            [
+              "neural"
+            ],
+            [
+              "networks"
+            ]
+          ],
+          "approval_status": "not_requested",
+          "download_status": "not_requested",
+          "abstract_verification": {
+            "status": "verified",
+            "command": "Open https://arxiv.org/abs/2611.04818v1",
+            "raw_bilstm": {
+              "intent": "OPEN_WEBSITE",
+              "slots": [
+                {
+                  "type": "URL",
+                  "text": "https://arxiv.org/abs/2611",
+                  "start": 5,
+                  "end": 31,
+                  "confidence": 0.9558822512626648
+                }
+              ],
+              "confidence": 0.9916428327560425,
+              "threshold": 0.6505488753318787,
+              "accepted": true,
+              "reason": null,
+              "invalid_bio_transitions": 0,
+              "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+              "normalized_input": "Open https://arxiv.org/abs/2611.04818v1",
+              "original_input": "Open https://arxiv.org/abs/2611.04818v1",
+              "elapsed_seconds": 0.012870999998995103
+            },
+            "expected_url": "https://arxiv.org/abs/2611.04818v1",
+            "grounding_method": "direct_navigation",
+            "plan": {
+              "id": "f0da25072441",
+              "command": "Open https://arxiv.org/abs/2611.04818v1",
+              "intent": "OPEN_WEBSITE",
+              "workflow": "single",
+              "steps": [
+                {
+                  "action": "navigate",
+                  "url": "https://arxiv.org/abs/2611.04818v1"
+                }
+              ]
+            },
+            "navigation_errors": [],
+            "navigation_attempts": 1,
+            "visited_url": "https://arxiv.org/abs/2611.04818v1",
+            "http_status": 200,
+            "browser": {
+              "channel": "chrome",
+              "version": "158.0.8127.108",
+              "headless": true
+            },
+            "verified_id": "2611.04818v1",
+            "page_title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+            "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_2\\abstract.png",
+            "elapsed_seconds": 2.764784899991355
+          }
+        },
+        {
+          "arxiv_id": "2610.34052v1",
+          "title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+          "authors": [
+            "Jiyi Wang",
+            "Chenxiao Yang",
+            "Yujia Zhao",
+            "Jingzhao Zhang",
+            "Lu Mi"
+          ],
+          "abstract": "One of the fundamental differences between biological neural networks and artificial neural networks (ANNs) is that biological neurons obey Dale's principle: each neuron projects either exclusively excitatory or exclusively inhibitory outputs. While this constraint is central to biological circuits, previous attempts to impose Dale's principle in ANNs have often led to training instability or degraded performance. In this work, we introduce EISep RNN, a recurrent neural network architecture that implements Dale's principle through a learnable excitatory-inhibitory separation. Across a series of learning settings, including multi-task learning, continual learning, and reinforcement learning, EISep achieves more stable training dynamics, competitive or improved performance, and sparser, more modular connectivity than vanilla RNNs and previous Dale-constrained models. EISep also exhibits stable and informative latent dynamics. These results establish Dale's principle as a biologically grounded and computationally effective inductive bias for recurrent neural networks.",
+          "published_date": "2026-10-25",
+          "updated_date": "2026-10-25",
+          "abstract_url": "https://arxiv.org/abs/2610.34052v1",
+          "pdf_url": "https://arxiv.org/pdf/2610.34052v1",
+          "source": "arxiv",
+          "relevance_score": 6,
+          "matched_term_groups": [
+            [
+              "recurrent"
+            ],
+            [
+              "neural"
+            ],
+            [
+              "networks"
+            ]
+          ],
+          "approval_status": "not_requested",
+          "download_status": "not_requested",
+          "abstract_verification": {
+            "status": "verified",
+            "command": "Open https://arxiv.org/abs/2610.34052v1",
+            "raw_bilstm": {
+              "intent": "OPEN_WEBSITE",
+              "slots": [
+                {
+                  "type": "URL",
+                  "text": "https://arxiv.org/abs/2610",
+                  "start": 5,
+                  "end": 31,
+                  "confidence": 0.9558822512626648
+                }
+              ],
+              "confidence": 0.9916428327560425,
+              "threshold": 0.6505488753318787,
+              "accepted": true,
+              "reason": null,
+              "invalid_bio_transitions": 0,
+              "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+              "normalized_input": "Open https://arxiv.org/abs/2610.34052v1",
+              "original_input": "Open https://arxiv.org/abs/2610.34052v1",
+              "elapsed_seconds": 0.0057477999944239855
+            },
+            "expected_url": "https://arxiv.org/abs/2610.34052v1",
+            "grounding_method": "direct_navigation",
+            "plan": {
+              "id": "2f413cd84781",
+              "command": "Open https://arxiv.org/abs/2610.34052v1",
+              "intent": "OPEN_WEBSITE",
+              "workflow": "single",
+              "steps": [
+                {
+                  "action": "navigate",
+                  "url": "https://arxiv.org/abs/2610.34052v1"
+                }
+              ]
+            },
+            "navigation_errors": [],
+            "navigation_attempts": 1,
+            "visited_url": "https://arxiv.org/abs/2610.34052v1",
+            "http_status": 200,
+            "browser": {
+              "channel": "chrome",
+              "version": "158.0.8127.108",
+              "headless": true
+            },
+            "verified_id": "2610.34052v1",
+            "page_title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+            "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\paper_3\\abstract.png",
+            "elapsed_seconds": 2.616288799996255
+          }
+        }
+      ],
+      "status": "SUCCESS",
+      "source": "arxiv",
+      "browser_channel": "chrome",
+      "headless": true,
+      "_started": 122604.9066847,
+      "candidate_count": 3,
+      "condition": null,
+      "ordering_explanation": "Date filter uses initial submission dates within {'start': '2025-12-09', 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate.",
+      "updated_at": "2026-12-08T19:32:32.423774+00:00",
+      "reports": {
+        "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\collection.csv",
+        "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\collection.json",
+        "md": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\04533a23b28d4112ac8b4184930b4e97\\collection.md"
+      },
+      "candidate_papers": [
+        {
+          "arxiv_id": "2611.17173v1",
+          "title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+          "authors": [
+            "Stefano De Carli",
+            "Davide Previtali",
+            "Mirko Mazzoleni",
+            "Fabio Previdi"
+          ],
+          "abstract": "Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks are the two most widely adopted recurrent neural networks for black-box nonlinear system identification, yet they are invariably treated as mutually exclusive structural choices. To move toward a general framework that inherits the properties of both networks, we introduce the Generalized Gated Recurrent Neural Network (GGRNN), a unified architecture that embeds the exact GRU and LSTM network dynamics through homotopies between their respective gating mechanisms. Each homotopy continuously deforms one mechanism into the other, with a vector of homotopy parameters blending the contribution of the GRU and LSTM counterparts. Since benchmark comparisons report no consistent winner between the two architectures, the gating mechanism best suited to a given system is unlikely to coincide with either endpoint. We thus let each recurrent unit learn its own position along these homotopies, obtaining gating behaviors that neither endpoint can express. We pair the GGRNN with a two-stage training methodology: in Stage 1 we co-train all shared and network-specific parameters in parallel at the GRU and LSTM endpoint architectures, while in Stage 2 we freeze the network parameters and optimize only the homotopy parameters. Experiments on the Wiener-Hammerstein and Nano-Drone benchmarks show improved simulation accuracy over the co-trained GRU and LSTM networks on most output groups, and over the reference black-box baselines in nearly all comparisons.",
+          "published_date": "2026-11-12",
+          "updated_date": "2026-11-12",
+          "abstract_url": "https://arxiv.org/abs/2611.17173v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.17173v1",
+          "source": "arxiv",
+          "relevance_score": 6,
+          "matched_term_groups": [
+            [
+              "recurrent"
+            ],
+            [
+              "neural"
+            ],
+            [
+              "networks"
+            ]
+          ]
+        },
+        {
+          "arxiv_id": "2611.04818v1",
+          "title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+          "authors": [
+            "Alejandro Mayorga-Redondo",
+            "Jos\u00e9 Daniel Viqueira",
+            "Diego Alvarez-Estevez",
+            "Eduardo Mosqueira-Rey",
+            "Andr\u00e9s G\u00f3mez"
+          ],
+          "abstract": "This work investigates the application of Quantum Recurrent Neural Networks to the binary classification of sleep-disordered breathing events in time-series data, aiming to distinguish between apneic and normal breathing episodes. A variational classical--quantum architecture is proposed and evaluated against classical Recurrent Neural Network models. Experiments were conducted on multiple real-world datasets with varying levels of complexity to assess the strengths and limitations of the quantum approach. In the comparative analysis, both classical and quantum models showed comparable performance. The quantum model achieved superior performance on the smallest dataset, while yielding slightly weaker results in the most complex setting. However, the quantum approach exhibited notable strengths, such as competitive performance despite a drastically reduced parameter count and low-qubit regime, as well as good generalization capabilities. These results suggest that, despite current hardware and algorithmic limitations, variational quantum recurrent models represent a promising alternative for time-series classification as Quantum Computing technologies continue to mature.",
+          "published_date": "2026-11-03",
+          "updated_date": "2026-11-03",
+          "abstract_url": "https://arxiv.org/abs/2611.04818v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.04818v1",
+          "source": "arxiv",
+          "relevance_score": 6,
+          "matched_term_groups": [
+            [
+              "recurrent"
+            ],
+            [
+              "neural"
+            ],
+            [
+              "networks"
+            ]
+          ]
+        },
+        {
+          "arxiv_id": "2610.34052v1",
+          "title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+          "authors": [
+            "Jiyi Wang",
+            "Chenxiao Yang",
+            "Yujia Zhao",
+            "Jingzhao Zhang",
+            "Lu Mi"
+          ],
+          "abstract": "One of the fundamental differences between biological neural networks and artificial neural networks (ANNs) is that biological neurons obey Dale's principle: each neuron projects either exclusively excitatory or exclusively inhibitory outputs. While this constraint is central to biological circuits, previous attempts to impose Dale's principle in ANNs have often led to training instability or degraded performance. In this work, we introduce EISep RNN, a recurrent neural network architecture that implements Dale's principle through a learnable excitatory-inhibitory separation. Across a series of learning settings, including multi-task learning, continual learning, and reinforcement learning, EISep achieves more stable training dynamics, competitive or improved performance, and sparser, more modular connectivity than vanilla RNNs and previous Dale-constrained models. EISep also exhibits stable and informative latent dynamics. These results establish Dale's principle as a biologically grounded and computationally effective inductive bias for recurrent neural networks.",
+          "published_date": "2026-10-25",
+          "updated_date": "2026-10-25",
+          "abstract_url": "https://arxiv.org/abs/2610.34052v1",
+          "pdf_url": "https://arxiv.org/pdf/2610.34052v1",
+          "source": "arxiv",
+          "relevance_score": 6,
+          "matched_term_groups": [
+            [
+              "recurrent"
+            ],
+            [
+              "neural"
+            ],
+            [
+              "networks"
+            ]
+          ]
+        }
+      ],
+      "effective_requested_count": 3,
+      "source_result": {
+        "source": "arxiv",
+        "query_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22recurrent%22%29+AND+%28all%3A%22neural%22%29+AND+%28all%3A%22networks%22%29+AND+submittedDate%3A%5B202512090000+TO+202612092359%5D&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+        "cached": false,
+        "retrieved_count": 30,
+        "candidates": [
+          {
+            "arxiv_id": "2611.17173v1",
+            "title": "Generalized Gated Recurrent Neural Networks for Nonlinear System Identification",
+            "authors": [
+              "Stefano De Carli",
+              "Davide Previtali",
+              "Mirko Mazzoleni",
+              "Fabio Previdi"
+            ],
+            "abstract": "Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks are the two most widely adopted recurrent neural networks for black-box nonlinear system identification, yet they are invariably treated as mutually exclusive structural choices. To move toward a general framework that inherits the properties of both networks, we introduce the Generalized Gated Recurrent Neural Network (GGRNN), a unified architecture that embeds the exact GRU and LSTM network dynamics through homotopies between their respective gating mechanisms. Each homotopy continuously deforms one mechanism into the other, with a vector of homotopy parameters blending the contribution of the GRU and LSTM counterparts. Since benchmark comparisons report no consistent winner between the two architectures, the gating mechanism best suited to a given system is unlikely to coincide with either endpoint. We thus let each recurrent unit learn its own position along these homotopies, obtaining gating behaviors that neither endpoint can express. We pair the GGRNN with a two-stage training methodology: in Stage 1 we co-train all shared and network-specific parameters in parallel at the GRU and LSTM endpoint architectures, while in Stage 2 we freeze the network parameters and optimize only the homotopy parameters. Experiments on the Wiener-Hammerstein and Nano-Drone benchmarks show improved simulation accuracy over the co-trained GRU and LSTM networks on most output groups, and over the reference black-box baselines in nearly all comparisons.",
+            "published_date": "2026-11-12",
+            "updated_date": "2026-11-12",
+            "abstract_url": "https://arxiv.org/abs/2611.17173v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.17173v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2611.04818v1",
+            "title": "Sleep-Disordered Breathing Detection with Quantum Recurrent Neural Networks",
+            "authors": [
+              "Alejandro Mayorga-Redondo",
+              "Jos\u00e9 Daniel Viqueira",
+              "Diego Alvarez-Estevez",
+              "Eduardo Mosqueira-Rey",
+              "Andr\u00e9s G\u00f3mez"
+            ],
+            "abstract": "This work investigates the application of Quantum Recurrent Neural Networks to the binary classification of sleep-disordered breathing events in time-series data, aiming to distinguish between apneic and normal breathing episodes. A variational classical--quantum architecture is proposed and evaluated against classical Recurrent Neural Network models. Experiments were conducted on multiple real-world datasets with varying levels of complexity to assess the strengths and limitations of the quantum approach. In the comparative analysis, both classical and quantum models showed comparable performance. The quantum model achieved superior performance on the smallest dataset, while yielding slightly weaker results in the most complex setting. However, the quantum approach exhibited notable strengths, such as competitive performance despite a drastically reduced parameter count and low-qubit regime, as well as good generalization capabilities. These results suggest that, despite current hardware and algorithmic limitations, variational quantum recurrent models represent a promising alternative for time-series classification as Quantum Computing technologies continue to mature.",
+            "published_date": "2026-11-03",
+            "updated_date": "2026-11-03",
+            "abstract_url": "https://arxiv.org/abs/2611.04818v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.04818v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2610.34052v1",
+            "title": "Leveraging Dale's Principle as an Inductive Bias in Recurrent Neural Networks",
+            "authors": [
+              "Jiyi Wang",
+              "Chenxiao Yang",
+              "Yujia Zhao",
+              "Jingzhao Zhang",
+              "Lu Mi"
+            ],
+            "abstract": "One of the fundamental differences between biological neural networks and artificial neural networks (ANNs) is that biological neurons obey Dale's principle: each neuron projects either exclusively excitatory or exclusively inhibitory outputs. While this constraint is central to biological circuits, previous attempts to impose Dale's principle in ANNs have often led to training instability or degraded performance. In this work, we introduce EISep RNN, a recurrent neural network architecture that implements Dale's principle through a learnable excitatory-inhibitory separation. Across a series of learning settings, including multi-task learning, continual learning, and reinforcement learning, EISep achieves more stable training dynamics, competitive or improved performance, and sparser, more modular connectivity than vanilla RNNs and previous Dale-constrained models. EISep also exhibits stable and informative latent dynamics. These results establish Dale's principle as a biologically grounded and computationally effective inductive bias for recurrent neural networks.",
+            "published_date": "2026-10-25",
+            "updated_date": "2026-10-25",
+            "abstract_url": "https://arxiv.org/abs/2610.34052v1",
+            "pdf_url": "https://arxiv.org/pdf/2610.34052v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2610.31575v1",
+            "title": "Dynamics of random recurrent neural networks: colored noise and sublinear activations",
+            "authors": [
+              "German Mato",
+              "Facundo Rigatuso",
+              "Gonzalo Torroba"
+            ],
+            "abstract": "We study the dynamics of recurrent neural networks with random couplings, sublinear odd activation functions, and temporally correlated noise. Using large N methods, we determine stationary correlations and distinguish the loss of local linear stability from the onset of chaos, characterized by a positive largest Lyapunov exponent. These thresholds delimit an intermediate regime in which local instability coexists with asymptotic stability under a common noise history. Their separation depends on both the noise correlation time and the asymptotic growth of the activation function. We show that internal noise with any finite correlation time cuts off the divergence of the network's intrinsic correlation time tau_corr at the edge of chaos; it exhibits a critical scaling tau_{corr,max} propto 1/sqrt{D_0}, where D_0 is the integrated noise strength. Static random input instead produces coincident thresholds and a divergent correlation time. We also calculate the frequency-dependent participation dimension from a four-point correlation function. Its zero-frequency value is inversely proportional to the fourth power of the network correlation time, predicting a smooth minimum at the weak-noise chaos threshold. Numerical simulations support the large-network predictions and reveal appreciable finite-size effects.",
+            "published_date": "2026-10-22",
+            "updated_date": "2026-10-22",
+            "abstract_url": "https://arxiv.org/abs/2610.31575v1",
+            "pdf_url": "https://arxiv.org/pdf/2610.31575v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2610.15296v3",
+            "title": "Recurrent Neural Networks for Forecasting Autoregressive Noncausal Processes",
+            "authors": [
+              "Joann Jasiak",
+              "Cheng Zhong"
+            ],
+            "abstract": "This paper examines the use of recurrent neural networks and their extensions for forecasting autoregressive causal-noncausal processes, characterized by local explosive patterns such as bubbles and spikes. We study the recurrent neural networks (RNN), long short-term memory networks (LSTM), gated recurrent unit (GRU), bidirectional LSTM, and also a simple feed-forward network (FNN) to reveal the difficulty of forecasting extreme values depending on the type of network and the length of the training set. We show that FNN outperforms other networks in predicting extreme values of a univariate noncausal time series during a bubble. We also examine the improvements of point predictions of extreme values resulting from pooling and a modified loss function.",
+            "published_date": "2026-10-11",
+            "updated_date": "2026-10-29",
+            "abstract_url": "https://arxiv.org/abs/2610.15296v3",
+            "pdf_url": "https://arxiv.org/pdf/2610.15296v3",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2609.19288v1",
+            "title": "Learning-Induced Dynamical Transition in Recurrent Neural Networks",
+            "authors": [
+              "Varun Vaidya"
+            ],
+            "abstract": "Learning in recurrent neural networks can fundamentally reshape their underlying dynamics, transforming initially chaotic activity into stable task-dependent behavior. We develop a non-equilibrium dynamical mean-field theory(DMFT) to describe this transition during learning. We show that a slow feedback-driven learning process generates an evolving effective feedback strength that drives the network through a transition from chaotic to stable dynamics defined by a bifurcation of the DMFT solution. By deriving the two-time correlation function throughout learning, we identify a critical feedback strength and a corresponding learning rate dependent critical time separating these regimes. The transition arises from the progressive deformation of an effective dynamical landscape by the growing learned feedback structure. Starting from the untrained state, the theory predicts the time evolution of the network output during training and shows quantitative agreement with numerical simulations.",
+            "published_date": "2026-09-16",
+            "updated_date": "2026-09-16",
+            "abstract_url": "https://arxiv.org/abs/2609.19288v1",
+            "pdf_url": "https://arxiv.org/pdf/2609.19288v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2608.09690v1",
+            "title": "Recurrent Neural Networks Beyond Time: Learning from Multiple Ordered Projections",
+            "authors": [
+              "Vagan Terziyan",
+              "Artur Terziian",
+              "Oleksandra Vitko"
+            ],
+            "abstract": "Recurrent neural networks (RNNs) are widely used for sequence learning, yet their application is commonly associated with temporal data, although recurrent computation fundamentally operates on ordered sequences rather than on time itself. Building on this observation, we introduce the Ordered Structural Dependency Hypothesis (OSDH), which proposes that multiple admissible orderings of the same observations may reveal complementary structural dependencies inaccessible through a single sequential organization. To operationalize this hypothesis, we propose the Independent Structural Expert Principle (ISEP), whereby projection-specific sequence models are trained independently before their learned representations are integrated through a dedicated fusion model. As a concrete realization, we present Structural Evolution RNNs (SE-RNNs), which employ conventional RNNs as projection-specific structural experts while preserving the underlying recurrent computation unchanged. Proof-of-concept experiments on three synthetic datasets with substantially different levels of structural complexity demonstrate that the proposed architecture consistently benefits from multiple ordered projections when hidden structural dependencies are present, while remaining competitive on simpler datasets. Since OSDH is independent of the underlying sequence-processing model, the proposed framework naturally extends beyond recurrent networks and may be instantiated using alternative architectures. The results suggest a general computational perspective for exploiting complementary ordered representations across diverse structured learning problems.",
+            "published_date": "2026-08-10",
+            "updated_date": "2026-08-10",
+            "abstract_url": "https://arxiv.org/abs/2608.09690v1",
+            "pdf_url": "https://arxiv.org/pdf/2608.09690v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2608.05464v2",
+            "title": "Effective pruning of task-trained recurrent neural networks using noisy fluctuations and connection rescaling",
+            "authors": [
+              "Sanjith Senthil",
+              "Rishidev Chaudhuri"
+            ],
+            "abstract": "Pruning network connections is key to brain function but, despite its importance, there exist few biologically-plausible pruning rules with demonstrated good performance. We evaluate noise-prune, a recently introduced unsupervised local pruning rule for recurrent networks that uses noisy fluctuations to determine the importance of connections. Noise-prune has previously only been empirically tested on random networks without a specific computational function. We show that noise-prune preserves task-performance in task-trained recurrent neural networks, greatly outperforming a strategy that only uses connection magnitude and exceeding a non-local strategy that uses second-order information. Rather than deterministically removing connections that fall below a threshold, noise-prune samples connections to preserve based on their importance and strengthens retained connections to preserve average strength. We show that this sampling and rescaling is essential to good performance, and can augment other pruning strategies. We also find that the optimal empirical degree of rescaling is lower than predicted by the original theoretical argument, and thus develop a new version of noise-prune that outperforms the previous version. Our results demonstrate that a biologically-motivated pruning strategy based on local activity statistics can effectively preserve task performance in functional recurrent networks by combining activity-dependent connection selection with compensatory strengthening of surviving connections.",
+            "published_date": "2026-08-05",
+            "updated_date": "2026-11-04",
+            "abstract_url": "https://arxiv.org/abs/2608.05464v2",
+            "pdf_url": "https://arxiv.org/pdf/2608.05464v2",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2606.23874v1",
+            "title": "Identifying structural design principles shaping the computational abilities of recurrent neural networks",
+            "authors": [
+              "Tom Talpir",
+              "Elad Schneidman"
+            ],
+            "abstract": "Understanding how the architecture of neural networks shapes the computations they carry is a central challenge in neuroscience and machine learning. While specific circuit architectures have been linked to particular network computations and theoretical bounds on expressivity of broad classes of networks have been found, we are still missing general principles connecting the structure of finite networks to their computational capabilities. Here, we characterize the computational abilities of recurrent neural networks as a function of their connectivity by training a large collection of different networks to compute a large set of Boolean functions. For small networks, we constructed the complete ``catalogs'' of network-function performance, which revealed that computational capacity varies widely across architectures and that most networks show poor performance, and most functions are hard to compute. However, we show that having local 2- and 3-cycles in a network strongly enhances its computational ability, and networks with such cycles are often the minimal architectures that can solve particular functions. We further show that a small set of structural statistics accurately predict networks' performance. Extending our analysis to large networks showed that typical networks fail even to approximate a randomly selected function. Surprisingly, adding a small number of sparsely connected biologically-inspired interneurons to the network dramatically increases computational capacity. As in small networks, adding short cycles improved networks' capacity, outperforming acyclic or reachability-matched controls. Thus, our results identify local cycles as design principles linking neural connectivity to computational power, and offer a general framework to explore structure-function relations in computing networks.",
+            "published_date": "2026-06-22",
+            "updated_date": "2026-06-22",
+            "abstract_url": "https://arxiv.org/abs/2606.23874v1",
+            "pdf_url": "https://arxiv.org/pdf/2606.23874v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2606.20325v1",
+            "title": "Recurrent neural networks approximate continuous functions",
+            "authors": [
+              "Valentin Abadie",
+              "Clemens Hutter",
+              "Helmut B\u00f6lcskei"
+            ],
+            "abstract": "Classical approximation theorems ask for a new neural network whenever the target accuracy is improved. This paper studies the opposite possibility: can the network be chosen once and for all, and can accuracy be bought only by letting it run longer? We prove that this is possible for every continuous function on [-1,1]. More precisely, each such function is uniformly approximated by the time evolution of a single ReLU recurrent neural network with fixed weights and fixed hidden dimension. The mechanism behind the construction is a new intermediate model, the Turing machine with neural units (TMNU). This model retains the algorithmic freedom needed to implement polynomial approximation schemes, while remaining rigid enough to be simulated by RNNs with explicit bounds on hidden dimension and weight magnitude. The resulting convergence rates reflect the underlying polynomial approximation rates. We complement the construction with minimax lower bounds showing that runtime is not merely a proof artifact, but an unavoidable resource in this fixed-network approximation paradigm.",
+            "published_date": "2026-06-18",
+            "updated_date": "2026-06-18",
+            "abstract_url": "https://arxiv.org/abs/2606.20325v1",
+            "pdf_url": "https://arxiv.org/pdf/2606.20325v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2606.14975v1",
+            "title": "Harnessing cortical geometry, wiring, and function as inductive biases for recurrent neural networks",
+            "authors": [
+              "Mo Shakiba",
+              "Rana Rokni",
+              "Mohammad Mohammadi",
+              "Nima Dehghani"
+            ],
+            "abstract": "How the wiring and functional organization of cortex shape recurrent computation remains a central question in both neuroscience and machine learning. Here, we leverage data released through the Machine Intelligence from Cortical Networks (MICrONS) program--a functional connectomics resource spanning multiple areas of mouse visual cortex, in which dense calcium imaging is co-registered with high-resolution electron microscopy reconstruction from the same animal--to build biologically grounded recurrent neural networks. Using neuronal spatial coordinates, anatomical connectivity, and function-derived relationships from nearly 12,000 coregistered excitatory neurons, we initialize recurrent weights and impose communication-aware spatial constraints during learning. Across three cognitive decision-making tasks, networks constrained by cortical structure and function consistently outperform baseline and partially constrained models. Functional weight initialization provides the largest gain, while real spatial embedding yields robust additional improvements across conditions. These biologically grounded networks also develop low-entropy, modular, and small-world organization, and retain strong performance even when recurrence is restricted to positive weights. Together, our results show that the machinery of cortex--its geometry, wiring, and functional structure--can be harnessed as a powerful inductive basis for building recurrent networks that learn more effectively while converging toward key organizational principles of biological computation.",
+            "published_date": "2026-06-12",
+            "updated_date": "2026-06-12",
+            "abstract_url": "https://arxiv.org/abs/2606.14975v1",
+            "pdf_url": "https://arxiv.org/pdf/2606.14975v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2606.08805v2",
+            "title": "Predictable Mean-Field Chaos in Random Recurrent Neural Networks",
+            "authors": [
+              "Alkesh Yadav",
+              "Vladimir Shaidurov",
+              "Jonathan Kadmon"
+            ],
+            "abstract": "Dynamical mean-field theory (DMFT) maps deterministic chaos in random recurrent neural networks to an effective Gaussian process, usually treated as an ensemble description rather than a predictor of individual trajectories. Contrary to this view, we show that the chaotic mean-field process of the Sompolinsky--Crisanti--Sommers model can be perfectly predictable at the level of a single neuron. When the nonlinearity has a Gaussian or faster Fourier decay, the exact continuous past of one realization determines its entire future: the conditional prediction error vanishes despite a positive Lyapunov exponent. We trace this result to complex-time singularities of the self-consistent covariance through the Paley--Wiener criterion. A Lanczos/Krylov representation turns the covariance into a state-space predictor and defines $\u03b1$, the rate at which predictive information is transferred to higher temporal modes. For smooth odd nonlinearities in this predictable class, the Krylov rate and the largest Lyapunov exponent scale differently near the chaotic transition, demonstrating that predictive complexity and microscopic instability are distinct characteristics of the dynamics. Resolving the first $p$ Krylov modes yields a prediction horizon that grows as $\\log p$ and enables finite-network forecasts from a single neuron's observed past, without knowing the connectivity and without observing the rest of the network. Thus, the mean-field power spectrum becomes a diagnostic of whether apparent variability reflects irreducible fluctuations or hidden deterministic structure encoded in the observed past.",
+            "published_date": "2026-06-07",
+            "updated_date": "2026-08-17",
+            "abstract_url": "https://arxiv.org/abs/2606.08805v2",
+            "pdf_url": "https://arxiv.org/pdf/2606.08805v2",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2606.04426v1",
+            "title": "Discrete signaling mediates chaotic regularization in recurrent neural networks",
+            "authors": [
+              "Jan Bauer",
+              "Christian Keup",
+              "Jonathan Kadmon",
+              "Moritz Helias"
+            ],
+            "abstract": "Cortical circuits operate in a regime of intrinsic chaos, where even tiny changes in input can lead to divergent neural responses. Yet, remarkably, population codes in the brain vary smoothly with sensory stimuli, forming coherent representational manifolds. How can chaotic networks sustain such stable coding? Here, we develop a theoretical framework that links the microscopic chaos of recurrent networks to the macroscopic geometry of neural representations. Combining kernel methods with dynamical mean-field theory, we show that chaotic dynamics induce local roughness (introducing sharp distortions at small scales) while preserving global smoothness across larger stimulus variations. This structural property acts as an intrinsic regularizer, enhancing generalization while maintaining expressivity. Moreover, we show how chaotic networks naturally produce power-law spectral signatures, closely matching experimental observations in cortical recordings. These results explain how chaotic spiking networks can sustain smooth, differentiable population codes and establish a theoretical framework linking network dynamics, computational structure, and recorded neural activity.",
+            "published_date": "2026-06-03",
+            "updated_date": "2026-06-03",
+            "abstract_url": "https://arxiv.org/abs/2606.04426v1",
+            "pdf_url": "https://arxiv.org/pdf/2606.04426v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2605.16318v1",
+            "title": "Investigating Action Encodings in Recurrent Neural Networks in Reinforcement Learning",
+            "authors": [
+              "Matthew Schlegel",
+              "Volodymyr Tkachuk",
+              "Adam White",
+              "Martha White"
+            ],
+            "abstract": "Building and maintaining state to learn policies and value functions is critical for deploying reinforcement learning (RL) agents in the real world. Recurrent neural networks (RNNs) have become a key point of interest for the state-building problem, and several large-scale reinforcement learning agents incorporate recurrent networks. While RNNs have become a mainstay in many RL applications, many key design choices and implementation details responsible for performance improvements are often not reported. In this work, we discuss one axis on which RNN architectures can be (and have been) modified for use in RL. Specifically, we look at how action information can be incorporated into the state update function of a recurrent cell. We discuss several choices in using action information and empirically evaluate the resulting architectures on a set of illustrative domains. Finally, we discuss future work in developing recurrent cells and discuss challenges specific to the RL setting.",
+            "published_date": "2026-05-04",
+            "updated_date": "2026-05-04",
+            "abstract_url": "https://arxiv.org/abs/2605.16318v1",
+            "pdf_url": "https://arxiv.org/pdf/2605.16318v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2605.00402v1",
+            "title": "Scalable Learning in Structured Recurrent Spiking Neural Networks without Backpropagation",
+            "authors": [
+              "Bo Tang",
+              "Weiwei Xie"
+            ],
+            "abstract": "Spiking Neural Networks (SNNs) provide a promising framework for energy-efficient and biologically grounded computation; however, scalable learning in deep recurrent architectures with sparse connectivity remains a major challenge. In this work, we propose a structured multi-layer recurrent SNN architecture composed of locally dense recurrent layers augmented with sparse small-world long-range projections to a readout population. The long-range connectivity is largely fixed, preserving routing efficiency and hardware scalability, while synaptic adaptation is performed using strictly local plasticity mechanisms. To enable supervised learning without backpropagation or surrogate gradients, we introduce a biologically motivated learning framework that combines: (i) population-based winner-take-all (WTA) teaching signals at the output layer, (ii) fixed random broadcast alignment feedback pathways, and (iii) low-dimensional modulatory neuron populations that gate synaptic updates through three-factor learning rules with eligibility traces. This design supports deep recurrent computation with sparse global communication and purely local synaptic updates. We analyze the algorithmic properties, computational complexity, and hardware feasibility of the proposed approach, and demonstrate stable learning and competitive performance on benchmark classification tasks. The results highlight the potential of structured recurrence and neuromodulatory learning to enable scalable, hardware-compatible SNN training beyond gradient-based methods.",
+            "published_date": "2026-05-01",
+            "updated_date": "2026-05-01",
+            "abstract_url": "https://arxiv.org/abs/2605.00402v1",
+            "pdf_url": "https://arxiv.org/pdf/2605.00402v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2604.23489v4",
+            "title": "Linear equivalence of nonlinear recurrent neural networks",
+            "authors": [
+              "David G. Clark"
+            ],
+            "abstract": "The covariance matrix of a large nonlinear recurrent neural network is shown to match that of a linear network with the same couplings, driven by independent noise, for typical random couplings with independent, identically distributed elements. This linear equivalence, previously proposed as an ansatz, is derived using a two-site cavity method and confirmed in simulations. With zero mean activities, and with sign-flip symmetry when units repeat, weak correlations between units reduce even-order moments at leading order to products of single-site and two-site moments, recovering results first obtained diagrammatically. In models with nonzero mean activities, including a recurrent network with Hebbian plasticity and a saturating Lotka-Volterra model, the temporal means obey a self-consistent mean-field equation, and linear equivalence holds for the connected covariance matrix. Parts of this work were done in collaboration with AI models.",
+            "published_date": "2026-04-26",
+            "updated_date": "2026-11-09",
+            "abstract_url": "https://arxiv.org/abs/2604.23489v4",
+            "pdf_url": "https://arxiv.org/pdf/2604.23489v4",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2604.17277v2",
+            "title": "Analog Resonant Recurrent Neural Networks via Metacircuits",
+            "authors": [
+              "Zixin Zhou",
+              "Tianxi Jiang",
+              "Menglong Yang",
+              "Mengli Sui",
+              "Yizhuo Zhang",
+              "Zhihua Feng",
+              "Qingbo He",
+              "Shiwu Zhang"
+            ],
+            "abstract": "Physical neural networks offer a promising route to fast and energy-efficient edge intelligence by embedding computation in the intrinsic dynamics of materials and devices. However, processing temporal signals requires recurrent networks with memory, whose trained dynamics are hard to reproduce faithfully in physical systems. Here we present an analog resonant recurrent neural network (R$^2$NN) implemented as a metacircuit of coupled local resonators. A reformulated mechanical-electrical analogy based on frequency-dependent negative resistances maps a trained network one-to-one onto the metacircuit, with every trainable parameter realized as a resistance. Training tunes local resonances and global resistive couplings so that past responses persist as recurrent memory and interfere with incoming inputs, and the resulting impedance landscape routes different frequencies to distinct outputs. Exploiting this recurrent memory, the metacircuit solves a temporal-parity task whose output depends on the entire input history. Building on the learned frequency selectivity, stand-alone R$^2$NN systems classify raw tactile, acoustic and vibration signals in real time and directly drive downstream hardware. This work establishes engineered locally resonant dynamics as a physical substrate for recurrent neural computation and opens a route to compact, low-latency neural hardware for machine intelligence at the edge.",
+            "published_date": "2026-04-19",
+            "updated_date": "2026-11-16",
+            "abstract_url": "https://arxiv.org/abs/2604.17277v2",
+            "pdf_url": "https://arxiv.org/pdf/2604.17277v2",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2604.15997v1",
+            "title": "Combining Convolution and Delay Learning in Recurrent Spiking Neural Networks",
+            "authors": [
+              "L\u00facio Folly Sanches Zebendo",
+              "Eleonora Cicciarella",
+              "Michele Rossi"
+            ],
+            "abstract": "Spiking neural networks (SNNs) are rapidly gaining momentum as an alternative to conventional artificial neural networks in resource constrained edge systems. In this work, we continue a recent research line on recurrent SNNs where axonal delays are learned at runtime along with the other network parameters. The first proposed approach, dubbed DelRec, demonstrated the benefit of recurrent delay learning in SNNs. Here, we extend it by advocating the use of convolutional recurrent connections in conjunction with the DelRec delay learning mechanism. According to our tests on an audio classification task, this leads to a streamlined architecture with smaller memory footprint (around 99% savings in terms of number of recurrent parameters) and a much faster (52x) inference time, while retaining DelRec's accuracy. Our code is available at: https://github.com/luciozebendo/delrec_snn/tree/conv_delays",
+            "published_date": "2026-04-17",
+            "updated_date": "2026-04-17",
+            "abstract_url": "https://arxiv.org/abs/2604.15997v1",
+            "pdf_url": "https://arxiv.org/pdf/2604.15997v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2604.16547v1",
+            "title": "Impact of leaky dynamics on predictive path integration accuracy in recurrent neural networks",
+            "authors": [
+              "Yanlin Zhang",
+              "Yan Zhang",
+              "Muhua Zheng",
+              "Kesheng Xu"
+            ],
+            "abstract": "Experimental evidence indicates that intrinsic temporal dynamics operating across multiple time scales are closely associated with the emergence of periodic spatial activity of increasing complexity. However, how information encoded in grid-like firing patterns for path integration is processed across these intrinsic time scales remains unclear. To address this question, we introduce adaptive time scales through a leak term in recurrent neural networks (RNNs), forming leaky RNNs discretized from the continuous attractors of firing rate models. Our results demonstrate that leaky RNNs substantially enhance the emergence of well-defined and highly regular hexagonal firing patterns. Compared with vanilla RNNs lacking a leak term, the trained leaky RNNs produce more accurate position estimates while generating reliable grid-cell-like representations. Furthermore, under identical noise conditions, leaky RNNs consistently exhibit more stable dynamics and better-defined grid structures. The learned dynamics also give rise to stable torus attractors with a clear central hole, supporting robust and regular grid-like activity. Overall, the dynamic leak acts as a low-pass filtering mechanism that protects recurrent neural circuitry from noise, stabilizes network dynamics, and improves path-integration accuracy in recurrent neural networks.",
+            "published_date": "2026-04-17",
+            "updated_date": "2026-04-17",
+            "abstract_url": "https://arxiv.org/abs/2604.16547v1",
+            "pdf_url": "https://arxiv.org/pdf/2604.16547v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2603.05140v2",
+            "title": "Recurrent Graph Neural Networks and Arithmetic Circuits",
+            "authors": [
+              "Timon Barlag",
+              "Vivian Holzapfel",
+              "Laura Strieker",
+              "Jonni Virtema",
+              "Heribert Vollmer"
+            ],
+            "abstract": "We characterise the computational power of recurrent graph neural networks (GNNs) in terms of arithmetic circuits over the real numbers. Our networks are not restricted to aggregate-combine GNNs or other particular types. Generalising similar notions from the literature, we introduce the model of recurrent arithmetic circuits, which can be seen as arithmetic analogues of sequential or logical circuits. These circuits utilise so-called memory gates which are used to store data between iterations of the recurrent circuit. While (recurrent) GNNs work on labelled graphs, we construct arithmetic circuits that obtain encoded labelled graphs as real valued tuples and then compute the same function. For the other direction we construct recurrent GNNs which are able to simulate the computations of recurrent circuits. These GNNs are given the circuit-input as initial feature vectors and then, after the GNN-computation, have the circuit-output among the feature vectors of its nodes. In this way we establish an exact correspondence between the expressivity of recurrent GNNs and recurrent arithmetic circuits operating over real numbers. Our results both deepen our understanding of the capabilities of trained neural networks and open new approaches to study recurrent neural networks using the lens of circuit complexity theory.",
+            "published_date": "2026-03-05",
+            "updated_date": "2026-05-04",
+            "abstract_url": "https://arxiv.org/abs/2603.05140v2",
+            "pdf_url": "https://arxiv.org/pdf/2603.05140v2",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2602.14885v3",
+            "title": "Embedding stochastic dynamics in latent manifolds of recurrent neural networks",
+            "authors": [
+              "Ram\u00f3n Nartallo-Kaluarachchi",
+              "Renaud Lambiotte",
+              "Alain Goriely"
+            ],
+            "abstract": "Recurrent neural networks (RNNs) provide a theoretical framework for understanding computation in biological neural circuits through their ability to support rich time-dependent behaviour. Whilst high-dimensional by construction, they can be used to encode low-dimensional dynamical systems, for example by restricting to low-rank connectivity, hence mirroring the emergence of latent neural manifolds found in empirical neural data. Here, we exploit a relationship between RNNs and a class of universal approximators to train networks that can represent arbitrary, nonlinear stochastic differential equations (SDEs), with given drift and diffusion coefficients, within a low-dimensional latent subspace. We show that RNNs can faithfully embed the drift and diffusion of a given SDE, including nonlinear and nonequilibrium dynamics such as chaotic attractors. We apply this approach by constructing RNN realisations of stochastic systems that transiently explore various attractors through both input-driven switching and autonomous transitions driven by nonequilibrium currents, which we interpret as models of associative and sequential (episodic) memory. To elucidate how these dynamics are encoded in the network, we introduce decompositions of the RNN based on its asymmetric connectivity and its time-irreversibility. Our results show that neural populations can implement a broad class of stochastic dynamics within low-dimensional manifolds, unifying ideas from the dynamics of neural computation, the theory of neural manifolds, associative memory, and nonequilibrium statistical mechanics.",
+            "published_date": "2026-02-16",
+            "updated_date": "2026-11-06",
+            "abstract_url": "https://arxiv.org/abs/2602.14885v3",
+            "pdf_url": "https://arxiv.org/pdf/2602.14885v3",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2602.02374v1",
+            "title": "Recurrent neural chemical reaction networks trained to switch dynamical behaviours through learned bifurcations",
+            "authors": [
+              "Alexander Dack",
+              "Tomislav Plesa",
+              "Thomas E. Ouldridge"
+            ],
+            "abstract": "Both natural and synthetic chemical systems not only exhibit a range of non-trivial dynamics, but also transition between qualitatively different dynamical behaviours as environmental parameters change. Such transitions are called bifurcations. Here, we show that recurrent neural chemical reaction networks (RNCRNs), a class of chemical reaction networks based on recurrent artificial neural networks that can be trained to reproduce a given dynamical behaviour, can also be trained to exhibit bifurcations. First, we show that RNCRNs can inherit some bifurcations defined by smooth ordinary differential equations (ODEs). Second, we demonstrate that the RNCRN can be trained to infer bifurcations that allow it to approximate different target behaviours within different regions of parameter space, without explicitly providing the bifurcation itself in the training. These behaviours can be specified using target ODEs that are discontinuous with respect to the parameters, or even simply by specifying certain desired dynamical features in certain regions of the parameter space. To achieve the latter, we introduce an ODE-free algorithm for training the RNCRN to display designer oscillations, such as a heart-shaped limit cycle or two coexisting limit cycles.",
+            "published_date": "2026-02-02",
+            "updated_date": "2026-02-02",
+            "abstract_url": "https://arxiv.org/abs/2602.02374v1",
+            "pdf_url": "https://arxiv.org/pdf/2602.02374v1",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2601.03683v2",
+            "title": "Rethinking Recurrent Neural Networks for Time Series Forecasting: A Reinforced Recurrent Encoder with Prediction-Oriented Proximal Policy Optimization",
+            "authors": [
+              "Xin Lai",
+              "Shiming Deng",
+              "Lu Yu",
+              "Yumin Lai",
+              "Shenghao Qiao",
+              "Xinze Zhang"
+            ],
+            "abstract": "Time series forecasting plays a crucial role in contemporary engineering information systems for supporting decision-making across various industries, where Recurrent Neural Networks (RNNs) have been widely adopted due to their capability in modeling sequential data. Conventional RNN-based predictors adopt an encoder-only strategy with sliding historical windows as inputs to forecast future values. However, this approach treats all time steps and hidden states equally without considering their distinct contributions to forecasting, leading to suboptimal performance. To address this limitation, we propose a novel Reinforced Recurrent Encoder with Prediction-oriented Proximal Policy Optimization, RRE-PPO4Pred, which significantly improves time series modeling capacity and forecasting accuracy of the RNN models. The core innovations of this method are: (1) A novel Reinforced Recurrent Encoder (RRE) framework that enhances RNNs by formulating their internal adaptation as a Markov Decision Process, creating a unified decision environment capable of learning input feature selection, hidden skip connection, and output target selection; (2) An improved Prediction-oriented Proximal Policy Optimization algorithm, termed PPO4Pred, which is equipped with a Transformer-based agent for temporal reasoning and develops a dynamic transition sampling strategy to enhance sampling efficiency; (3) A co-evolutionary optimization paradigm to facilitate the learning of the RNN predictor and the policy agent, providing adaptive and interactive time series modeling. Comprehensive evaluations on five real-world datasets indicate that our method consistently outperforms existing baselines, and attains accuracy better than state-of-the-art Transformer models, thus providing an advanced time series predictor in engineering informatics.",
+            "published_date": "2026-01-07",
+            "updated_date": "2026-01-13",
+            "abstract_url": "https://arxiv.org/abs/2601.03683v2",
+            "pdf_url": "https://arxiv.org/pdf/2601.03683v2",
+            "source": "arxiv",
+            "relevance_score": 6,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2611.14262v1",
+            "title": "Recurrent Modular Structure in Spiking Neural Network Reinforcement Learning",
+            "authors": [
+              "Vikram Ramavarapu",
+              "Himanshu Udupi",
+              "Ashish Gautam"
+            ],
+            "abstract": "Biological neural circuits are both modular and recurrent, with dense communities sparsely linked to one another. Spiking neural networks (SNNs) for reinforcement learning are usually feed-forward, and it is unclear how to obtain functional modules in a recurrent SNN or what they buy. In this work, we introduce a class of spiking networks, called Community Recurrent SNNs (CoRe SNNs): recurrent networks partitioned into communities with fixed roles. A controller community receives the stimulus, each action has its own community, and latent communities carry internal state. Spiking activity is then a walk between communities, and the action is the community the walk reaches. All learning is local and three-factor, and the recurrent communities are closer to cortical microcircuits than a feed-forward actor. We compare three regimes for obtaining the communities: dynamic modularity, in which a new learning rule we introduce, Map-STDP, encourages modular structure during learning; partial modularity, in which a stochastic block model (SBM) initialization enforces it partly; and full modularity, in which sealing enforces it fully. On CartPole, across three spiking neuron models, Map-STDP improves learning over the same network without it matches full modularity (sealed communities) on two of the three models, and makes the observed spike walk more compressible. Replacing the feed-forward actor of a TD-STDP actor-critic with recurrent action communities improves on the feed-forward network on CartPole and LunarLander, and matches it on Acrobot. How strongly to enforce modularity depends on the task: full modularity helps most on Acrobot, while on LunarLander the dynamic, partial and full regimes perform alike. Overall, these recurrent modular networks can match or even improve upon feed-forward approaches, with improvements in bio-plausibility and energy efficiency.",
+            "published_date": "2026-11-10",
+            "updated_date": "2026-11-10",
+            "abstract_url": "https://arxiv.org/abs/2611.14262v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.14262v1",
+            "source": "arxiv",
+            "relevance_score": 5,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2605.14916v1",
+            "title": "From Chaos to Synchrony in Recurrent Excitatory-Inhibitory Networks with Target-Specific Inhibition",
+            "authors": [
+              "Carles Martorell",
+              "Rub\u00e9n Calvo",
+              "Alessia Annibale",
+              "Miguel A. Mu\u00f1oz"
+            ],
+            "abstract": "Biological neural networks can operate in qualitatively distinct dynamical regimes, and transitions between these regimes are thought to underlie changes in computation and behavior. The seminal work of Sompolinsky, Crisanti, and Sommers (SCS) showed that random recurrent networks undergo a transition from quiescence to asynchronous chaos, establishing a paradigmatic link between random connectivity, dynamical instability, and internally generated fluctuations in neural circuits. Here, we extend this framework to two-population firing-rate networks with segregated excitatory and inhibitory neurons and target-specific inhibitory couplings that break excitation--inhibition balance. Using dynamical mean-field theory, we derive self-consistent equations for the macroscopic mean activities and autocorrelations, together with stability criteria distinguishing mean-driven and fluctuation-driven instabilities. We show that target-specific inhibition organizes the phase diagram into three qualitative classes: inhibition-dominated or strictly balanced networks display only quiescent activity and asynchronous chaos; excitation-dominated networks display persistent activity together with either synchronous chaos with non-vanishing mean activity or coherent oscillations, depending on the stability-matrix eigenvalues. Crucially, coherent oscillations do not coexist with chaotic fluctuations around the periodic mean trajectory; rather, their onset suppresses the chaotic component, reminiscent of input-induced suppression of chaos. These results generalize SCS theory to recurrent networks with explicit excitatory--inhibitory structure and identify target-specific inhibition as a key control parameter for large-scale neural dynamics.",
+            "published_date": "2026-05-14",
+            "updated_date": "2026-05-14",
+            "abstract_url": "https://arxiv.org/abs/2605.14916v1",
+            "pdf_url": "https://arxiv.org/pdf/2605.14916v1",
+            "source": "arxiv",
+            "relevance_score": 5,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2601.19070v3",
+            "title": "Critical Organization of p-Adic Deep Neural Networks",
+            "authors": [
+              "W. A. Z\u00fa\u00f1iga-Galindo"
+            ],
+            "abstract": "We study continuous neural networks whose neurons are the points of the ring of p-adic integers, a fractal tree-like space that encodes hierarchical architectures. The hidden states solve a nonlinear integral equation, which describes the equilibria of recurrent networks and deep equilibrium models; feedforward architectures appear as the special case of kernels without feedback. We prove that the state is unique and depends Lipschitz-continuously on the parameters whenever the product of the Lipschitz constant of the activation function and the operator norm of the connectivity is less than one, and that, when the parameters are locally constant, every state is exactly the state of a finite network with a tree-like topology. We introduce p-adic discrete deep networks, whose layers are the levels of the tree and whose weights are coarse-grainings of a single kernel, and show that, in the stable region, they converge to the continuous network as the depth tends to infinity. Feedforward networks always have a unique state; hence a multiplicity of states, and therefore critical organization in our sense, requires recurrence. For recurrent networks with radial kernels we prove a sharp transition: the zero state is the only state if and only if the total coupling does not exceed one. For hierarchical kernels, above the threshold, the states are indexed by sign patterns on the leaves of the tree, their number is computed exactly, and they form a tree-indexed partially ordered set graded by instability. Numerical experiments illustrate these results and test conjectures on general radial kernels and on random recurrent networks on the tree. Finally, we interpret the critical organization hypothesis for deep neural networks, originally formulated for brain organization, through the lens of multistability, and we discuss the continuous limits of families of finite networks.",
+            "published_date": "2026-01-27",
+            "updated_date": "2026-11-11",
+            "abstract_url": "https://arxiv.org/abs/2601.19070v3",
+            "pdf_url": "https://arxiv.org/pdf/2601.19070v3",
+            "source": "arxiv",
+            "relevance_score": 5,
+            "matched_term_groups": [
+              [
+                "recurrent"
+              ],
+              [
+                "neural"
+              ],
+              [
+                "networks"
+              ]
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "id": "2609.04339v1",
+            "reason": "Not all explicit topic term groups matched"
+          },
+          {
+            "id": "2604.08661v1",
+            "reason": "Not all explicit topic term groups matched"
+          },
+          {
+            "id": "2605.13807v1",
+            "reason": "Not all explicit topic term groups matched"
+          },
+          {
+            "id": "2604.24337v3",
+            "reason": "Not all explicit topic term groups matched"
+          }
+        ],
+        "ranking": "All explicit topic term groups must match title/abstract. Title match=2, abstract-only=1; score first, initial submission date breaks ties.",
+        "date_semantics": "published_date is the initial arXiv submission date, not journal publication."
+      },
+      "final_url": "https://arxiv.org/abs/2610.34052v1",
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "abstracts_verified": 3,
+        "approved": 0,
+        "downloaded_verified": 0,
+        "pending": 0
+      }
+    }
+  ],
+  "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\acceptance_voice_execution_T29_synthetic_execution.png",
+  "elapsed_seconds": 22.88498040000559,
+  "execution_mode": "Actual synthetic transcript from Chrome upload -> fresh live LLM -> real Chrome worker; physical microphone not tested",
+  "transcript_edited": false
+}

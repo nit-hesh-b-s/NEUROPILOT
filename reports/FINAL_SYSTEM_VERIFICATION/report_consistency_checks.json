@@ -1,0 +1,16 @@
+{
+  "cases": 35,
+  "exact_supplied_fields_preserved": true,
+  "all_evidence_paths_exist": true,
+  "retained_evidence_references": 180,
+  "unique_retained_files": 177,
+  "retained_hashes_match": true,
+  "counts": {
+    "PASS": 28,
+    "PARTIAL": 3,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "EXPECTED_REFUSAL": 2,
+    "NOT_RUN": 0
+  }
+}

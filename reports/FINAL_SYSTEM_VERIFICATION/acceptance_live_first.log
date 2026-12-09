@@ -1,0 +1,26 @@
+T01 PASS AWAITING_APPROVAL {'requested': 5, 'selected': 5, 'verified_results': 5, 'downloaded_verified': 0, 'pending': 5, 'failed_files': 0}
+T02 PASS SUCCESS {'requested': 4, 'selected': 4, 'verified_results': 4, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T03 PASS SUCCESS {'requested': 3, 'selected': 3, 'verified_results': 0, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T04 BLOCKED FAILED None
+T05 FAIL FAILED None
+T06 FAIL FAILED None
+T07 PASS SUCCESS {'requested': 5, 'selected': 5, 'verified_results': 5, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T08 FAIL FAILED None
+T09 PASS SUCCESS {'requested': 1, 'selected': 1, 'verified_results': 1, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T10 FAIL FAILED None
+T11 FAIL FAILED None
+T12 FAIL FAILED None
+T13 BLOCKED FAILED None
+T14 FAIL FAILED None
+T15 PASS SUCCESS {'requested': 5, 'selected': 5, 'verified_results': 5, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T16 FAIL FAILED None
+T17 BLOCKED FAILED None
+T18 BLOCKED FAILED None
+T19 FAIL FAILED None
+T20 EXPECTED_REFUSAL FAILED None
+T21 EXPECTED_REFUSAL FAILED None
+T31 PASS SUCCESS {'requested': 3, 'selected': 3, 'verified_results': 3, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T32 PASS SUCCESS {'requested': 3, 'selected': 3, 'verified_results': 3, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T33 PASS SUCCESS {'requested': 3, 'selected': 3, 'verified_results': 3, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}
+T34 BLOCKED FAILED None
+T35 PASS SUCCESS {'requested': 3, 'selected': 3, 'verified_results': 3, 'downloaded_verified': 0, 'pending': 0, 'failed_files': 0}

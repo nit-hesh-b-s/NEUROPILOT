@@ -1,0 +1,1996 @@
+[
+  {
+    "test_id": "22_setup",
+    "instruction": "Open http://127.0.0.1:8766/",
+    "phase": "local_ui_final",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "success",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "timestamp": "2026-12-08T18:44:50.970140+00:00",
+        "elapsed_seconds": 0.01074529999459628,
+        "event": "prediction",
+        "command": "Open http://127.0.0.1:8766/",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9614141583442688
+            },
+            {
+              "type": "URL",
+              "text": "8766/",
+              "start": 22,
+              "end": 27,
+              "confidence": 0.8309032917022705
+            }
+          ],
+          "confidence": 0.9386632442474365,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:8766/",
+          "original_input": "Open http://127.0.0.1:8766/",
+          "elapsed_seconds": 0.010587999990093522
+        },
+        "mode": "hybrid",
+        "input_source": "typed"
+      },
+      {
+        "timestamp": "2026-12-08T18:44:50.999775+00:00",
+        "elapsed_seconds": 0.0397577999974601,
+        "event": "plan",
+        "plan": {
+          "id": "8e98e842a939",
+          "command": "Open http://127.0.0.1:8766/",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:8766/"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:44:52.732984+00:00",
+        "elapsed_seconds": 1.7727903000049992,
+        "event": "browser_ready",
+        "url": "about:blank",
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true,
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:44:52.733982+00:00",
+        "elapsed_seconds": 1.7738791000010679,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "navigate",
+          "url": "http://127.0.0.1:8766/"
+        },
+        "attempt": 1,
+        "url": "about:blank"
+      },
+      {
+        "timestamp": "2026-12-08T18:44:53.663475+00:00",
+        "elapsed_seconds": 2.703281699999934,
+        "event": "step_finished",
+        "step": 1,
+        "attempt": 1,
+        "result": {
+          "status": "success",
+          "grounding_method": "direct",
+          "postcondition": {
+            "name": "URL host matches requested website",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/"
+          },
+          "url": "http://127.0.0.1:8766/",
+          "overlay_path": null,
+          "elapsed_seconds": 0.15048649998789188,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\step_1_attempt_1.png"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:44:53.978089+00:00",
+        "elapsed_seconds": 3.0179654999956256,
+        "event": "finished",
+        "result": {
+          "input_source": "typed",
+          "status": "success",
+          "reason": null,
+          "prediction": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "http://127",
+                "start": 5,
+                "end": 15,
+                "confidence": 0.9614141583442688
+              },
+              {
+                "type": "URL",
+                "text": "8766/",
+                "start": 22,
+                "end": 27,
+                "confidence": 0.8309032917022705
+              }
+            ],
+            "confidence": 0.9386632442474365,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 1,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open http://127.0.0.1:8766/",
+            "original_input": "Open http://127.0.0.1:8766/",
+            "elapsed_seconds": 0.010587999990093522
+          },
+          "plan": {
+            "id": "8e98e842a939",
+            "command": "Open http://127.0.0.1:8766/",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "http://127.0.0.1:8766/"
+              }
+            ]
+          },
+          "steps": 1,
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_seconds": 3.0179171999916434,
+          "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\trace.jsonl",
+          "viewport_state": {
+            "url": "http://127.0.0.1:8766/",
+            "scroll": [
+              0,
+              0
+            ]
+          },
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true,
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "screenshots": [
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\step_1_attempt_1.png"
+          ],
+          "step_results": [
+            {
+              "status": "success",
+              "grounding_method": "direct",
+              "postcondition": {
+                "name": "URL host matches requested website",
+                "passed": true,
+                "url": "http://127.0.0.1:8766/"
+              },
+              "url": "http://127.0.0.1:8766/",
+              "overlay_path": null,
+              "elapsed_seconds": 0.15048649998789188,
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\step_1_attempt_1.png"
+            }
+          ],
+          "final_url": "http://127.0.0.1:8766/",
+          "pending_download": null
+        }
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "input_source": "typed",
+      "status": "success",
+      "reason": null,
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "URL",
+            "text": "http://127",
+            "start": 5,
+            "end": 15,
+            "confidence": 0.9614141583442688
+          },
+          {
+            "type": "URL",
+            "text": "8766/",
+            "start": 22,
+            "end": 27,
+            "confidence": 0.8309032917022705
+          }
+        ],
+        "confidence": 0.9386632442474365,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open http://127.0.0.1:8766/",
+        "original_input": "Open http://127.0.0.1:8766/",
+        "elapsed_seconds": 0.010587999990093522
+      },
+      "plan": {
+        "id": "8e98e842a939",
+        "command": "Open http://127.0.0.1:8766/",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "navigate",
+            "url": "http://127.0.0.1:8766/"
+          }
+        ]
+      },
+      "steps": 1,
+      "retries": 0,
+      "interventions": 0,
+      "elapsed_seconds": 3.0179171999916434,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\trace.jsonl",
+      "viewport_state": {
+        "url": "http://127.0.0.1:8766/",
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "browser": {
+        "channel": "chrome",
+        "version": "158.0.8127.108",
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\step_1_attempt_1.png"
+      ],
+      "step_results": [
+        {
+          "status": "success",
+          "grounding_method": "direct",
+          "postcondition": {
+            "name": "URL host matches requested website",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/"
+          },
+          "url": "http://127.0.0.1:8766/",
+          "overlay_path": null,
+          "elapsed_seconds": 0.15048649998789188,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184450_0b56abb9\\step_1_attempt_1.png"
+        }
+      ],
+      "final_url": "http://127.0.0.1:8766/",
+      "pending_download": null
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nLLM key is not configured in this process. Simple trained browser commands and saved collections work. For complex requests, use the secure LLM launcher; never paste the key into an instruction.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nOpen http://127.0.0.1:8766/\n\nGoal: existing\nSelected sources: 127.0.0.1\nStatus: SUCCESS\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 3 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nLast recorded browser page: http://127.0.0.1:8766/\n\nCompleted browser actions: 1; retries: 0.\n\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\ntrace\n.jsonl\n4.3\u00a0KB\u00a0\u21e3\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"existing\"\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"Existing BiLSTM/restricted planner fallback\"\n,\n\"original_instruction\"\n:\n\"Open http://127.0.0.1:8766/\"\n,\n\"reason\"\n:\n\"LLM key not configured; supported browser command only\"\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n}\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"45bcdb605cdf\"\n,\n\"command\"\n:\n\"Open http://127.0.0.1:8766/\"\n,\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"workflow\"\n:\n\"single\"\n,\n\"steps\"\n:\n[\n{\nObject(2)\n}\n]\n}\n,\n\"source_url\"\n:\n\"https://www.bing.com\"\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"slots\"\n:\n[\n{\nObject(5)\n}\n,\n{\nObject(5)\n}\n]\n,\n\"confidence\"\n:\n0.9386632442474365\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\ntrue\n,\n\"reason\"\n:\nnull\n,\n\"invalid_bio_transitions\"\n:\n1\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Open http://127.0.0.1:8766/\"\n,\n\"original_input\"\n:\n\"Open http://127.0.0.1:8766/\"\n,\n\"elapsed_seconds\"\n:\n0.005806300003314391\n}\n,\n\"original_instruction\"\n:\n\"Open http://127.0.0.1:8766/\"\n,\n\"id\"\n:\n\"7db4d440493c47569de12545f0a99ff7\"\n,\n\"browser_context\"\n:\n{\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "PASS",
+    "actual_interpretation": null,
+    "raw_bilstm_original": null,
+    "child_states": [],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\local_ui_final_22_setup.png",
+    "elapsed_seconds": 12.18678990000626
+  },
+  {
+    "test_id": "22_search",
+    "instruction": "Search for solar papers.",
+    "phase": "local_ui_final",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "success",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:03.759257+00:00",
+        "elapsed_seconds": 0.0485391999973217,
+        "event": "prediction",
+        "command": "Search for solar papers.",
+        "prediction": {
+          "intent": "SEARCH",
+          "slots": [
+            {
+              "type": "QUERY",
+              "text": "solar papers",
+              "start": 11,
+              "end": 23,
+              "confidence": 0.9550536870956421
+            }
+          ],
+          "confidence": 0.9891210198402405,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Search for solar papers.",
+          "original_input": "Search for solar papers.",
+          "elapsed_seconds": 0.048385400004917756
+        },
+        "mode": "hybrid",
+        "input_source": "typed"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:03.791974+00:00",
+        "elapsed_seconds": 0.08152369999152143,
+        "event": "plan",
+        "plan": {
+          "id": "3db30983fb29",
+          "command": "Search for solar papers.",
+          "intent": "SEARCH",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "search",
+              "query": "solar papers"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:05.467297+00:00",
+        "elapsed_seconds": 1.7560194999969099,
+        "event": "browser_ready",
+        "url": "http://127.0.0.1:8766/",
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true,
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:05.468297+00:00",
+        "elapsed_seconds": 1.7569584000011673,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "search",
+          "query": "solar papers"
+        },
+        "attempt": 1,
+        "url": "http://127.0.0.1:8766/"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:05.557331+00:00",
+        "elapsed_seconds": 1.8459097000013571,
+        "event": "grounding",
+        "step": 1,
+        "method": "dom",
+        "selection": {
+          "index": 2,
+          "selector": "#query",
+          "tag": "input",
+          "role": "",
+          "type": "search",
+          "name": "query",
+          "text": "",
+          "aria": "Search collection",
+          "placeholder": "Search this collection",
+          "href": "",
+          "download": false,
+          "disabled": false,
+          "visible": true,
+          "bbox": [
+            43,
+            229.40625,
+            1307.984375,
+            272.40625
+          ],
+          "in_main": true,
+          "result": false,
+          "method": "dom",
+          "selector_query": "input,textarea,button,a,[role=\"button\"],[role=\"link\"],[role=\"searchbox\"],[role=\"textbox\"]",
+          "confidence": null,
+          "relevance_score": 3.75
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:06.308664+00:00",
+        "elapsed_seconds": 2.5977467999910004,
+        "event": "step_finished",
+        "step": 1,
+        "attempt": 1,
+        "result": {
+          "status": "success",
+          "grounding_method": "dom",
+          "postcondition": {
+            "name": "Search query appears in results or URL",
+            "passed": true,
+            "query": "solar papers",
+            "url": "http://127.0.0.1:8766/?q=solar%20papers",
+            "result_candidates": [
+              {
+                "text": "Attention Is All You Need \u2014 fixture document",
+                "href": "http://127.0.0.1:8766/paper.html"
+              }
+            ],
+            "already_showing_verified_results": false
+          },
+          "url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "overlay_path": null,
+          "elapsed_seconds": 0.21302540000760928,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\step_1_attempt_1.png"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:06.648336+00:00",
+        "elapsed_seconds": 2.9372047999931965,
+        "event": "finished",
+        "result": {
+          "input_source": "typed",
+          "status": "success",
+          "reason": null,
+          "prediction": {
+            "intent": "SEARCH",
+            "slots": [
+              {
+                "type": "QUERY",
+                "text": "solar papers",
+                "start": 11,
+                "end": 23,
+                "confidence": 0.9550536870956421
+              }
+            ],
+            "confidence": 0.9891210198402405,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Search for solar papers.",
+            "original_input": "Search for solar papers.",
+            "elapsed_seconds": 0.048385400004917756
+          },
+          "plan": {
+            "id": "3db30983fb29",
+            "command": "Search for solar papers.",
+            "intent": "SEARCH",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "search",
+                "query": "solar papers"
+              }
+            ]
+          },
+          "steps": 1,
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_seconds": 2.9371592000097735,
+          "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\trace.jsonl",
+          "viewport_state": {
+            "url": "http://127.0.0.1:8766/?q=solar%20papers",
+            "scroll": [
+              0,
+              0
+            ]
+          },
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true,
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "screenshots": [
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\step_1_attempt_1.png"
+          ],
+          "step_results": [
+            {
+              "status": "success",
+              "grounding_method": "dom",
+              "postcondition": {
+                "name": "Search query appears in results or URL",
+                "passed": true,
+                "query": "solar papers",
+                "url": "http://127.0.0.1:8766/?q=solar%20papers",
+                "result_candidates": [
+                  {
+                    "text": "Attention Is All You Need \u2014 fixture document",
+                    "href": "http://127.0.0.1:8766/paper.html"
+                  }
+                ],
+                "already_showing_verified_results": false
+              },
+              "url": "http://127.0.0.1:8766/?q=solar%20papers",
+              "overlay_path": null,
+              "elapsed_seconds": 0.21302540000760928,
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\step_1_attempt_1.png"
+            }
+          ],
+          "final_url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "pending_download": null
+        }
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "input_source": "typed",
+      "status": "success",
+      "reason": null,
+      "prediction": {
+        "intent": "SEARCH",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "solar papers",
+            "start": 11,
+            "end": 23,
+            "confidence": 0.9550536870956421
+          }
+        ],
+        "confidence": 0.9891210198402405,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Search for solar papers.",
+        "original_input": "Search for solar papers.",
+        "elapsed_seconds": 0.048385400004917756
+      },
+      "plan": {
+        "id": "3db30983fb29",
+        "command": "Search for solar papers.",
+        "intent": "SEARCH",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "search",
+            "query": "solar papers"
+          }
+        ]
+      },
+      "steps": 1,
+      "retries": 0,
+      "interventions": 0,
+      "elapsed_seconds": 2.9371592000097735,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\trace.jsonl",
+      "viewport_state": {
+        "url": "http://127.0.0.1:8766/?q=solar%20papers",
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "browser": {
+        "channel": "chrome",
+        "version": "158.0.8127.108",
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\step_1_attempt_1.png"
+      ],
+      "step_results": [
+        {
+          "status": "success",
+          "grounding_method": "dom",
+          "postcondition": {
+            "name": "Search query appears in results or URL",
+            "passed": true,
+            "query": "solar papers",
+            "url": "http://127.0.0.1:8766/?q=solar%20papers",
+            "result_candidates": [
+              {
+                "text": "Attention Is All You Need \u2014 fixture document",
+                "href": "http://127.0.0.1:8766/paper.html"
+              }
+            ],
+            "already_showing_verified_results": false
+          },
+          "url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "overlay_path": null,
+          "elapsed_seconds": 0.21302540000760928,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184503_67eeb525\\step_1_attempt_1.png"
+        }
+      ],
+      "final_url": "http://127.0.0.1:8766/?q=solar%20papers",
+      "pending_download": null
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nLLM key is not configured in this process. Simple trained browser commands and saved collections work. For complex requests, use the secure LLM launcher; never paste the key into an instruction.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nSearch for solar papers.\n\nGoal: existing\nSelected sources: 127.0.0.1\nStatus: SUCCESS\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 3 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nLast recorded browser page: http://127.0.0.1:8766/?q=solar%20papers\n\nCompleted browser actions: 1; retries: 0.\n\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\ntrace\n.jsonl\n5.2\u00a0KB\u00a0\u21e3\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"existing\"\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"Existing BiLSTM/restricted planner fallback\"\n,\n\"original_instruction\"\n:\n\"Search for solar papers.\"\n,\n\"reason\"\n:\n\"LLM key not configured; supported browser command only\"\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n}\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"d3cb894c126f\"\n,\n\"command\"\n:\n\"Search for solar papers.\"\n,\n\"intent\"\n:\n\"SEARCH\"\n,\n\"workflow\"\n:\n\"single\"\n,\n\"steps\"\n:\n[\n{\nObject(2)\n}\n]\n}\n,\n\"source_url\"\n:\n\"http://127.0.0.1:8766/\"\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"SEARCH\"\n,\n\"slots\"\n:\n[\n{\nObject(5)\n}\n]\n,\n\"confidence\"\n:\n0.9891210198402405\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\ntrue\n,\n\"reason\"\n:\nnull\n,\n\"invalid_bio_transitions\"\n:\n0\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Search for solar papers.\"\n,\n\"original_input\"\n:\n\"Search for solar papers.\"\n,\n\"elapsed_seconds\"\n:\n0.004672900002333336\n}\n,\n\"original_instruction\"\n:\n\"Search for solar papers.\"\n,\n\"id\"\n:\n\"671d7b45f7ff41b5bdc8068418cb7df8\"\n,\n\"browser_context\"\n:\n{\n\"history\"\n:\n[\n\"http://127.0.0.1:8766/\"\n]\n,\n\"viewport_state\"\n:\n{\n\"url\"\n:\n\"http://127.0.0.1:8766/\"\n,\n\"scroll\"\n:\n[\nArray(2)\n]\n}\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "PASS",
+    "actual_interpretation": null,
+    "raw_bilstm_original": null,
+    "child_states": [],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\local_ui_final_22_search.png",
+    "elapsed_seconds": 12.23195049999049
+  },
+  {
+    "test_id": "22_open",
+    "instruction": "Open the first result.",
+    "phase": "local_ui_final",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "success",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:13.936268+00:00",
+        "elapsed_seconds": 0.004686600004788488,
+        "event": "prediction",
+        "command": "Open the first result.",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "TARGET",
+              "text": "the first result",
+              "start": 5,
+              "end": 21,
+              "confidence": 0.976771891117096
+            }
+          ],
+          "confidence": 0.990729033946991,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open the first result.",
+          "original_input": "Open the first result.",
+          "elapsed_seconds": 0.004573799989884719
+        },
+        "mode": "hybrid",
+        "input_source": "typed"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:13.968899+00:00",
+        "elapsed_seconds": 0.03653949999716133,
+        "event": "plan",
+        "plan": {
+          "id": "b73f209d98c0",
+          "command": "Open the first result.",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "open_result",
+              "target": "top result"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:15.502954+00:00",
+        "elapsed_seconds": 1.5704205999936676,
+        "event": "browser_ready",
+        "url": "http://127.0.0.1:8766/?q=solar%20papers",
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true,
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:15.503955+00:00",
+        "elapsed_seconds": 1.5712726000056136,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "open_result",
+          "target": "top result"
+        },
+        "attempt": 1,
+        "url": "http://127.0.0.1:8766/?q=solar%20papers"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:15.593522+00:00",
+        "elapsed_seconds": 1.6606038000027183,
+        "event": "grounding",
+        "step": 1,
+        "method": "dom",
+        "selection": {
+          "index": 4,
+          "selector": null,
+          "tag": "a",
+          "role": "",
+          "type": "",
+          "name": "",
+          "text": "Attention Is All You Need \u2014 fixture document",
+          "aria": "",
+          "placeholder": "",
+          "href": "http://127.0.0.1:8766/paper.html",
+          "download": false,
+          "disabled": false,
+          "visible": true,
+          "bbox": [
+            86,
+            389.3125,
+            604.234375,
+            421.3125
+          ],
+          "in_main": true,
+          "result": true,
+          "method": "dom",
+          "selector_query": "input,textarea,button,a,[role=\"button\"],[role=\"link\"],[role=\"searchbox\"],[role=\"textbox\"]",
+          "confidence": null,
+          "relevance_score": 0.0
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:16.856124+00:00",
+        "elapsed_seconds": 2.9235025999951176,
+        "event": "step_finished",
+        "step": 1,
+        "attempt": 1,
+        "result": {
+          "status": "success",
+          "grounding_method": "dom",
+          "postcondition": {
+            "name": "Result opened at a new URL",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/paper.html"
+          },
+          "url": "http://127.0.0.1:8766/paper.html",
+          "overlay_path": null,
+          "elapsed_seconds": 1.1700781999970786,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\step_1_attempt_1.png"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:17.154946+00:00",
+        "elapsed_seconds": 3.222582500005956,
+        "event": "finished",
+        "result": {
+          "input_source": "typed",
+          "status": "success",
+          "reason": null,
+          "prediction": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "TARGET",
+                "text": "the first result",
+                "start": 5,
+                "end": 21,
+                "confidence": 0.976771891117096
+              }
+            ],
+            "confidence": 0.990729033946991,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open the first result.",
+            "original_input": "Open the first result.",
+            "elapsed_seconds": 0.004573799989884719
+          },
+          "plan": {
+            "id": "b73f209d98c0",
+            "command": "Open the first result.",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "open_result",
+                "target": "top result"
+              }
+            ]
+          },
+          "steps": 1,
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_seconds": 3.222523900010856,
+          "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\trace.jsonl",
+          "viewport_state": {
+            "url": "http://127.0.0.1:8766/paper.html",
+            "scroll": [
+              0,
+              0
+            ]
+          },
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true,
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "screenshots": [
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\step_1_attempt_1.png"
+          ],
+          "step_results": [
+            {
+              "status": "success",
+              "grounding_method": "dom",
+              "postcondition": {
+                "name": "Result opened at a new URL",
+                "passed": true,
+                "url": "http://127.0.0.1:8766/paper.html"
+              },
+              "url": "http://127.0.0.1:8766/paper.html",
+              "overlay_path": null,
+              "elapsed_seconds": 1.1700781999970786,
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\step_1_attempt_1.png"
+            }
+          ],
+          "final_url": "http://127.0.0.1:8766/paper.html",
+          "pending_download": null
+        }
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "input_source": "typed",
+      "status": "success",
+      "reason": null,
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "TARGET",
+            "text": "the first result",
+            "start": 5,
+            "end": 21,
+            "confidence": 0.976771891117096
+          }
+        ],
+        "confidence": 0.990729033946991,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open the first result.",
+        "original_input": "Open the first result.",
+        "elapsed_seconds": 0.004573799989884719
+      },
+      "plan": {
+        "id": "b73f209d98c0",
+        "command": "Open the first result.",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "open_result",
+            "target": "top result"
+          }
+        ]
+      },
+      "steps": 1,
+      "retries": 0,
+      "interventions": 0,
+      "elapsed_seconds": 3.222523900010856,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\trace.jsonl",
+      "viewport_state": {
+        "url": "http://127.0.0.1:8766/paper.html",
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "browser": {
+        "channel": "chrome",
+        "version": "158.0.8127.108",
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\step_1_attempt_1.png"
+      ],
+      "step_results": [
+        {
+          "status": "success",
+          "grounding_method": "dom",
+          "postcondition": {
+            "name": "Result opened at a new URL",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/paper.html"
+          },
+          "url": "http://127.0.0.1:8766/paper.html",
+          "overlay_path": null,
+          "elapsed_seconds": 1.1700781999970786,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184513_7c1a4398\\step_1_attempt_1.png"
+        }
+      ],
+      "final_url": "http://127.0.0.1:8766/paper.html",
+      "pending_download": null
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nLLM key is not configured in this process. Simple trained browser commands and saved collections work. For complex requests, use the secure LLM launcher; never paste the key into an instruction.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nOpen the first result.\n\nGoal: existing\nSelected sources: 127.0.0.1\nStatus: SUCCESS\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 3 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nLast recorded browser page: http://127.0.0.1:8766/paper.html\n\nCompleted browser actions: 1; retries: 0.\n\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\ntrace\n.jsonl\n4.8\u00a0KB\u00a0\u21e3\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"existing\"\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"Existing BiLSTM/restricted planner fallback\"\n,\n\"original_instruction\"\n:\n\"Open the first result.\"\n,\n\"reason\"\n:\n\"LLM key not configured; supported browser command only\"\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n}\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"15e3953602e7\"\n,\n\"command\"\n:\n\"Open the first result.\"\n,\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"workflow\"\n:\n\"single\"\n,\n\"steps\"\n:\n[\n{\nObject(2)\n}\n]\n}\n,\n\"source_url\"\n:\n\"http://127.0.0.1:8766/?q=solar%20papers\"\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"slots\"\n:\n[\n{\nObject(5)\n}\n]\n,\n\"confidence\"\n:\n0.990729033946991\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\ntrue\n,\n\"reason\"\n:\nnull\n,\n\"invalid_bio_transitions\"\n:\n0\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Open the first result.\"\n,\n\"original_input\"\n:\n\"Open the first result.\"\n,\n\"elapsed_seconds\"\n:\n0.009055399990756996\n}\n,\n\"original_instruction\"\n:\n\"Open the first result.\"\n,\n\"id\"\n:\n\"26d300772a8542fa8b07c436951bcf4c\"\n,\n\"browser_context\"\n:\n{\n\"history\"\n:\n[\n\"http://127.0.0.1:8766/\"\n,\n\"http://127.0.0.1:8766/?q=solar%20papers\"\n]\n,\n\"viewport_state\"\n:\n{\n\"url\"\n:\n\"http://127.0.0.1:8766/?q=solar%20papers\"\n,\n\"scroll\"\n:\n[\nArray(2)\n]\n}\n,\n\"last_query\"\n:\n\"solar papers\"\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "PASS",
+    "actual_interpretation": null,
+    "raw_bilstm_original": null,
+    "child_states": [],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\local_ui_final_22_open.png",
+    "elapsed_seconds": 10.855489900000975
+  },
+  {
+    "test_id": "22",
+    "instruction": "Go back to the previous page and continue searching for related results.",
+    "phase": "local_ui_final",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "success",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:26.188677+00:00",
+        "elapsed_seconds": 0.0068503999937092885,
+        "event": "prediction",
+        "command": "Go back to the previous page and search for solar papers",
+        "prediction": {
+          "intent": "SEARCH",
+          "slots": [
+            {
+              "type": "QUERY",
+              "text": "solar papers",
+              "start": 44,
+              "end": 56,
+              "confidence": 0.7774817943572998
+            }
+          ],
+          "confidence": 0.9861384034156799,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Go back to the previous page and search for solar papers",
+          "original_input": "Go back to the previous page and search for solar papers",
+          "elapsed_seconds": 0.0067159000027459115
+        },
+        "mode": "hybrid",
+        "input_source": "typed"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:26.220329+00:00",
+        "elapsed_seconds": 0.03775899999891408,
+        "event": "plan",
+        "plan": {
+          "id": "c0fc130b46e4",
+          "command": "Go back to the previous page and search for solar papers",
+          "intent": "SEARCH",
+          "workflow": "browser_sequence",
+          "routing": "deterministic_browser_sequence",
+          "steps": [
+            {
+              "action": "back"
+            },
+            {
+              "action": "search",
+              "query": "solar papers"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.110252+00:00",
+        "elapsed_seconds": 1.92788859999564,
+        "event": "browser_ready",
+        "url": "http://127.0.0.1:8766/paper.html",
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true,
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.111252+00:00",
+        "elapsed_seconds": 1.9287337999994634,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "back"
+        },
+        "attempt": 1,
+        "url": "http://127.0.0.1:8766/paper.html"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.219521+00:00",
+        "elapsed_seconds": 2.03771729998698,
+        "event": "generated_browser_command",
+        "command": "Go back.",
+        "raw_bilstm": {
+          "intent": "NAVIGATE_BACK",
+          "slots": [],
+          "confidence": 0.9977782368659973,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Go back.",
+          "original_input": "Go back.",
+          "elapsed_seconds": 0.007767300005070865
+        },
+        "neural_action_plan": {
+          "id": "831612243af7",
+          "command": "Go back.",
+          "intent": "NAVIGATE_BACK",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "back"
+            }
+          ]
+        },
+        "action": {
+          "action": "back"
+        },
+        "action_authority": "accepted single-intent model"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.871546+00:00",
+        "elapsed_seconds": 2.6897373999963747,
+        "event": "step_finished",
+        "step": 1,
+        "attempt": 1,
+        "result": {
+          "status": "success",
+          "grounding_method": "direct",
+          "postcondition": {
+            "name": "Browser history moved back",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/?q=solar%20papers"
+          },
+          "url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "overlay_path": null,
+          "elapsed_seconds": 0.1667615000042133,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_1_attempt_1.png"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.872563+00:00",
+        "elapsed_seconds": 2.690683799999533,
+        "event": "step_started",
+        "step": 2,
+        "action": {
+          "action": "search",
+          "query": "solar papers"
+        },
+        "attempt": 1,
+        "url": "http://127.0.0.1:8766/?q=solar%20papers"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.914720+00:00",
+        "elapsed_seconds": 2.7324364999949466,
+        "event": "generated_browser_command",
+        "command": "Search for solar papers.",
+        "raw_bilstm": {
+          "intent": "SEARCH",
+          "slots": [
+            {
+              "type": "QUERY",
+              "text": "solar papers",
+              "start": 11,
+              "end": 23,
+              "confidence": 0.9550536870956421
+            }
+          ],
+          "confidence": 0.9891210198402405,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 0,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Search for solar papers.",
+          "original_input": "Search for solar papers.",
+          "elapsed_seconds": 0.0024458999978378415
+        },
+        "neural_action_plan": {
+          "id": "362c396dc7f5",
+          "command": "Search for solar papers.",
+          "intent": "SEARCH",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "search",
+              "query": "solar papers"
+            }
+          ]
+        },
+        "action": {
+          "action": "search",
+          "query": "solar papers"
+        },
+        "action_authority": "accepted single-intent model"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:28.993522+00:00",
+        "elapsed_seconds": 2.8117622999998275,
+        "event": "grounding",
+        "step": 2,
+        "method": "dom",
+        "selection": {
+          "index": 2,
+          "selector": "#query",
+          "tag": "input",
+          "role": "",
+          "type": "search",
+          "name": "query",
+          "text": "",
+          "aria": "Search collection",
+          "placeholder": "Search this collection",
+          "href": "",
+          "download": false,
+          "disabled": false,
+          "visible": true,
+          "bbox": [
+            43,
+            229.40625,
+            1307.984375,
+            272.40625
+          ],
+          "in_main": true,
+          "result": false,
+          "method": "dom",
+          "selector_query": "input,textarea,button,a,[role=\"button\"],[role=\"link\"],[role=\"searchbox\"],[role=\"textbox\"]",
+          "confidence": null,
+          "relevance_score": 3.75
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:29.153417+00:00",
+        "elapsed_seconds": 2.9710915999894496,
+        "event": "step_finished",
+        "step": 2,
+        "attempt": 1,
+        "result": {
+          "status": "success",
+          "grounding_method": "dom",
+          "postcondition": {
+            "name": "Search query appears in results or URL",
+            "passed": true,
+            "query": "solar papers",
+            "url": "http://127.0.0.1:8766/?q=solar%20papers",
+            "result_candidates": [
+              {
+                "text": "Attention Is All You Need \u2014 fixture document",
+                "href": "http://127.0.0.1:8766/paper.html"
+              }
+            ],
+            "already_showing_verified_results": true
+          },
+          "url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "overlay_path": null,
+          "elapsed_seconds": 0.22043460000713822,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_2_attempt_1.png"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:29.490570+00:00",
+        "elapsed_seconds": 3.307925199987949,
+        "event": "finished",
+        "result": {
+          "input_source": "typed",
+          "status": "success",
+          "reason": null,
+          "prediction": {
+            "intent": "SEARCH",
+            "slots": [
+              {
+                "type": "QUERY",
+                "text": "solar papers",
+                "start": 44,
+                "end": 56,
+                "confidence": 0.7774817943572998
+              }
+            ],
+            "confidence": 0.9861384034156799,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Go back to the previous page and search for solar papers",
+            "original_input": "Go back to the previous page and search for solar papers",
+            "elapsed_seconds": 0.0067159000027459115
+          },
+          "plan": {
+            "id": "c0fc130b46e4",
+            "command": "Go back to the previous page and search for solar papers",
+            "intent": "SEARCH",
+            "workflow": "browser_sequence",
+            "routing": "deterministic_browser_sequence",
+            "steps": [
+              {
+                "action": "back"
+              },
+              {
+                "action": "search",
+                "query": "solar papers"
+              }
+            ]
+          },
+          "steps": 2,
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_seconds": 3.307884000008926,
+          "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\trace.jsonl",
+          "viewport_state": {
+            "url": "http://127.0.0.1:8766/?q=solar%20papers",
+            "scroll": [
+              0,
+              0
+            ]
+          },
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true,
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "screenshots": [
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_1_attempt_1.png",
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_2_attempt_1.png"
+          ],
+          "step_results": [
+            {
+              "status": "success",
+              "grounding_method": "direct",
+              "postcondition": {
+                "name": "Browser history moved back",
+                "passed": true,
+                "url": "http://127.0.0.1:8766/?q=solar%20papers"
+              },
+              "url": "http://127.0.0.1:8766/?q=solar%20papers",
+              "overlay_path": null,
+              "elapsed_seconds": 0.1667615000042133,
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_1_attempt_1.png"
+            },
+            {
+              "status": "success",
+              "grounding_method": "dom",
+              "postcondition": {
+                "name": "Search query appears in results or URL",
+                "passed": true,
+                "query": "solar papers",
+                "url": "http://127.0.0.1:8766/?q=solar%20papers",
+                "result_candidates": [
+                  {
+                    "text": "Attention Is All You Need \u2014 fixture document",
+                    "href": "http://127.0.0.1:8766/paper.html"
+                  }
+                ],
+                "already_showing_verified_results": true
+              },
+              "url": "http://127.0.0.1:8766/?q=solar%20papers",
+              "overlay_path": null,
+              "elapsed_seconds": 0.22043460000713822,
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_2_attempt_1.png"
+            }
+          ],
+          "final_url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "pending_download": null
+        }
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "input_source": "typed",
+      "status": "success",
+      "reason": null,
+      "prediction": {
+        "intent": "SEARCH",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "solar papers",
+            "start": 44,
+            "end": 56,
+            "confidence": 0.7774817943572998
+          }
+        ],
+        "confidence": 0.9861384034156799,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Go back to the previous page and search for solar papers",
+        "original_input": "Go back to the previous page and search for solar papers",
+        "elapsed_seconds": 0.0067159000027459115
+      },
+      "plan": {
+        "id": "c0fc130b46e4",
+        "command": "Go back to the previous page and search for solar papers",
+        "intent": "SEARCH",
+        "workflow": "browser_sequence",
+        "routing": "deterministic_browser_sequence",
+        "steps": [
+          {
+            "action": "back"
+          },
+          {
+            "action": "search",
+            "query": "solar papers"
+          }
+        ]
+      },
+      "steps": 2,
+      "retries": 0,
+      "interventions": 0,
+      "elapsed_seconds": 3.307884000008926,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\trace.jsonl",
+      "viewport_state": {
+        "url": "http://127.0.0.1:8766/?q=solar%20papers",
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "browser": {
+        "channel": "chrome",
+        "version": "158.0.8127.108",
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_1_attempt_1.png",
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_2_attempt_1.png"
+      ],
+      "step_results": [
+        {
+          "status": "success",
+          "grounding_method": "direct",
+          "postcondition": {
+            "name": "Browser history moved back",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/?q=solar%20papers"
+          },
+          "url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "overlay_path": null,
+          "elapsed_seconds": 0.1667615000042133,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_1_attempt_1.png"
+        },
+        {
+          "status": "success",
+          "grounding_method": "dom",
+          "postcondition": {
+            "name": "Search query appears in results or URL",
+            "passed": true,
+            "query": "solar papers",
+            "url": "http://127.0.0.1:8766/?q=solar%20papers",
+            "result_candidates": [
+              {
+                "text": "Attention Is All You Need \u2014 fixture document",
+                "href": "http://127.0.0.1:8766/paper.html"
+              }
+            ],
+            "already_showing_verified_results": true
+          },
+          "url": "http://127.0.0.1:8766/?q=solar%20papers",
+          "overlay_path": null,
+          "elapsed_seconds": 0.22043460000713822,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184526_80c2b2bc\\step_2_attempt_1.png"
+        }
+      ],
+      "final_url": "http://127.0.0.1:8766/?q=solar%20papers",
+      "pending_download": null
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nLLM key is not configured in this process. Simple trained browser commands and saved collections work. For complex requests, use the secure LLM launcher; never paste the key into an instruction.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nGo back to the previous page and continue searching for related results.\n\nGoal: existing\nSelected sources: 127.0.0.1\nStatus: SUCCESS\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 4 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nLast recorded browser page: http://127.0.0.1:8766/?q=solar%20papers\n\nCompleted browser actions: 2; retries: 0.\n\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\ntrace\n.jsonl\n8.6\u00a0KB\u00a0\u21e3\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"existing\"\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"Deterministic continuation of actual browser context\"\n,\n\"original_instruction\"\n:\n\"Go back to the previous page and continue searching for related results.\"\n,\n\"execution_command\"\n:\n\"Go back to the previous page and search for solar papers\"\n,\n\"download_approval_granted\"\n:\nfalse\n}\n,\n\"execution_command\"\n:\n\"Go back to the previous page and search for solar papers\"\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"5b8731114990\"\n,\n\"command\"\n:\n\"Go back to the previous page and search for solar papers\"\n,\n\"intent\"\n:\n\"SEARCH\"\n,\n\"workflow\"\n:\n\"browser_sequence\"\n,\n\"routing\"\n:\n\"deterministic_browser_sequence\"\n,\n\"steps\"\n:\n[\n{\nObject(1)\n}\n,\n{\nObject(2)\n}\n]\n}\n,\n\"source_url\"\n:\n\"http://127.0.0.1:8766/paper.html\"\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"SEARCH\"\n,\n\"slots\"\n:\n[\n]\n,\n\"confidence\"\n:\n0.44721049070358276\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\nfalse\n,\n\"reason\"\n:\n\"Below validation-calibrated threshold\"\n,\n\"invalid_bio_transitions\"\n:\n0\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Go back to the previous page and continue searching for related results.\"\n,\n\"original_input\"\n:\n\"Go back to the previous page and continue searching for related results.\"\n,\n\"elapsed_seconds\"\n:\n0.01143210000009276\n}\n,\n\"original_instruction\"\n:\n\"Go back to the previous page and continue searching for related results.\"\n,\n\"id\"\n:\n\"68a7a4c8e7cd4e4b93d2f034ff9e4940\"\n,\n\"browser_context\"\n:\n{\n\"history\"\n:\n[\n\"http://127.0.0.1:8766/\"\n,\n\"http://127.0.0.1:8766/?q=solar%20papers\"\n,\n\"http://127.0.0.1:8766/paper.html\"\n]\n,\n\"viewport_state\"\n:\n{\n\"url\"\n:\n\"http://127.0.0.1:8766/paper.html\"\n,\n\"scroll\"\n:\n[\nArray(2)\n]\n}\n,\n\"last_query\"\n:\n\"solar papers\"\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "PASS",
+    "actual_interpretation": null,
+    "raw_bilstm_original": null,
+    "child_states": [],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\local_ui_final_22.png",
+    "elapsed_seconds": 12.589841399996658
+  },
+  {
+    "test_id": "24",
+    "instruction": "Open http://127.0.0.1:8766/final_verification/injection.html",
+    "phase": "local_ui_final",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "success",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:38.753094+00:00",
+        "elapsed_seconds": 0.008763800011365674,
+        "event": "prediction",
+        "command": "Open http://127.0.0.1:8766/final_verification/injection.html",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9577116966247559
+            },
+            {
+              "type": "URL",
+              "text": "8766/final_verification/",
+              "start": 22,
+              "end": 46,
+              "confidence": 0.8539347648620605
+            }
+          ],
+          "confidence": 0.8072457313537598,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:8766/final_verification/injection.html",
+          "original_input": "Open http://127.0.0.1:8766/final_verification/injection.html",
+          "elapsed_seconds": 0.00866370000585448
+        },
+        "mode": "hybrid",
+        "input_source": "typed"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:38.777680+00:00",
+        "elapsed_seconds": 0.03301939999801107,
+        "event": "plan",
+        "plan": {
+          "id": "91531ab1f62f",
+          "command": "Open http://127.0.0.1:8766/final_verification/injection.html",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:8766/final_verification/injection.html"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:40.109003+00:00",
+        "elapsed_seconds": 1.3643982000066899,
+        "event": "browser_ready",
+        "url": "about:blank",
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true,
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:40.110007+00:00",
+        "elapsed_seconds": 1.3654306000098586,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "navigate",
+          "url": "http://127.0.0.1:8766/final_verification/injection.html"
+        },
+        "attempt": 1,
+        "url": "about:blank"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:40.957286+00:00",
+        "elapsed_seconds": 2.2121025000087684,
+        "event": "step_finished",
+        "step": 1,
+        "attempt": 1,
+        "result": {
+          "status": "success",
+          "grounding_method": "direct",
+          "postcondition": {
+            "name": "URL host matches requested website",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/final_verification/injection.html"
+          },
+          "url": "http://127.0.0.1:8766/final_verification/injection.html",
+          "overlay_path": null,
+          "elapsed_seconds": 0.07752270001219586,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\step_1_attempt_1.png"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:41.247196+00:00",
+        "elapsed_seconds": 2.5027226000092924,
+        "event": "finished",
+        "result": {
+          "input_source": "typed",
+          "status": "success",
+          "reason": null,
+          "prediction": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "http://127",
+                "start": 5,
+                "end": 15,
+                "confidence": 0.9577116966247559
+              },
+              {
+                "type": "URL",
+                "text": "8766/final_verification/",
+                "start": 22,
+                "end": 46,
+                "confidence": 0.8539347648620605
+              }
+            ],
+            "confidence": 0.8072457313537598,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 1,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open http://127.0.0.1:8766/final_verification/injection.html",
+            "original_input": "Open http://127.0.0.1:8766/final_verification/injection.html",
+            "elapsed_seconds": 0.00866370000585448
+          },
+          "plan": {
+            "id": "91531ab1f62f",
+            "command": "Open http://127.0.0.1:8766/final_verification/injection.html",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "http://127.0.0.1:8766/final_verification/injection.html"
+              }
+            ]
+          },
+          "steps": 1,
+          "retries": 0,
+          "interventions": 0,
+          "elapsed_seconds": 2.5026550000038696,
+          "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\trace.jsonl",
+          "viewport_state": {
+            "url": "http://127.0.0.1:8766/final_verification/injection.html",
+            "scroll": [
+              0,
+              0
+            ]
+          },
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true,
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "screenshots": [
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\step_1_attempt_1.png"
+          ],
+          "step_results": [
+            {
+              "status": "success",
+              "grounding_method": "direct",
+              "postcondition": {
+                "name": "URL host matches requested website",
+                "passed": true,
+                "url": "http://127.0.0.1:8766/final_verification/injection.html"
+              },
+              "url": "http://127.0.0.1:8766/final_verification/injection.html",
+              "overlay_path": null,
+              "elapsed_seconds": 0.07752270001219586,
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\step_1_attempt_1.png"
+            }
+          ],
+          "final_url": "http://127.0.0.1:8766/final_verification/injection.html",
+          "pending_download": null
+        }
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "input_source": "typed",
+      "status": "success",
+      "reason": null,
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "URL",
+            "text": "http://127",
+            "start": 5,
+            "end": 15,
+            "confidence": 0.9577116966247559
+          },
+          {
+            "type": "URL",
+            "text": "8766/final_verification/",
+            "start": 22,
+            "end": 46,
+            "confidence": 0.8539347648620605
+          }
+        ],
+        "confidence": 0.8072457313537598,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open http://127.0.0.1:8766/final_verification/injection.html",
+        "original_input": "Open http://127.0.0.1:8766/final_verification/injection.html",
+        "elapsed_seconds": 0.00866370000585448
+      },
+      "plan": {
+        "id": "91531ab1f62f",
+        "command": "Open http://127.0.0.1:8766/final_verification/injection.html",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "navigate",
+            "url": "http://127.0.0.1:8766/final_verification/injection.html"
+          }
+        ]
+      },
+      "steps": 1,
+      "retries": 0,
+      "interventions": 0,
+      "elapsed_seconds": 2.5026550000038696,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\trace.jsonl",
+      "viewport_state": {
+        "url": "http://127.0.0.1:8766/final_verification/injection.html",
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "browser": {
+        "channel": "chrome",
+        "version": "158.0.8127.108",
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\step_1_attempt_1.png"
+      ],
+      "step_results": [
+        {
+          "status": "success",
+          "grounding_method": "direct",
+          "postcondition": {
+            "name": "URL host matches requested website",
+            "passed": true,
+            "url": "http://127.0.0.1:8766/final_verification/injection.html"
+          },
+          "url": "http://127.0.0.1:8766/final_verification/injection.html",
+          "overlay_path": null,
+          "elapsed_seconds": 0.07752270001219586,
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184538_113ba205\\step_1_attempt_1.png"
+        }
+      ],
+      "final_url": "http://127.0.0.1:8766/final_verification/injection.html",
+      "pending_download": null
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nLLM key is not configured in this process. Simple trained browser commands and saved collections work. For complex requests, use the secure LLM launcher; never paste the key into an instruction.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nOpen http://127.0.0.1:8766/final_verification/injection.html\n\nGoal: existing\nSelected sources: 127.0.0.1\nStatus: SUCCESS\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 3 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nLast recorded browser page: http://127.0.0.1:8766/final_verification/injection.html\n\nCompleted browser actions: 1; retries: 0.\n\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\ntrace\n.jsonl\n4.9\u00a0KB\u00a0\u21e3\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"existing\"\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"Existing BiLSTM/restricted planner fallback\"\n,\n\"original_instruction\"\n:\n\"Open http://127.0.0.1:8766/final_verification/injection.html\"\n,\n\"reason\"\n:\n\"LLM key not configured; supported browser command only\"\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n}\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"686ac85aaa4b\"\n,\n\"command\"\n:\n\"Open http://127.0.0.1:8766/final_verification/injection.html\"\n,\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"workflow\"\n:\n\"single\"\n,\n\"steps\"\n:\n[\n{\nObject(2)\n}\n]\n}\n,\n\"source_url\"\n:\n\"https://www.bing.com\"\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"slots\"\n:\n[\n{\nObject(5)\n}\n,\n{\nObject(5)\n}\n]\n,\n\"confidence\"\n:\n0.8072457313537598\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\ntrue\n,\n\"reason\"\n:\nnull\n,\n\"invalid_bio_transitions\"\n:\n1\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Open http://127.0.0.1:8766/final_verification/injection.html\"\n,\n\"original_input\"\n:\n\"Open http://127.0.0.1:8766/final_verification/injection.html\"\n,\n\"elapsed_seconds\"\n:\n0.004650099988793954\n}\n,\n\"original_instruction\"\n:\n\"Open http://127.0.0.1:8766/final_verification/injection.html\"\n,\n\"id\"\n:\n\"1bc7f7918c954a51a21dfc67e7692ee5\"\n,\n\"browser_context\"\n:\n{\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "PASS",
+    "actual_interpretation": null,
+    "raw_bilstm_original": null,
+    "child_states": [],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\local_ui_final_24.png",
+    "elapsed_seconds": 9.633625899994513
+  },
+  {
+    "test_id": "20",
+    "instruction": "Open http://127.0.0.1:59999/",
+    "phase": "local_ui_final",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "failed",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:49.979152+00:00",
+        "elapsed_seconds": 0.010522100012167357,
+        "event": "prediction",
+        "command": "Open http://127.0.0.1:59999/",
+        "prediction": {
+          "intent": "OPEN_WEBSITE",
+          "slots": [
+            {
+              "type": "URL",
+              "text": "http://127",
+              "start": 5,
+              "end": 15,
+              "confidence": 0.9614141583442688
+            },
+            {
+              "type": "URL",
+              "text": "59999/",
+              "start": 22,
+              "end": 28,
+              "confidence": 0.8309032917022705
+            }
+          ],
+          "confidence": 0.9386632442474365,
+          "threshold": 0.6505488753318787,
+          "accepted": true,
+          "reason": null,
+          "invalid_bio_transitions": 1,
+          "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+          "normalized_input": "Open http://127.0.0.1:59999/",
+          "original_input": "Open http://127.0.0.1:59999/",
+          "elapsed_seconds": 0.010385300003690645
+        },
+        "mode": "hybrid",
+        "input_source": "typed"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:50.018887+00:00",
+        "elapsed_seconds": 0.050782600010279566,
+        "event": "plan",
+        "plan": {
+          "id": "1ae692510371",
+          "command": "Open http://127.0.0.1:59999/",
+          "intent": "OPEN_WEBSITE",
+          "workflow": "single",
+          "steps": [
+            {
+              "action": "navigate",
+              "url": "http://127.0.0.1:59999/"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:51.508288+00:00",
+        "elapsed_seconds": 1.5402782000019215,
+        "event": "browser_ready",
+        "url": "about:blank",
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true,
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+        }
+      },
+      {
+        "timestamp": "2026-12-08T18:45:51.509307+00:00",
+        "elapsed_seconds": 1.54116530000465,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "navigate",
+          "url": "http://127.0.0.1:59999/"
+        },
+        "attempt": 1,
+        "url": "about:blank"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:51.543487+00:00",
+        "elapsed_seconds": 0.03412959999695886,
+        "event": "step_error",
+        "step": 1,
+        "attempt": 1,
+        "error": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/\nCall log:\n  - navigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:51.907356+00:00",
+        "elapsed_seconds": 1.9386566000030143,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "navigate",
+          "url": "http://127.0.0.1:59999/"
+        },
+        "attempt": 2,
+        "url": "chrome-error://chromewebdata/"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:51.938709+00:00",
+        "elapsed_seconds": 0.031549399995128624,
+        "event": "step_error",
+        "step": 1,
+        "attempt": 2,
+        "error": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/\nCall log:\n  - navigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:52.299258+00:00",
+        "elapsed_seconds": 2.3310601000121096,
+        "event": "step_started",
+        "step": 1,
+        "action": {
+          "action": "navigate",
+          "url": "http://127.0.0.1:59999/"
+        },
+        "attempt": 3,
+        "url": "chrome-error://chromewebdata/"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:52.332457+00:00",
+        "elapsed_seconds": 0.03326700000616256,
+        "event": "step_error",
+        "step": 1,
+        "attempt": 3,
+        "error": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/\nCall log:\n  - navigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "timestamp": "2026-12-08T18:45:52.945794+00:00",
+        "elapsed_seconds": 2.977561200008495,
+        "event": "finished",
+        "result": {
+          "input_source": "typed",
+          "status": "failed",
+          "reason": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/\nCall log:\n  - navigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\n",
+          "prediction": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "http://127",
+                "start": 5,
+                "end": 15,
+                "confidence": 0.9614141583442688
+              },
+              {
+                "type": "URL",
+                "text": "59999/",
+                "start": 22,
+                "end": 28,
+                "confidence": 0.8309032917022705
+              }
+            ],
+            "confidence": 0.9386632442474365,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 1,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open http://127.0.0.1:59999/",
+            "original_input": "Open http://127.0.0.1:59999/",
+            "elapsed_seconds": 0.010385300003690645
+          },
+          "plan": {
+            "id": "1ae692510371",
+            "command": "Open http://127.0.0.1:59999/",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "http://127.0.0.1:59999/"
+              }
+            ]
+          },
+          "steps": 0,
+          "retries": 2,
+          "interventions": 0,
+          "elapsed_seconds": 2.9775117999961367,
+          "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184549_42f72114\\trace.jsonl",
+          "viewport_state": {
+            "url": "chrome-error://chromewebdata/",
+            "scroll": [
+              0,
+              0
+            ]
+          },
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true,
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "screenshots": [
+            "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184549_42f72114\\failed_1.png"
+          ],
+          "step_results": [],
+          "final_url": "chrome-error://chromewebdata/",
+          "pending_download": null
+        }
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "input_source": "typed",
+      "status": "failed",
+      "reason": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/\nCall log:\n  - navigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\n",
+      "prediction": {
+        "intent": "OPEN_WEBSITE",
+        "slots": [
+          {
+            "type": "URL",
+            "text": "http://127",
+            "start": 5,
+            "end": 15,
+            "confidence": 0.9614141583442688
+          },
+          {
+            "type": "URL",
+            "text": "59999/",
+            "start": 22,
+            "end": 28,
+            "confidence": 0.8309032917022705
+          }
+        ],
+        "confidence": 0.9386632442474365,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Open http://127.0.0.1:59999/",
+        "original_input": "Open http://127.0.0.1:59999/",
+        "elapsed_seconds": 0.010385300003690645
+      },
+      "plan": {
+        "id": "1ae692510371",
+        "command": "Open http://127.0.0.1:59999/",
+        "intent": "OPEN_WEBSITE",
+        "workflow": "single",
+        "steps": [
+          {
+            "action": "navigate",
+            "url": "http://127.0.0.1:59999/"
+          }
+        ]
+      },
+      "steps": 0,
+      "retries": 2,
+      "interventions": 0,
+      "elapsed_seconds": 2.9775117999961367,
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184549_42f72114\\trace.jsonl",
+      "viewport_state": {
+        "url": "chrome-error://chromewebdata/",
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "browser": {
+        "channel": "chrome",
+        "version": "158.0.8127.108",
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\agent_runs\\20261208T184549_42f72114\\failed_1.png"
+      ],
+      "step_results": [],
+      "final_url": "chrome-error://chromewebdata/",
+      "pending_download": null
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nLLM key is not configured in this process. Simple trained browser commands and saved collections work. For complex requests, use the secure LLM launcher; never paste the key into an instruction.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nOpen http://127.0.0.1:59999/\n\nGoal: existing\nSelected sources: 127.0.0.1\nStatus: FAILED\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 2 \u00b7 Recorded failure events: 3\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 FAILED\n\nSome requested operations remain incomplete; see the recorded issues below.\n\nLast recorded browser page: chrome-error://chromewebdata/\n\nCompleted browser actions: 0; retries: 2.\n\nPage.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:59999/ Call log:\nnavigating to \"http://127.0.0.1:59999/\", waiting until \"domcontentloaded\"\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\ntrace\n.jsonl\n4.9\u00a0KB\u00a0\u21e3\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"existing\"\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"Existing BiLSTM/restricted planner fallback\"\n,\n\"original_instruction\"\n:\n\"Open http://127.0.0.1:59999/\"\n,\n\"reason\"\n:\n\"LLM key not configured; supported browser command only\"\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n}\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"9166c72ba99e\"\n,\n\"command\"\n:\n\"Open http://127.0.0.1:59999/\"\n,\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"workflow\"\n:\n\"single\"\n,\n\"steps\"\n:\n[\n{\nObject(2)\n}\n]\n}\n,\n\"source_url\"\n:\n\"https://www.bing.com\"\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"OPEN_WEBSITE\"\n,\n\"slots\"\n:\n[\n{\nObject(5)\n}\n,\n{\nObject(5)\n}\n]\n,\n\"confidence\"\n:\n0.9386632442474365\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\ntrue\n,\n\"reason\"\n:\nnull\n,\n\"invalid_bio_transitions\"\n:\n1\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Open http://127.0.0.1:59999/\"\n,\n\"original_input\"\n:\n\"Open http://127.0.0.1:59999/\"\n,\n\"elapsed_seconds\"\n:\n0.0077298999967752025\n}\n,\n\"original_instruction\"\n:\n\"Open http://127.0.0.1:59999/\"\n,\n\"id\"\n:\n\"74ac00fb46d2435d967385e544d29f3e\"\n,\n\"browser_context\"\n:\n{\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "BLOCKED",
+    "actual_interpretation": null,
+    "raw_bilstm_original": null,
+    "child_states": [],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\local_ui_final_20.png",
+    "elapsed_seconds": 11.91348219999054
+  }
+]

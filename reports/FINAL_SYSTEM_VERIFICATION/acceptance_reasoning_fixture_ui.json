@@ -1,0 +1,47 @@
+{
+  "test_id": "T30",
+  "status": "PASS",
+  "execution_mode": "Controlled loopback HTTP reasoning-service fixture through actual Chrome Gradio UI; no real key and no external provider call",
+  "checks": [
+    true,
+    true,
+    true
+  ],
+  "runs": [
+    {
+      "test_id": "T30_503",
+      "instruction": "Find five recent CNN papers and three datasets.",
+      "phase": "reasoning_fixture_ui",
+      "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+      "ui_status": "FAILED",
+      "events": [
+        {
+          "event": "interpreting_instruction"
+        }
+      ],
+      "result": null,
+      "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nFind five recent CNN papers and three datasets.\n\nGoal: \u2014\nSelected sources: Automatic\nStatus: FAILED\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: interpreting instruction\nRecorded completed events: 0 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 FAILED\n\nSome requested operations remain incomplete; see the recorded issues below.\n\nExternal LLM API HTTP 503. Check the key, model access or quota; no action executed.\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+      "status": "BLOCKED",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\reasoning_fixture_ui_T30_503.png",
+      "elapsed_seconds": 1.7255639999930281
+    },
+    {
+      "test_id": "T30_invalid",
+      "instruction": "Find five recent CNN papers and three datasets; invalid schema fixture.",
+      "phase": "reasoning_fixture_ui",
+      "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+      "ui_status": "FAILED",
+      "events": [
+        {
+          "event": "interpreting_instruction"
+        }
+      ],
+      "result": null,
+      "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nFind five recent CNN papers and three datasets; invalid schema fixture.\n\nGoal: \u2014\nSelected sources: Automatic\nStatus: FAILED\nRequested: \u2014 \u00b7 Results: 0 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: interpreting instruction\nRecorded completed events: 0 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\nFinal results \u2014 FAILED\n\nSome requested operations remain incomplete; see the recorded issues below.\n\nLLM output failed JSON/schema validation; no action prepared.\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+      "status": "FAIL",
+      "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\reasoning_fixture_ui_T30_invalid.png",
+      "elapsed_seconds": 1.409258100000443
+    }
+  ],
+  "elapsed_seconds": 4.441179899993585
+}

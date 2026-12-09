@@ -1,0 +1,195 @@
+{
+  "scope": "16 model/dataset/report artifacts from the existing evidence snapshot; not a claim of hashing every raw file",
+  "checks": [
+    {
+      "path": "data/processed/rebuild_v4/manifest.json",
+      "sha256": "9b5f9015f444f9a167e2d5c0ffb1193860b47d1f05d3eade535470c916cb0706",
+      "current_sha256": "9b5f9015f444f9a167e2d5c0ffb1193860b47d1f05d3eade535470c916cb0706",
+      "unchanged": true
+    },
+    {
+      "path": "reports/model_rebuild/comparison_v4_silver_test.json",
+      "sha256": "5ed263e1b145e92aa4683fbc2924bef75833c92d3976c16df8a7778d49b58505",
+      "current_sha256": "5ed263e1b145e92aa4683fbc2924bef75833c92d3976c16df8a7778d49b58505",
+      "unchanged": true
+    },
+    {
+      "path": "reports/model_rebuild/comparison_v4_validation_cohorts.json",
+      "sha256": "e4453093a670516e2a8ef01795a947611ffae53ebdae6eadaa056405e9f2485c",
+      "current_sha256": "e4453093a670516e2a8ef01795a947611ffae53ebdae6eadaa056405e9f2485c",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/model_rebuild/svm_v4/comparison_silver_test.json",
+      "sha256": "74a72fd6d51c128acc30d42fa4b1bc802a623edd789c4b0355d5ae8d51242237",
+      "current_sha256": "74a72fd6d51c128acc30d42fa4b1bc802a623edd789c4b0355d5ae8d51242237",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/phase2/yolo_pre_v1/evaluation_val/metrics.json",
+      "sha256": "3c493fd09be62b8ff12997c010fca8165bee625e3e2b5abfa38bab1a4925f5e3",
+      "current_sha256": "3c493fd09be62b8ff12997c010fca8165bee625e3e2b5abfa38bab1a4925f5e3",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/phase2/yolo_random_v1/evaluation_val/metrics.json",
+      "sha256": "6f2d606430f7da28986e6265ac155ea7f1602fc265bd23a89ce80f4e3c0309e0",
+      "current_sha256": "6f2d606430f7da28986e6265ac155ea7f1602fc265bd23a89ce80f4e3c0309e0",
+      "unchanged": true
+    },
+    {
+      "path": "reports/validation/s1_results.json",
+      "sha256": "cb59943404c27833abf1fa9b1a581f273a447fb38caf8f58a5b2c7baed0c9c38",
+      "current_sha256": "cb59943404c27833abf1fa9b1a581f273a447fb38caf8f58a5b2c7baed0c9c38",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/phase2/bilstm_s2/run.json",
+      "sha256": "080c7b5092916b88aba9ea5e0b46fbaa71dfc6e6f007204debca1722b72f9d2d",
+      "current_sha256": "080c7b5092916b88aba9ea5e0b46fbaa71dfc6e6f007204debca1722b72f9d2d",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/phase2/yolo_pre_v1/run.json",
+      "sha256": "8a72522270ec2930635ff4a5fc1a18d2ba5ef5f684c768b52683cfc34d8608bb",
+      "current_sha256": "8a72522270ec2930635ff4a5fc1a18d2ba5ef5f684c768b52683cfc34d8608bb",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/agent/calibration.json",
+      "sha256": "eb8b3fdd213eace1908bd12563c4688c3a446832c7d79e8a71424dbbda32a400",
+      "current_sha256": "eb8b3fdd213eace1908bd12563c4688c3a446832c7d79e8a71424dbbda32a400",
+      "unchanged": true
+    },
+    {
+      "path": "reports/validation/datasets.json",
+      "sha256": "981b5af3a83c2859e846548536117e1c814a853bd190e459514a0b6256c89eea",
+      "current_sha256": "981b5af3a83c2859e846548536117e1c814a853bd190e459514a0b6256c89eea",
+      "unchanged": true
+    },
+    {
+      "path": "reports/model_rebuild/vision_v1_quality.json",
+      "sha256": "007950f96616f464eceec104ef505854c9a4c3ac46f990a38c9db8a8b84dee8e",
+      "current_sha256": "007950f96616f464eceec104ef505854c9a4c3ac46f990a38c9db8a8b84dee8e",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/phase2/bilstm_s2/best.pt",
+      "bytes": 1288636,
+      "sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "config": {
+        "seed": 20261113,
+        "embedding_dim": 128,
+        "hidden_size": 128,
+        "dropout": 0.2,
+        "max_tokens": 64,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "slot_loss_weight": 1.0,
+        "gradient_clip": 1.0,
+        "epochs": 40,
+        "patience": 6,
+        "device": "cpu",
+        "threads": 2
+      },
+      "parameters": 318872,
+      "intent_labels": {
+        "OPEN_WEBSITE": 0,
+        "SEARCH": 1,
+        "FIND_DOCUMENT": 2,
+        "DOWNLOAD_FILE": 3,
+        "NAVIGATE_BACK": 4,
+        "SCROLL": 5,
+        "OUT_OF_SCOPE": 6
+      },
+      "slot_labels": {
+        "O": 0,
+        "B-QUERY": 1,
+        "I-QUERY": 2,
+        "B-WEBSITE": 3,
+        "I-WEBSITE": 4,
+        "B-URL": 5,
+        "I-URL": 6,
+        "B-TARGET": 7,
+        "I-TARGET": 8,
+        "B-FILE_NAME": 9,
+        "I-FILE_NAME": 10,
+        "B-DESTINATION": 11,
+        "I-DESTINATION": 12,
+        "B-DIRECTION": 13,
+        "I-DIRECTION": 14,
+        "B-AMOUNT": 15,
+        "I-AMOUNT": 16
+      },
+      "current_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/model_rebuild/bilstm_v4_candidate/best.pt",
+      "bytes": 1023356,
+      "sha256": "a27a3ad22dd12e6e7e5de071ba11a4111f92698b7cb1b9ad25e863c5652f6621",
+      "config": {
+        "seed": 20261126,
+        "embedding_dim": 96,
+        "hidden_size": 96,
+        "dropout": 0.15,
+        "max_tokens": 96,
+        "batch_size": 64,
+        "learning_rate": 0.0015,
+        "weight_decay": 0.0001,
+        "slot_loss_weight": 1.0,
+        "gradient_clip": 1.0,
+        "epochs": 35,
+        "patience": 6,
+        "device": "cpu",
+        "threads": 2
+      },
+      "parameters": 249432,
+      "intent_labels": {
+        "OPEN_WEBSITE": 0,
+        "SEARCH": 1,
+        "FIND_DOCUMENT": 2,
+        "DOWNLOAD_FILE": 3,
+        "NAVIGATE_BACK": 4,
+        "SCROLL": 5,
+        "OUT_OF_SCOPE": 6
+      },
+      "slot_labels": {
+        "O": 0,
+        "B-QUERY": 1,
+        "I-QUERY": 2,
+        "B-WEBSITE": 3,
+        "I-WEBSITE": 4,
+        "B-URL": 5,
+        "I-URL": 6,
+        "B-TARGET": 7,
+        "I-TARGET": 8,
+        "B-FILE_NAME": 9,
+        "I-FILE_NAME": 10,
+        "B-DESTINATION": 11,
+        "I-DESTINATION": 12,
+        "B-DIRECTION": 13,
+        "I-DIRECTION": 14,
+        "B-AMOUNT": 15,
+        "I-AMOUNT": 16
+      },
+      "current_sha256": "a27a3ad22dd12e6e7e5de071ba11a4111f92698b7cb1b9ad25e863c5652f6621",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt",
+      "bytes": 5433050,
+      "sha256": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117",
+      "current_sha256": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts\\collections\\595564c031034e21b2304d2ef6ac06dd\\state.json",
+      "sha256": "aa1c83c94de5c5f62de03e3cd4c5835bacaf6ca8f0d00550d4c03f5139082e08",
+      "current_sha256": "aa1c83c94de5c5f62de03e3cd4c5835bacaf6ca8f0d00550d4c03f5139082e08",
+      "unchanged": true
+    }
+  ],
+  "all_unchanged": true
+}

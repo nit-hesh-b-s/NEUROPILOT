@@ -1,0 +1,1 @@
+Controlled NeuroPilot file-verification fixture.

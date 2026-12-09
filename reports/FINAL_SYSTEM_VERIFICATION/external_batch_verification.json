@@ -1,0 +1,606 @@
+{
+  "authorization": "Explicit user approval in this chat for the three exact URLs, destinations and 50 MiB limits; agent operates actual Gradio batch button",
+  "targets": [
+    {
+      "url": "https://arxiv.org/pdf/2211.09562v1",
+      "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+      "max_bytes": 52428800
+    },
+    {
+      "url": "https://arxiv.org/pdf/2205.13273v1",
+      "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+      "max_bytes": 52428800
+    },
+    {
+      "url": "https://arxiv.org/pdf/2106.15797v2",
+      "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+      "max_bytes": 52428800
+    }
+  ],
+  "ui_status": "SUCCESS",
+  "elapsed_seconds": 13.553064300009282,
+  "result": {
+    "id": "60af8380b96b457da5693fdd1ad987dc",
+    "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\60af8380b96b457da5693fdd1ad987dc\\state.json",
+    "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\60af8380b96b457da5693fdd1ad987dc\\trace.jsonl",
+    "original_instruction": "Find three publicly available PDF research papers on convolutional neural networks, open their abstracts, and prepare all three PDFs for one batch download approval.",
+    "interpretation": {
+      "provider": "External LLM API",
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "original_instruction": "Find three publicly available PDF research papers on convolutional neural networks, open their abstracts, and prepare all three PDFs for one batch download approval.",
+      "decision": {
+        "task": "research",
+        "topic": "convolutional neural networks",
+        "count": 3,
+        "source": "arxiv",
+        "formats": [
+          "pdf"
+        ],
+        "download": true,
+        "file_count": 3,
+        "open_abstracts": true,
+        "report": false,
+        "readme": false,
+        "compare_files": false,
+        "public_only": true,
+        "date_type": "none",
+        "date_value": "",
+        "recent_months": 12,
+        "unsupported_constraints": [],
+        "message": "",
+        "selection_count": 3,
+        "selection_order": "relevance"
+      },
+      "elapsed_seconds": 9.239176499992027,
+      "fine_tuned_by_neuropilot": false,
+      "download_approval_granted": false
+    },
+    "raw_bilstm_original": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9871740341186523,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find three publicly available PDF research papers on convolutional neural networks, open their abstracts, and prepare all three PDFs for one batch download approval.",
+      "original_input": "Find three publicly available PDF research papers on convolutional neural networks, open their abstracts, and prepare all three PDFs for one batch download approval.",
+      "elapsed_seconds": 0.007274599993252195
+    },
+    "children": [
+      {
+        "id": "0",
+        "kind": "research",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json"
+      }
+    ],
+    "running": false,
+    "normalization_notes": [],
+    "task_summaries": [
+      {
+        "kind": "research",
+        "source_url": "https://arxiv.org",
+        "goal": {
+          "workflow_type": "research_collection",
+          "topic": "convolutional neural networks",
+          "requested_count": 3,
+          "source": "arxiv",
+          "date_constraint": null,
+          "date_range": {
+            "start": null,
+            "end": "2026-12-08",
+            "anchored_today": "2026-12-08"
+          },
+          "sort_order": "relevance",
+          "open_abstracts": true,
+          "download_pdfs": true,
+          "generate_report": false
+        },
+        "candidate_count": 3
+      }
+    ],
+    "results": [
+      {
+        "arxiv_id": "2211.09562v1",
+        "title": "Convolutional neural networks for medical image segmentation",
+        "authors": [
+          "Jeroen Bertels",
+          "David Robben",
+          "Robin Lemmens",
+          "Dirk Vandermeulen"
+        ],
+        "abstract": "In this article, we look into some essential aspects of convolutional neural networks (CNNs) with the focus on medical image segmentation. First, we discuss the CNN architecture, thereby highlighting the spatial origin of the data, voxel-wise classification and the receptive field. Second, we discuss the sampling of input-output pairs, thereby highlighting the interaction between voxel-wise classification, patch size and the receptive field. Finally, we give a historical overview of crucial changes to CNN architectures for classification and segmentation, giving insights in the relation between three pivotal CNN architectures: FCN, U-Net and DeepMedic.",
+        "published_date": "2022-11-17",
+        "updated_date": "2022-11-17",
+        "abstract_url": "https://arxiv.org/abs/2211.09562v1",
+        "pdf_url": "https://arxiv.org/pdf/2211.09562v1",
+        "source": "arxiv",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "convolutional"
+          ],
+          [
+            "neural"
+          ],
+          [
+            "networks"
+          ]
+        ],
+        "approval_status": "approved",
+        "download_status": "verified",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2211.09562v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2211",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2211.09562v1",
+            "original_input": "Open https://arxiv.org/abs/2211.09562v1",
+            "elapsed_seconds": 0.002744499986874871
+          },
+          "expected_url": "https://arxiv.org/abs/2211.09562v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "45cefb2cd0da",
+            "command": "Open https://arxiv.org/abs/2211.09562v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2211.09562v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2211.09562v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2211.09562v1",
+          "page_title": "Convolutional neural networks for medical image segmentation",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\paper_1\\abstract.png",
+          "elapsed_seconds": 2.7824232000129996
+        },
+        "download": {
+          "status": "success",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+          "url": "https://arxiv.org/pdf/2211.09562v1",
+          "grounding_method": "source_metadata",
+          "download_transport": "bounded HTTP streaming; no execution or extraction",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 988736,
+            "file_type": ".pdf",
+            "valid_file": true,
+            "pages": 10,
+            "valid_pdf": true,
+            "validation": "PDF signature and document parser",
+            "sha256": "d50178c84965cf4e74e829b3ed7d28a7f9c327c0a7da19f76521b175ce8ae34c"
+          },
+          "elapsed_seconds": 2.5203452999994624,
+          "sha256": "d50178c84965cf4e74e829b3ed7d28a7f9c327c0a7da19f76521b175ce8ae34c"
+        },
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+        "kind": "research"
+      },
+      {
+        "arxiv_id": "2205.13273v1",
+        "title": "Acute Lymphoblastic Leukemia Detection Using Hypercomplex-Valued Convolutional Neural Networks",
+        "authors": [
+          "Guilherme Vieira",
+          "Marcos Eduardo Valle"
+        ],
+        "abstract": "This paper features convolutional neural networks defined on hypercomplex algebras applied to classify lymphocytes in blood smear digital microscopic images. Such classification is helpful for the diagnosis of acute lymphoblast leukemia (ALL), a type of blood cancer. We perform the classification task using eight hypercomplex-valued convolutional neural networks (HvCNNs) along with real-valued convolutional networks. Our results show that HvCNNs perform better than the real-valued model, showcasing higher accuracy with a much smaller number of parameters. Moreover, we found that HvCNNs based on Clifford algebras processing HSV-encoded images attained the highest observed accuracies. Precisely, our HvCNN yielded an average accuracy rate of 96.6% using the ALL-IDB2 dataset with a 50% train-test split, a value extremely close to the state-of-the-art models but using a much simpler architecture with significantly fewer parameters.",
+        "published_date": "2022-05-26",
+        "updated_date": "2022-05-26",
+        "abstract_url": "https://arxiv.org/abs/2205.13273v1",
+        "pdf_url": "https://arxiv.org/pdf/2205.13273v1",
+        "source": "arxiv",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "convolutional"
+          ],
+          [
+            "neural"
+          ],
+          [
+            "networks"
+          ]
+        ],
+        "approval_status": "approved",
+        "download_status": "verified",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2205.13273v1",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2205",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2205.13273v1",
+            "original_input": "Open https://arxiv.org/abs/2205.13273v1",
+            "elapsed_seconds": 0.0034331000060774386
+          },
+          "expected_url": "https://arxiv.org/abs/2205.13273v1",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "96048b2b8d43",
+            "command": "Open https://arxiv.org/abs/2205.13273v1",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2205.13273v1"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2205.13273v1",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2205.13273v1",
+          "page_title": "Acute Lymphoblastic Leukemia Detection Using Hypercomplex-Valued Convolutional Neural Networks",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\paper_2\\abstract.png",
+          "elapsed_seconds": 2.5290774000022793
+        },
+        "download": {
+          "status": "success",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+          "url": "https://arxiv.org/pdf/2205.13273v1",
+          "grounding_method": "source_metadata",
+          "download_transport": "bounded HTTP streaming; no execution or extraction",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 427421,
+            "file_type": ".pdf",
+            "valid_file": true,
+            "pages": 9,
+            "valid_pdf": true,
+            "validation": "PDF signature and document parser",
+            "sha256": "837d2e51f01c38aeb3cb315f9a17925a3a4b434504a5b220ae5bec959d713b6d"
+          },
+          "elapsed_seconds": 1.8329055000067456,
+          "sha256": "837d2e51f01c38aeb3cb315f9a17925a3a4b434504a5b220ae5bec959d713b6d"
+        },
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+        "kind": "research"
+      },
+      {
+        "arxiv_id": "2106.15797v2",
+        "title": "Content-Aware Convolutional Neural Networks",
+        "authors": [
+          "Yong Guo",
+          "Yaofo Chen",
+          "Mingkui Tan",
+          "Kui Jia",
+          "Jian Chen",
+          "Jingdong Wang"
+        ],
+        "abstract": "Convolutional Neural Networks (CNNs) have achieved great success due to the powerful feature learning ability of convolution layers. Specifically, the standard convolution traverses the input images/features using a sliding window scheme to extract features. However, not all the windows contribute equally to the prediction results of CNNs. In practice, the convolutional operation on some of the windows (e.g., smooth windows that contain very similar pixels) can be very redundant and may introduce noises into the computation. Such redundancy may not only deteriorate the performance but also incur the unnecessary computational cost. Thus, it is important to reduce the computational redundancy of convolution to improve the performance. To this end, we propose a Content-aware Convolution (CAC) that automatically detects the smooth windows and applies a 1x1 convolutional kernel to replace the original large kernel. In this sense, we are able to effectively avoid the redundant computation on similar pixels. By replacing the standard convolution in CNNs with our CAC, the resultant models yield significantly better performance and lower computational cost than the baseline models with the standard convolution. More critically, we are able to dynamically allocate suitable computation resources according to the data smoothness of different images, making it possible for content-aware computation. Extensive experiments on various computer vision tasks demonstrate the superiority of our method over existing methods.",
+        "published_date": "2021-06-30",
+        "updated_date": "2021-07-23",
+        "abstract_url": "https://arxiv.org/abs/2106.15797v2",
+        "pdf_url": "https://arxiv.org/pdf/2106.15797v2",
+        "source": "arxiv",
+        "relevance_score": 6,
+        "matched_term_groups": [
+          [
+            "convolutional"
+          ],
+          [
+            "neural"
+          ],
+          [
+            "networks"
+          ]
+        ],
+        "approval_status": "approved",
+        "download_status": "verified",
+        "abstract_verification": {
+          "status": "verified",
+          "command": "Open https://arxiv.org/abs/2106.15797v2",
+          "raw_bilstm": {
+            "intent": "OPEN_WEBSITE",
+            "slots": [
+              {
+                "type": "URL",
+                "text": "https://arxiv.org/abs/2106",
+                "start": 5,
+                "end": 31,
+                "confidence": 0.9558822512626648
+              }
+            ],
+            "confidence": 0.9916428327560425,
+            "threshold": 0.6505488753318787,
+            "accepted": true,
+            "reason": null,
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Open https://arxiv.org/abs/2106.15797v2",
+            "original_input": "Open https://arxiv.org/abs/2106.15797v2",
+            "elapsed_seconds": 0.003523000006680377
+          },
+          "expected_url": "https://arxiv.org/abs/2106.15797v2",
+          "grounding_method": "direct_navigation",
+          "plan": {
+            "id": "af7e2da868fa",
+            "command": "Open https://arxiv.org/abs/2106.15797v2",
+            "intent": "OPEN_WEBSITE",
+            "workflow": "single",
+            "steps": [
+              {
+                "action": "navigate",
+                "url": "https://arxiv.org/abs/2106.15797v2"
+              }
+            ]
+          },
+          "navigation_errors": [],
+          "navigation_attempts": 1,
+          "visited_url": "https://arxiv.org/abs/2106.15797v2",
+          "http_status": 200,
+          "browser": {
+            "channel": "chrome",
+            "version": "158.0.8127.108",
+            "headless": true
+          },
+          "verified_id": "2106.15797v2",
+          "page_title": "Content-Aware Convolutional Neural Networks",
+          "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\paper_3\\abstract.png",
+          "elapsed_seconds": 2.4093010000069626
+        },
+        "download": {
+          "status": "success",
+          "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+          "url": "https://arxiv.org/pdf/2106.15797v2",
+          "grounding_method": "source_metadata",
+          "download_transport": "bounded HTTP streaming; no execution or extraction",
+          "postcondition": {
+            "name": "Approved, nonempty, valid PDF exists",
+            "passed": true,
+            "bytes": 2768714,
+            "file_type": ".pdf",
+            "valid_file": true,
+            "pages": 31,
+            "valid_pdf": true,
+            "validation": "PDF signature and document parser",
+            "sha256": "1e573373f215f35ad69027c17305297a2408cac6825d8852bc8c3bb82ef37ab1"
+          },
+          "elapsed_seconds": 3.3495403999986593,
+          "sha256": "1e573373f215f35ad69027c17305297a2408cac6825d8852bc8c3bb82ef37ab1"
+        },
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+        "kind": "research"
+      }
+    ],
+    "files": [
+      {
+        "id": "0:2211.09562v1",
+        "item_id": "2211.09562v1",
+        "kind": "research",
+        "result_url": "https://arxiv.org/abs/2211.09562v1",
+        "result_title": "Convolutional neural networks for medical image segmentation",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json",
+        "title": "Convolutional neural networks for medical image segmentation",
+        "url": "https://arxiv.org/pdf/2211.09562v1",
+        "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+        "folder": null,
+        "max_bytes": 52428800,
+        "extension": ".pdf",
+        "approval_status": "approved",
+        "download_status": "verified",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+        "verification": {
+          "name": "Approved, nonempty, valid PDF exists",
+          "passed": true,
+          "bytes": 988736,
+          "file_type": ".pdf",
+          "valid_file": true,
+          "pages": 10,
+          "valid_pdf": true,
+          "validation": "PDF signature and document parser",
+          "sha256": "d50178c84965cf4e74e829b3ed7d28a7f9c327c0a7da19f76521b175ce8ae34c"
+        },
+        "error": null,
+        "result_index": 1
+      },
+      {
+        "id": "0:2205.13273v1",
+        "item_id": "2205.13273v1",
+        "kind": "research",
+        "result_url": "https://arxiv.org/abs/2205.13273v1",
+        "result_title": "Acute Lymphoblastic Leukemia Detection Using Hypercomplex-Valued Convolutional Neural Networks",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json",
+        "title": "Acute Lymphoblastic Leukemia Detection Using Hypercomplex-Valued Convolutional Neural Networks",
+        "url": "https://arxiv.org/pdf/2205.13273v1",
+        "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+        "folder": null,
+        "max_bytes": 52428800,
+        "extension": ".pdf",
+        "approval_status": "approved",
+        "download_status": "verified",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+        "verification": {
+          "name": "Approved, nonempty, valid PDF exists",
+          "passed": true,
+          "bytes": 427421,
+          "file_type": ".pdf",
+          "valid_file": true,
+          "pages": 9,
+          "valid_pdf": true,
+          "validation": "PDF signature and document parser",
+          "sha256": "837d2e51f01c38aeb3cb315f9a17925a3a4b434504a5b220ae5bec959d713b6d"
+        },
+        "error": null,
+        "result_index": 2
+      },
+      {
+        "id": "0:2106.15797v2",
+        "item_id": "2106.15797v2",
+        "kind": "research",
+        "result_url": "https://arxiv.org/abs/2106.15797v2",
+        "result_title": "Content-Aware Convolutional Neural Networks",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json",
+        "title": "Content-Aware Convolutional Neural Networks",
+        "url": "https://arxiv.org/pdf/2106.15797v2",
+        "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+        "folder": null,
+        "max_bytes": 52428800,
+        "extension": ".pdf",
+        "approval_status": "approved",
+        "download_status": "verified",
+        "file_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+        "verification": {
+          "name": "Approved, nonempty, valid PDF exists",
+          "passed": true,
+          "bytes": 2768714,
+          "file_type": ".pdf",
+          "valid_file": true,
+          "pages": 31,
+          "valid_pdf": true,
+          "validation": "PDF signature and document parser",
+          "sha256": "1e573373f215f35ad69027c17305297a2408cac6825d8852bc8c3bb82ef37ab1"
+        },
+        "error": null,
+        "result_index": 3
+      }
+    ],
+    "warnings": [],
+    "screenshots": [
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\paper_1\\abstract.png",
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\paper_2\\abstract.png",
+      "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\paper_3\\abstract.png"
+    ],
+    "status": "SUCCESS",
+    "navigation_history": [
+      "https://arxiv.org/abs/2211.09562v1",
+      "https://arxiv.org/abs/2205.13273v1",
+      "https://arxiv.org/abs/2106.15797v2"
+    ],
+    "summary": {
+      "requested": 3,
+      "selected": 3,
+      "verified_results": 3,
+      "downloaded_verified": 3,
+      "pending": 0,
+      "failed_files": 0
+    },
+    "reports": {
+      "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\60af8380b96b457da5693fdd1ad987dc\\results.csv",
+      "files_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\60af8380b96b457da5693fdd1ad987dc\\files.csv",
+      "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\60af8380b96b457da5693fdd1ad987dc\\state.json"
+    },
+    "final_url": "https://arxiv.org/abs/2106.15797v2",
+    "viewport_state": null,
+    "batch_decisions": [
+      {
+        "id": "7eeabffc48f34830a5ff5295c7a0d7a3",
+        "digest": "8abd553bd265367443053356675659c81bf79093e6e01ad3f0130e16ebedca64",
+        "targets": [
+          {
+            "id": "0:2211.09562v1",
+            "kind": "research",
+            "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json",
+            "item_id": "2211.09562v1",
+            "url": "https://arxiv.org/pdf/2211.09562v1",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+            "max_bytes": 52428800
+          },
+          {
+            "id": "0:2205.13273v1",
+            "kind": "research",
+            "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json",
+            "item_id": "2205.13273v1",
+            "url": "https://arxiv.org/pdf/2205.13273v1",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+            "max_bytes": 52428800
+          },
+          {
+            "id": "0:2106.15797v2",
+            "kind": "research",
+            "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\9f8c78cb28a447689e8dac892bb34111\\state.json",
+            "item_id": "2106.15797v2",
+            "url": "https://arxiv.org/pdf/2106.15797v2",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+            "max_bytes": 52428800
+          }
+        ],
+        "approved": true,
+        "confirmation_source": "explicit batch UI action",
+        "timestamp": "2026-12-08T18:30:14.507493+00:00",
+        "status": "completed"
+      }
+    ]
+  },
+  "files": [
+    {
+      "url": "https://arxiv.org/pdf/2211.09562v1",
+      "status": "verified",
+      "error": null,
+      "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2211.09562v1.pdf",
+      "bytes": 988736,
+      "sha256": "d50178c84965cf4e74e829b3ed7d28a7f9c327c0a7da19f76521b175ce8ae34c",
+      "pages": 10
+    },
+    {
+      "url": "https://arxiv.org/pdf/2205.13273v1",
+      "status": "verified",
+      "error": null,
+      "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2205.13273v1.pdf",
+      "bytes": 427421,
+      "sha256": "837d2e51f01c38aeb3cb315f9a17925a3a4b434504a5b220ae5bec959d713b6d",
+      "pages": 9
+    },
+    {
+      "url": "https://arxiv.org/pdf/2106.15797v2",
+      "status": "verified",
+      "error": null,
+      "path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\research\\9f8c78cb28a447689e8dac892bb34111\\2106.15797v2.pdf",
+      "bytes": 2768714,
+      "sha256": "1e573373f215f35ad69027c17305297a2408cac6825d8852bc8c3bb82ef37ab1",
+      "pages": 31
+    }
+  ]
+}

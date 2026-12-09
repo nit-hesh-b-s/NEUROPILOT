@@ -1,0 +1,1466 @@
+[
+  {
+    "test_id": "T16",
+    "instruction": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+    "phase": "acceptance_availability_retest",
+    "mode": "Real Chrome Gradio typed instruction; real LLM interpretation and application worker",
+    "ui_status": "SUCCESS",
+    "events": [
+      {
+        "event": "interpreting_instruction"
+      },
+      {
+        "event": "validated_plan_ready"
+      },
+      {
+        "event": "collection_started",
+        "timestamp": "2026-12-08T19:32:47.899939+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "tasks": 1
+      },
+      {
+        "event": "source_workflow_started",
+        "timestamp": "2026-12-08T19:32:47.900936+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "index": 1,
+        "kind": "research",
+        "source": "https://arxiv.org"
+      },
+      {
+        "event": "research_started",
+        "timestamp": "2026-12-08T19:32:47.931473+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "workflow": 1,
+        "detail": {
+          "timestamp": "2026-12-08T19:32:47.929477+00:00",
+          "elapsed_seconds": 0.01187950000166893,
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "federated learning",
+            "requested_count": 3,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-09",
+              "end": "2026-12-09",
+              "anchored_today": "2026-12-09"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": false,
+            "download_pdfs": false,
+            "generate_report": false
+          },
+          "source": "arxiv",
+          "raw_bilstm": {
+            "intent": "FIND_DOCUMENT",
+            "slots": [],
+            "confidence": 0.5065205097198486,
+            "threshold": 0.6505488753318787,
+            "accepted": false,
+            "reason": "Below validation-calibrated threshold",
+            "invalid_bio_transitions": 0,
+            "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+            "normalized_input": "Find 3 papers about federated learning published in the last 12 months, sort by relevance",
+            "original_input": "Find 3 papers about federated learning published in the last 12 months, sort by relevance",
+            "elapsed_seconds": 0.011749500001315027
+          }
+        }
+      },
+      {
+        "event": "search_metadata",
+        "timestamp": "2026-12-08T19:32:47.941479+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "workflow": 1,
+        "detail": {
+          "timestamp": "2026-12-08T19:32:47.941479+00:00",
+          "elapsed_seconds": 0.02304020000156015
+        }
+      },
+      {
+        "event": "metadata_selected",
+        "timestamp": "2026-12-08T19:32:49.251396+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "workflow": 1,
+        "detail": {
+          "timestamp": "2026-12-08T19:32:49.250396+00:00",
+          "elapsed_seconds": 1.3322724000026938,
+          "selected": 3,
+          "retrieved": 30,
+          "query_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22federated%22%29+AND+%28all%3A%22learning%22%29+AND+submittedDate%3A%5B202512090000+TO+202612092359%5D&start=0&max_results=30&sortBy=relevance&sortOrder=descending"
+        }
+      },
+      {
+        "event": "research_result",
+        "timestamp": "2026-12-08T19:32:49.291414+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "workflow": 1,
+        "detail": {
+          "timestamp": "2026-12-08T19:32:49.290414+00:00",
+          "elapsed_seconds": 1.3723306999891065,
+          "status": "SUCCESS"
+        }
+      },
+      {
+        "event": "source_workflow_finished",
+        "timestamp": "2026-12-08T19:32:49.334489+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "index": 1,
+        "status": "SUCCESS"
+      },
+      {
+        "event": "collection_finished",
+        "timestamp": "2026-12-08T19:32:49.400550+00:00",
+        "collection_state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+        "status": "SUCCESS"
+      },
+      {
+        "event": "worker_completed"
+      }
+    ],
+    "result": {
+      "id": "54d2684f207c433fa4939bfdeec51830",
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json",
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\trace.jsonl",
+      "original_instruction": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+      "interpretation": {
+        "provider": "External LLM API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+        "decision": {
+          "task": "research",
+          "topic": "federated learning",
+          "count": 5,
+          "source": "auto",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": false,
+          "report": false,
+          "readme": false,
+          "compare_files": false,
+          "public_only": false,
+          "date_type": "recent",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "",
+          "selection_count": 3,
+          "selection_order": "relevance"
+        },
+        "elapsed_seconds": 10.225255199999083,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "raw_bilstm_original": {
+        "intent": "OUT_OF_SCOPE",
+        "slots": [],
+        "confidence": 0.9995131492614746,
+        "threshold": 0.6505488753318787,
+        "accepted": false,
+        "reason": "Unsupported intent",
+        "invalid_bio_transitions": 0,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+        "original_input": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+        "elapsed_seconds": 0.005373599997255951
+      },
+      "children": [
+        {
+          "id": "0",
+          "kind": "research",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\67fc455a73004bb6a2347bdb38afa9a5\\state.json"
+        }
+      ],
+      "running": false,
+      "normalization_notes": [],
+      "task_summaries": [
+        {
+          "kind": "research",
+          "source_url": "https://arxiv.org",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "federated learning",
+            "requested_count": 3,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-09",
+              "end": "2026-12-09",
+              "anchored_today": "2026-12-09"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": false,
+            "download_pdfs": false,
+            "generate_report": false
+          },
+          "candidate_count": 5
+        }
+      ],
+      "results": [
+        {
+          "arxiv_id": "2611.20445v1",
+          "title": "Explainable Federated Learning via Global-Local Attribution Alignment",
+          "authors": [
+            "Dawood Wasif",
+            "Terrence J. Moore",
+            "Chang-Tien Lu",
+            "Jin-Hee Cho"
+          ],
+          "abstract": "Federated learning enables on-device training without centralizing data, yet existing systems still struggle to provide explanations that are both locally faithful and globally consistent under strict privacy and bandwidth constraints. Prior approaches either keep explanations siloed across clients, transmit heavy or sensitive artifacts, or replace expressive task models with interpretable surrogates that sacrifice accuracy. We propose xFedAlign, a model-agnostic framework that decouples task optimization in parameter space from explanation coordination in a compact group space. Each client distills a lightweight surrogate to produce private, per-class top-k attribution artifacts, which are robustly aggregated by the server into a Global Explanation Prior that softly aligns client explanations without constraining task learning. Across image, text, and tabular benchmarks with IID and non-IID partitions, xFedAlign matches FedAvg accuracy while consistently reducing explanation drift and improving deletion and insertion AUC relative to Local-XAI, FedAttr-Agg, and Fed-XAI, with only a few kilobytes of additional communication per round. Privacy and robustness evaluations further demonstrate reduced membership inference advantage and increased resistance to attribution poisoning, enabling consistent and trustworthy explanations in federated learning.",
+          "published_date": "2026-11-16",
+          "updated_date": "2026-11-16",
+          "abstract_url": "https://arxiv.org/abs/2611.20445v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.20445v1",
+          "source": "arxiv",
+          "relevance_score": 4,
+          "matched_term_groups": [
+            [
+              "federated"
+            ],
+            [
+              "learning"
+            ]
+          ],
+          "approval_status": "not_requested",
+          "download_status": "not_requested",
+          "abstract_verification": {
+            "status": "not_requested"
+          },
+          "kind": "research"
+        },
+        {
+          "arxiv_id": "2611.06064v1",
+          "title": "Learning From Static Context in Federated Time Series Forecasting",
+          "authors": [
+            "Viktor Walter",
+            "Andreas Wagner",
+            "Fabian Stricker"
+          ],
+          "abstract": "Time series forecasting is shifting from locally trained, per-series models to global models trained across many heterogeneous series, which requires learning what sets the series apart. When the raw data cannot be centralized, such a global model is trained with federated learning (FL), one client per data owner. State-of-the-art forecasters such as the Temporal Fusion Transformer (TFT) tell series apart through a static input that describes each series and does not change over time. In the special case of a federated setting where each client holds a single series, this static input is constant within each client and varies only across clients. We ask whether a federated TFT can learn from it. Per-batch FedAdam, which aggregates gradients after every batch, uses the static input almost as well as central training, whereas communication-efficient schemes with local epochs (FedAvg, FedAdam+Prox) extract far less from it and gain nothing significant on either application dataset. At the same local computation, an Adam-compatible SCAFFOLD keeps the static pathway responsive on wind power and gains significantly there. On building energy its error still drops, but the static pathway falls silent, so drift and communication frequency cannot be fully separated as the cause. Only per-batch FedAdam matches or beats the per-client local models across all datasets. We confirm the effect on building-energy meter data, a wind-power dataset, and a controlled synthetic dataset. The loss is not specific to the TFT: on the synthetic and the wind data two further architectures with different static-conditioning mechanisms show it as well.",
+          "published_date": "2026-11-04",
+          "updated_date": "2026-11-04",
+          "abstract_url": "https://arxiv.org/abs/2611.06064v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.06064v1",
+          "source": "arxiv",
+          "relevance_score": 4,
+          "matched_term_groups": [
+            [
+              "federated"
+            ],
+            [
+              "learning"
+            ]
+          ],
+          "approval_status": "not_requested",
+          "download_status": "not_requested",
+          "abstract_verification": {
+            "status": "not_requested"
+          },
+          "kind": "research"
+        },
+        {
+          "arxiv_id": "2611.05035v1",
+          "title": "Federated Transfer Learning for Medical Image Classification under Mixed Skew",
+          "authors": [
+            "Alexandre G. Leclercq",
+            "S\u00e9bastien Bougleux",
+            "Aur\u00e9lien Corroyer-Dulmont",
+            "Romain H\u00e9rault"
+          ],
+          "abstract": "Deep learning in medical imaging is constrained by data scarcity and by privacy regulations that make centralizing patient data across institutions impractical. Federated Learning (FL) addresses these constraints by keeping data local, but its distributed nature exposes training to strong statistical heterogeneity. Multicentric medical data is particularly affected, exhibiting a mixed skew that combines feature, label, concept, and quantity shifts across centers. Personalized FL mitigates heterogeneity by tailoring a model to each client, yet most methods assume training from scratch, which is unrealistic given the high dimensionality of medical features relative to the limited data available. We propose the Personalized Aligner Federated Pretrained (PAFP) framework, a personalized FL approach built on a pre-trained backbone. PAFP inserts client-specific Feature Alignment modules before the fine-tuned blocks to realign hidden feature distributions toward a server-aggregated target. On the FedISIC benchmark, PAFP attains the highest unweighted balanced accuracy while reducing inter-client performance variance roughly six-fold relative to the strongest baseline, yielding accuracy and cross-client equity jointly. Our code is publicly available at https://github.com/Alexandre-Leclercq/PAFP.",
+          "published_date": "2026-11-03",
+          "updated_date": "2026-11-03",
+          "abstract_url": "https://arxiv.org/abs/2611.05035v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.05035v1",
+          "source": "arxiv",
+          "relevance_score": 4,
+          "matched_term_groups": [
+            [
+              "federated"
+            ],
+            [
+              "learning"
+            ]
+          ],
+          "approval_status": "not_requested",
+          "download_status": "not_requested",
+          "abstract_verification": {
+            "status": "not_requested"
+          },
+          "kind": "research"
+        }
+      ],
+      "files": [],
+      "comparisons": [],
+      "warnings": [
+        "Date filter uses initial submission dates within {'start': '2025-12-09', 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate."
+      ],
+      "screenshots": [],
+      "status": "SUCCESS",
+      "navigation_history": [],
+      "summary": {
+        "requested": 3,
+        "selected": 3,
+        "verified_results": 0,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "reports": {
+        "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\results.csv",
+        "files_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\files.csv",
+        "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\54d2684f207c433fa4939bfdeec51830\\state.json"
+      }
+    },
+    "ui_text": "NeuroPilot\n\nEnter one instruction. Searches and page inspections run automatically; approve exact file targets once as a batch.\n\nInstruction\nRun instruction\nStop\nStatus\nVoice instruction\n\u25bc\nTask summary\n\nFind five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.\n\nGoal: federated learning (inspect up to 5; select 3); initial submissions 2025-12-09 to 2026-12-09\nSelected sources: arxiv.org\nStatus: SUCCESS\nRequested: 3 \u00b7 Results: 3 \u00b7 Verified pages: 0 \u00b7 Verified downloads: 0\n\nCurrent activity: worker completed\nRecorded completed events: 3 \u00b7 Recorded failure events: 0\nProgress reflects actual worker events; no estimated percentage.\n\nSearch results\n\nActual source results\n\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\n1\n\t\nFederated Transfer Learning for Medical Image Classification under Mixed Skew\n\t\narxiv\n\t\n2026-11-03; Authors: Alexandre G. Leclercq; S\u00e9bastien Bougleux; Aur\u00e9lien Corroyer-Dulmont; Romain H\u00e9rault\n\t\n4\n\t\nhttps://arxiv.org/abs/2611.20445v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.20445v1 Federated learning enables on-device training without centralizing data, yet existing systems still struggle to provide explanations that are both locally faithful and globally consistent under strict privacy and bandwidth constraints. Prior approaches either keep explanations siloed across clients, transmit heavy or sensitive artifacts, or replace expressive task models with interpretable surrogates that sacrifice accuracy. We propose xFedAlign, a model-agnostic framework that decouples task optimization in parameter space from explanation coordination in a compact group space. Each client distills a lightweight surrogate to produce private, per-class top-k attribution artifacts, which are\nActual source results\n#\n\t\nTitle\n\t\nSource\n\t\nDate / metadata\n\t\nRelevance\n\t\nSource link\n\t\nREADME / documentation\n\t\nDescription / abstract\n\n\n1\n\t\nExplainable Federated Learning via Global-Local Attribution Alignment\n\t\narxiv\n\t\n2026-11-16; Authors: Dawood Wasif; Terrence J. Moore; Chang-Tien Lu; Jin-Hee Cho\n\t\n4\n\t\nhttps://arxiv.org/abs/2611.20445v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.20445v1 Federated learning enables on-device training without centralizing data, yet existing systems still struggle to provide explanations that are both locally faithful and globally consistent under strict privacy and bandwidth constraints. Prior approaches either keep explanations siloed across clients, transmit heavy or sensitive artifacts, or replace expressive task models with interpretable surrogates that sacrifice accuracy. We propose xFedAlign, a model-agnostic framework that decouples task optimization in parameter space from explanation coordination in a compact group space. Each client distills a lightweight surrogate to produce private, per-class top-k attribution artifacts, which are\n\n\n2\n\t\nLearning From Static Context in Federated Time Series Forecasting\n\t\narxiv\n\t\n2026-11-04; Authors: Viktor Walter; Andreas Wagner; Fabian Stricker\n\t\n4\n\t\nhttps://arxiv.org/abs/2611.06064v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.06064v1 Time series forecasting is shifting from locally trained, per-series models to global models trained across many heterogeneous series, which requires learning what sets the series apart. When the raw data cannot be centralized, such a global model is trained with federated learning (FL), one client per data owner. State-of-the-art forecasters such as the Temporal Fusion Transformer (TFT) tell series apart through a static input that describes each series and does not change over time. In the special case of a federated setting where each client holds a single series, this static input is constant within each client and varies only across clients. We ask whether a federated TFT can learn from\n\n\n3\n\t\nFederated Transfer Learning for Medical Image Classification under Mixed Skew\n\t\narxiv\n\t\n2026-11-03; Authors: Alexandre G. Leclercq; S\u00e9bastien Bougleux; Aur\u00e9lien Corroyer-Dulmont; Romain H\u00e9rault\n\t\n4\n\t\nhttps://arxiv.org/abs/2611.05035v1\n\t\n\t\nPDF: https://arxiv.org/pdf/2611.05035v1 Deep learning in medical imaging is constrained by data scarcity and by privacy regulations that make centralizing patient data across institutions impractical. Federated Learning (FL) addresses these constraints by keeping data local, but its distributed nature exposes training to strong statistical heterogeneity. Multicentric medical data is particularly affected, exhibiting a mixed skew that combines feature, label, concept, and quantity shifts across centers. Personalized FL mitigates heterogeneity by tailoring a model to each client, yet most methods assume training from scratch, which is unrealistic given the high dimensionality of medical features relative to the limited data availabl\nFinal results \u2014 SUCCESS\n\nThe recorded requested operations completed successfully.\n\nDate filter uses initial submission dates within {'start': '2025-12-09', 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate.\nDownload manager\n\nSelect files below. Approval covers only the exact displayed URLs, destinations and size limits. No downloaded content is executed.\n\nExact download targets\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nExact download targets\nResult #\n\t\nSelected result\n\t\nFilename\n\t\nFormat\n\t\nExact source URL\n\t\nExact destination\n\t\nApproval\n\t\nDownload status\n\t\nIssue\n\n\nSelected files for this batch\nApprove selected batch\nReject selected batch\nDownloaded source files \u2014 datasets and documents\nReports only \u2014 CSV, JSON and execution trace\nresults\n.csv\n863.0\u00a0B\u00a0\u21e3\n\u00d7\nfiles\n.csv\n133.0\u00a0B\u00a0\u21e3\n\u00d7\nstate\n.json\n11.2\u00a0KB\u00a0\u21e3\n\u00d7\ntrace\n.jsonl\n3.8\u00a0KB\u00a0\u21e3\n\u00d7\nTechnical plan and execution details\n\u25bc\nValidated plan and raw model provenance\n{\n\"kind\"\n:\n\"research\"\n,\n\"plan\"\n:\n{\n\"id\"\n:\n\"05c8f32442104338be644e9341d76d55\"\n,\n\"workflow_type\"\n:\n\"research_collection\"\n,\n\"command\"\n:\n\"Find 3 papers about federated learning published in the last 12 months, sort by relevance\"\n,\n\"goal\"\n:\n{\n\"workflow_type\"\n:\n\"research_collection\"\n,\n\"topic\"\n:\n\"federated learning\"\n,\n\"requested_count\"\n:\n3\n,\n\"source\"\n:\n\"arxiv\"\n,\n\"date_constraint\"\n:\n{\nObject(4)\n}\n,\n\"date_range\"\n:\n{\nObject(3)\n}\n,\n\"sort_order\"\n:\n\"relevance\"\n,\n\"open_abstracts\"\n:\nfalse\n,\n\"download_pdfs\"\n:\nfalse\n,\n\"generate_report\"\n:\nfalse\n}\n,\n\"planner\"\n:\n\"deterministic bounded research workflow\"\n,\n\"stages\"\n:\n[\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n,\n{\nObject(2)\n}\n]\n}\n,\n\"interpretation\"\n:\n{\n\"provider\"\n:\n\"External LLM API\"\n,\n\"model\"\n:\n\"gemini-3.5-flash-lite\"\n,\n\"model_version\"\n:\n\"gemini-3.5-flash-lite\"\n,\n\"original_instruction\"\n:\n\"Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.\"\n,\n\"decision\"\n:\n{\n\"task\"\n:\n\"research\"\n,\n\"topic\"\n:\n\"federated learning\"\n,\n\"count\"\n:\n5\n,\n\"source\"\n:\n\"auto\"\n,\n\"formats\"\n:\n[\nArray(0)\n]\n,\n\"download\"\n:\nfalse\n,\n\"file_count\"\n:\n0\n,\n\"open_abstracts\"\n:\nfalse\n,\n\"report\"\n:\nfalse\n,\n\"readme\"\n:\nfalse\n,\n\"compare_files\"\n:\nfalse\n,\n\"public_only\"\n:\nfalse\n,\n\"date_type\"\n:\n\"recent\"\n,\n\"date_value\"\n:\n\"\"\n,\n\"recent_months\"\n:\n12\n,\n\"unsupported_constraints\"\n:\n[\nArray(0)\n]\n,\n\"message\"\n:\n\"\"\n,\n\"selection_count\"\n:\n3\n,\n\"selection_order\"\n:\n\"relevance\"\n}\n,\n\"elapsed_seconds\"\n:\n10.225255199999083\n,\n\"fine_tuned_by_neuropilot\"\n:\nfalse\n,\n\"download_approval_granted\"\n:\nfalse\n}\n,\n\"canonical_instruction\"\n:\n\"Find 3 papers about federated learning published in the last 12 months, sort by relevance\"\n,\n\"source_url\"\n:\n\"https://arxiv.org\"\n,\n\"candidate_count\"\n:\n5\n,\n\"condition\"\n:\nnull\n,\n\"validated_constraints\"\n:\n[\n]\n,\n\"raw_bilstm_original\"\n:\n{\n\"intent\"\n:\n\"OUT_OF_SCOPE\"\n,\n\"slots\"\n:\n[\n]\n,\n\"confidence\"\n:\n0.9995131492614746\n,\n\"threshold\"\n:\n0.6505488753318787\n,\n\"accepted\"\n:\nfalse\n,\n\"reason\"\n:\n\"Unsupported intent\"\n,\n\"invalid_bio_transitions\"\n:\n0\n,\n\"checkpoint_sha256\"\n:\n\"68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665\"\n,\n\"normalized_input\"\n:\n\"Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.\"\n,\n\"original_input\"\n:\n\"Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.\"\n,\n\"elapsed_seconds\"\n:\n0.005373599997255951\n}\n,\n\"original_instruction\"\n:\n\"Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.\"\n,\n\"id\"\n:\n\"451cfbf209ec45939adb7619aac5b6ba\"\n,\n\"browser_context\"\n:\n{\n}\n}\nRecorded worker events\nResume a saved collection\n\u25bc\nInstruction rules and model metrics\n\u25bc",
+    "status": "PASS",
+    "actual_interpretation": {
+      "provider": "External LLM API",
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "original_instruction": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+      "decision": {
+        "task": "research",
+        "topic": "federated learning",
+        "count": 5,
+        "source": "auto",
+        "formats": [],
+        "download": false,
+        "file_count": 0,
+        "open_abstracts": false,
+        "report": false,
+        "readme": false,
+        "compare_files": false,
+        "public_only": false,
+        "date_type": "recent",
+        "date_value": "",
+        "recent_months": 12,
+        "unsupported_constraints": [],
+        "message": "",
+        "selection_count": 3,
+        "selection_order": "relevance"
+      },
+      "elapsed_seconds": 10.225255199999083,
+      "fine_tuned_by_neuropilot": false,
+      "download_approval_granted": false
+    },
+    "raw_bilstm_original": {
+      "intent": "OUT_OF_SCOPE",
+      "slots": [],
+      "confidence": 0.9995131492614746,
+      "threshold": 0.6505488753318787,
+      "accepted": false,
+      "reason": "Unsupported intent",
+      "invalid_bio_transitions": 0,
+      "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+      "normalized_input": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+      "original_input": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+      "elapsed_seconds": 0.005373599997255951
+    },
+    "child_states": [
+      {
+        "id": "67fc455a73004bb6a2347bdb38afa9a5",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\67fc455a73004bb6a2347bdb38afa9a5\\state.json",
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\67fc455a73004bb6a2347bdb38afa9a5\\events\\20261208T193247_7834e59a\\trace.jsonl",
+        "original_instruction": "Find 3 papers about federated learning published in the last 12 months, sort by relevance",
+        "goal": {
+          "workflow_type": "research_collection",
+          "topic": "federated learning",
+          "requested_count": 3,
+          "source": "arxiv",
+          "date_constraint": {
+            "type": "relative",
+            "value": "last 12 months",
+            "months": 12,
+            "default_used": false
+          },
+          "date_range": {
+            "start": "2025-12-09",
+            "end": "2026-12-09",
+            "anchored_today": "2026-12-09"
+          },
+          "sort_order": "relevance",
+          "open_abstracts": false,
+          "download_pdfs": false,
+          "generate_report": false
+        },
+        "plan": {
+          "id": "67fc455a73004bb6a2347bdb38afa9a5",
+          "workflow_type": "research_collection",
+          "command": "Find 3 papers about federated learning published in the last 12 months, sort by relevance",
+          "goal": {
+            "workflow_type": "research_collection",
+            "topic": "federated learning",
+            "requested_count": 3,
+            "source": "arxiv",
+            "date_constraint": {
+              "type": "relative",
+              "value": "last 12 months",
+              "months": 12,
+              "default_used": false
+            },
+            "date_range": {
+              "start": "2025-12-09",
+              "end": "2026-12-09",
+              "anchored_today": "2026-12-09"
+            },
+            "sort_order": "relevance",
+            "open_abstracts": false,
+            "download_pdfs": false,
+            "generate_report": false
+          },
+          "planner": "deterministic bounded research workflow",
+          "stages": [
+            {
+              "name": "search_metadata",
+              "state": "completed"
+            },
+            {
+              "name": "filter_rank_select",
+              "state": "completed"
+            },
+            {
+              "name": "open_verify_abstracts",
+              "state": "completed"
+            },
+            {
+              "name": "show_exact_pdf_targets",
+              "state": "completed"
+            },
+            {
+              "name": "await_per_paper_approval",
+              "state": "completed"
+            },
+            {
+              "name": "download_verify_approved",
+              "state": "completed"
+            },
+            {
+              "name": "export_collection_report",
+              "state": "completed"
+            }
+          ]
+        },
+        "papers": [
+          {
+            "arxiv_id": "2611.20445v1",
+            "title": "Explainable Federated Learning via Global-Local Attribution Alignment",
+            "authors": [
+              "Dawood Wasif",
+              "Terrence J. Moore",
+              "Chang-Tien Lu",
+              "Jin-Hee Cho"
+            ],
+            "abstract": "Federated learning enables on-device training without centralizing data, yet existing systems still struggle to provide explanations that are both locally faithful and globally consistent under strict privacy and bandwidth constraints. Prior approaches either keep explanations siloed across clients, transmit heavy or sensitive artifacts, or replace expressive task models with interpretable surrogates that sacrifice accuracy. We propose xFedAlign, a model-agnostic framework that decouples task optimization in parameter space from explanation coordination in a compact group space. Each client distills a lightweight surrogate to produce private, per-class top-k attribution artifacts, which are robustly aggregated by the server into a Global Explanation Prior that softly aligns client explanations without constraining task learning. Across image, text, and tabular benchmarks with IID and non-IID partitions, xFedAlign matches FedAvg accuracy while consistently reducing explanation drift and improving deletion and insertion AUC relative to Local-XAI, FedAttr-Agg, and Fed-XAI, with only a few kilobytes of additional communication per round. Privacy and robustness evaluations further demonstrate reduced membership inference advantage and increased resistance to attribution poisoning, enabling consistent and trustworthy explanations in federated learning.",
+            "published_date": "2026-11-16",
+            "updated_date": "2026-11-16",
+            "abstract_url": "https://arxiv.org/abs/2611.20445v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.20445v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ],
+            "approval_status": "not_requested",
+            "download_status": "not_requested",
+            "abstract_verification": {
+              "status": "not_requested"
+            }
+          },
+          {
+            "arxiv_id": "2611.06064v1",
+            "title": "Learning From Static Context in Federated Time Series Forecasting",
+            "authors": [
+              "Viktor Walter",
+              "Andreas Wagner",
+              "Fabian Stricker"
+            ],
+            "abstract": "Time series forecasting is shifting from locally trained, per-series models to global models trained across many heterogeneous series, which requires learning what sets the series apart. When the raw data cannot be centralized, such a global model is trained with federated learning (FL), one client per data owner. State-of-the-art forecasters such as the Temporal Fusion Transformer (TFT) tell series apart through a static input that describes each series and does not change over time. In the special case of a federated setting where each client holds a single series, this static input is constant within each client and varies only across clients. We ask whether a federated TFT can learn from it. Per-batch FedAdam, which aggregates gradients after every batch, uses the static input almost as well as central training, whereas communication-efficient schemes with local epochs (FedAvg, FedAdam+Prox) extract far less from it and gain nothing significant on either application dataset. At the same local computation, an Adam-compatible SCAFFOLD keeps the static pathway responsive on wind power and gains significantly there. On building energy its error still drops, but the static pathway falls silent, so drift and communication frequency cannot be fully separated as the cause. Only per-batch FedAdam matches or beats the per-client local models across all datasets. We confirm the effect on building-energy meter data, a wind-power dataset, and a controlled synthetic dataset. The loss is not specific to the TFT: on the synthetic and the wind data two further architectures with different static-conditioning mechanisms show it as well.",
+            "published_date": "2026-11-04",
+            "updated_date": "2026-11-04",
+            "abstract_url": "https://arxiv.org/abs/2611.06064v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.06064v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ],
+            "approval_status": "not_requested",
+            "download_status": "not_requested",
+            "abstract_verification": {
+              "status": "not_requested"
+            }
+          },
+          {
+            "arxiv_id": "2611.05035v1",
+            "title": "Federated Transfer Learning for Medical Image Classification under Mixed Skew",
+            "authors": [
+              "Alexandre G. Leclercq",
+              "S\u00e9bastien Bougleux",
+              "Aur\u00e9lien Corroyer-Dulmont",
+              "Romain H\u00e9rault"
+            ],
+            "abstract": "Deep learning in medical imaging is constrained by data scarcity and by privacy regulations that make centralizing patient data across institutions impractical. Federated Learning (FL) addresses these constraints by keeping data local, but its distributed nature exposes training to strong statistical heterogeneity. Multicentric medical data is particularly affected, exhibiting a mixed skew that combines feature, label, concept, and quantity shifts across centers. Personalized FL mitigates heterogeneity by tailoring a model to each client, yet most methods assume training from scratch, which is unrealistic given the high dimensionality of medical features relative to the limited data available. We propose the Personalized Aligner Federated Pretrained (PAFP) framework, a personalized FL approach built on a pre-trained backbone. PAFP inserts client-specific Feature Alignment modules before the fine-tuned blocks to realign hidden feature distributions toward a server-aggregated target. On the FedISIC benchmark, PAFP attains the highest unweighted balanced accuracy while reducing inter-client performance variance roughly six-fold relative to the strongest baseline, yielding accuracy and cross-client equity jointly. Our code is publicly available at https://github.com/Alexandre-Leclercq/PAFP.",
+            "published_date": "2026-11-03",
+            "updated_date": "2026-11-03",
+            "abstract_url": "https://arxiv.org/abs/2611.05035v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.05035v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ],
+            "approval_status": "not_requested",
+            "download_status": "not_requested",
+            "abstract_verification": {
+              "status": "not_requested"
+            }
+          }
+        ],
+        "status": "SUCCESS",
+        "source": "arxiv",
+        "browser_channel": "chrome",
+        "headless": true,
+        "_started": 122630.3121986,
+        "candidate_count": 5,
+        "condition": null,
+        "ordering_explanation": "Date filter uses initial submission dates within {'start': '2025-12-09', 'end': '2026-12-09', 'anchored_today': '2026-12-09'}. Selection order: relevance. Relevance is the recorded topic-term match score, not a scientific-quality estimate.",
+        "updated_at": "2026-12-08T19:32:49.291414+00:00",
+        "reports": {
+          "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\67fc455a73004bb6a2347bdb38afa9a5\\collection.csv",
+          "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\67fc455a73004bb6a2347bdb38afa9a5\\collection.json",
+          "md": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\research_collections\\67fc455a73004bb6a2347bdb38afa9a5\\collection.md"
+        },
+        "candidate_papers": [
+          {
+            "arxiv_id": "2611.20445v1",
+            "title": "Explainable Federated Learning via Global-Local Attribution Alignment",
+            "authors": [
+              "Dawood Wasif",
+              "Terrence J. Moore",
+              "Chang-Tien Lu",
+              "Jin-Hee Cho"
+            ],
+            "abstract": "Federated learning enables on-device training without centralizing data, yet existing systems still struggle to provide explanations that are both locally faithful and globally consistent under strict privacy and bandwidth constraints. Prior approaches either keep explanations siloed across clients, transmit heavy or sensitive artifacts, or replace expressive task models with interpretable surrogates that sacrifice accuracy. We propose xFedAlign, a model-agnostic framework that decouples task optimization in parameter space from explanation coordination in a compact group space. Each client distills a lightweight surrogate to produce private, per-class top-k attribution artifacts, which are robustly aggregated by the server into a Global Explanation Prior that softly aligns client explanations without constraining task learning. Across image, text, and tabular benchmarks with IID and non-IID partitions, xFedAlign matches FedAvg accuracy while consistently reducing explanation drift and improving deletion and insertion AUC relative to Local-XAI, FedAttr-Agg, and Fed-XAI, with only a few kilobytes of additional communication per round. Privacy and robustness evaluations further demonstrate reduced membership inference advantage and increased resistance to attribution poisoning, enabling consistent and trustworthy explanations in federated learning.",
+            "published_date": "2026-11-16",
+            "updated_date": "2026-11-16",
+            "abstract_url": "https://arxiv.org/abs/2611.20445v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.20445v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2611.06064v1",
+            "title": "Learning From Static Context in Federated Time Series Forecasting",
+            "authors": [
+              "Viktor Walter",
+              "Andreas Wagner",
+              "Fabian Stricker"
+            ],
+            "abstract": "Time series forecasting is shifting from locally trained, per-series models to global models trained across many heterogeneous series, which requires learning what sets the series apart. When the raw data cannot be centralized, such a global model is trained with federated learning (FL), one client per data owner. State-of-the-art forecasters such as the Temporal Fusion Transformer (TFT) tell series apart through a static input that describes each series and does not change over time. In the special case of a federated setting where each client holds a single series, this static input is constant within each client and varies only across clients. We ask whether a federated TFT can learn from it. Per-batch FedAdam, which aggregates gradients after every batch, uses the static input almost as well as central training, whereas communication-efficient schemes with local epochs (FedAvg, FedAdam+Prox) extract far less from it and gain nothing significant on either application dataset. At the same local computation, an Adam-compatible SCAFFOLD keeps the static pathway responsive on wind power and gains significantly there. On building energy its error still drops, but the static pathway falls silent, so drift and communication frequency cannot be fully separated as the cause. Only per-batch FedAdam matches or beats the per-client local models across all datasets. We confirm the effect on building-energy meter data, a wind-power dataset, and a controlled synthetic dataset. The loss is not specific to the TFT: on the synthetic and the wind data two further architectures with different static-conditioning mechanisms show it as well.",
+            "published_date": "2026-11-04",
+            "updated_date": "2026-11-04",
+            "abstract_url": "https://arxiv.org/abs/2611.06064v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.06064v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2611.05035v1",
+            "title": "Federated Transfer Learning for Medical Image Classification under Mixed Skew",
+            "authors": [
+              "Alexandre G. Leclercq",
+              "S\u00e9bastien Bougleux",
+              "Aur\u00e9lien Corroyer-Dulmont",
+              "Romain H\u00e9rault"
+            ],
+            "abstract": "Deep learning in medical imaging is constrained by data scarcity and by privacy regulations that make centralizing patient data across institutions impractical. Federated Learning (FL) addresses these constraints by keeping data local, but its distributed nature exposes training to strong statistical heterogeneity. Multicentric medical data is particularly affected, exhibiting a mixed skew that combines feature, label, concept, and quantity shifts across centers. Personalized FL mitigates heterogeneity by tailoring a model to each client, yet most methods assume training from scratch, which is unrealistic given the high dimensionality of medical features relative to the limited data available. We propose the Personalized Aligner Federated Pretrained (PAFP) framework, a personalized FL approach built on a pre-trained backbone. PAFP inserts client-specific Feature Alignment modules before the fine-tuned blocks to realign hidden feature distributions toward a server-aggregated target. On the FedISIC benchmark, PAFP attains the highest unweighted balanced accuracy while reducing inter-client performance variance roughly six-fold relative to the strongest baseline, yielding accuracy and cross-client equity jointly. Our code is publicly available at https://github.com/Alexandre-Leclercq/PAFP.",
+            "published_date": "2026-11-03",
+            "updated_date": "2026-11-03",
+            "abstract_url": "https://arxiv.org/abs/2611.05035v1",
+            "pdf_url": "https://arxiv.org/pdf/2611.05035v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2610.29252v1",
+            "title": "Extending FAIR Principles with Observability for Trustworthy Federated Learning",
+            "authors": [
+              "Hangli Ge",
+              "Noboru Koshizuka"
+            ],
+            "abstract": "Federated learning (FL) keeps data at its source, but locality alone does not make a federation trustworthy. Without sufficient observability, an aggregator cannot determine whether the client service was healthy, the local data pipeline was trustworthy, or contractual constraints were properly monitored during training. We take the position that trustworthy FL needs an evidence plane in addition to its model-update process. Each participant continuously summarizes local infrastructure, data into minimal, signed trust evidence associated with each FL round, while raw data, logs remain local. A local TinyLLM may assist in interpreting observability signals, deriving contextual evidence, and providing natural-language explanations to operators. We instantiate this vision through FAIR-O, an observability extension of FAIR principle. Rather than benchmarking FL accuracy, a three-level trust model has been proposed and a two-participant Python prototype demonstrates evidence generation and trust assessment. We further discuss future integration of FAIR-O Trust Evidence into participant selection, evidence weighting, and federated aggregation.",
+            "published_date": "2026-10-21",
+            "updated_date": "2026-10-21",
+            "abstract_url": "https://arxiv.org/abs/2610.29252v1",
+            "pdf_url": "https://arxiv.org/pdf/2610.29252v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ]
+          },
+          {
+            "arxiv_id": "2609.31463v1",
+            "title": "Uncertainty-Aware Federated Learning for Infant Movement Analysis",
+            "authors": [
+              "Edmond S. L. Ho"
+            ],
+            "abstract": "Infant movement analysis provides valuable biomarkers for the early identification of neurodevelopmental disorders. Recent advances in deep learning have enabled automated analysis of infant movements from video-derived skeletal representations, achieving performance comparable to expert assessment for tasks such as General Movement Assessment (GMA). However, most existing approaches rely on centralized training, requiring data from multiple institutions to be collected and stored at a single site. Such assumptions are often impractical in clinical settings due to privacy, governance, and data-sharing constraints. To address these challenges, we present, to the best of our knowledge, the first federated learning framework for automated infant movement analysis and General Movement Assessment using skeletal motion data. As a clinically relevant use case, the proposed framework is evaluated on fidgety movement classification. To quantify model confidence, Monte Carlo (MC) Dropout is employed to estimate predictive uncertainty during inference. Building upon this, we propose an Uncertainty-Aware Federated Averaging (UA-FedAvg) strategy that incorporates predictive entropy derived from MC-Dropout into the federated aggregation process, enabling client contributions to be adjusted according to their predictive uncertainty. Experiments were conducted using a cross-subject evaluation protocol under a three-client federated learning setting. Results demonstrate that federated learning substantially improves classification performance compared with independently trained local models while achieving performance approaching that of centralized training. Furthermore, UA-FedAvg and its variant incorporating validation loss generally outperform conventional FedAvg across the evaluated data-split configurations.",
+            "published_date": "2026-09-25",
+            "updated_date": "2026-09-25",
+            "abstract_url": "https://arxiv.org/abs/2609.31463v1",
+            "pdf_url": "https://arxiv.org/pdf/2609.31463v1",
+            "source": "arxiv",
+            "relevance_score": 4,
+            "matched_term_groups": [
+              [
+                "federated"
+              ],
+              [
+                "learning"
+              ]
+            ]
+          }
+        ],
+        "effective_requested_count": 3,
+        "source_result": {
+          "source": "arxiv",
+          "query_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22federated%22%29+AND+%28all%3A%22learning%22%29+AND+submittedDate%3A%5B202512090000+TO+202612092359%5D&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+          "cached": false,
+          "retrieved_count": 30,
+          "candidates": [
+            {
+              "arxiv_id": "2611.20445v1",
+              "title": "Explainable Federated Learning via Global-Local Attribution Alignment",
+              "authors": [
+                "Dawood Wasif",
+                "Terrence J. Moore",
+                "Chang-Tien Lu",
+                "Jin-Hee Cho"
+              ],
+              "abstract": "Federated learning enables on-device training without centralizing data, yet existing systems still struggle to provide explanations that are both locally faithful and globally consistent under strict privacy and bandwidth constraints. Prior approaches either keep explanations siloed across clients, transmit heavy or sensitive artifacts, or replace expressive task models with interpretable surrogates that sacrifice accuracy. We propose xFedAlign, a model-agnostic framework that decouples task optimization in parameter space from explanation coordination in a compact group space. Each client distills a lightweight surrogate to produce private, per-class top-k attribution artifacts, which are robustly aggregated by the server into a Global Explanation Prior that softly aligns client explanations without constraining task learning. Across image, text, and tabular benchmarks with IID and non-IID partitions, xFedAlign matches FedAvg accuracy while consistently reducing explanation drift and improving deletion and insertion AUC relative to Local-XAI, FedAttr-Agg, and Fed-XAI, with only a few kilobytes of additional communication per round. Privacy and robustness evaluations further demonstrate reduced membership inference advantage and increased resistance to attribution poisoning, enabling consistent and trustworthy explanations in federated learning.",
+              "published_date": "2026-11-16",
+              "updated_date": "2026-11-16",
+              "abstract_url": "https://arxiv.org/abs/2611.20445v1",
+              "pdf_url": "https://arxiv.org/pdf/2611.20445v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2611.06064v1",
+              "title": "Learning From Static Context in Federated Time Series Forecasting",
+              "authors": [
+                "Viktor Walter",
+                "Andreas Wagner",
+                "Fabian Stricker"
+              ],
+              "abstract": "Time series forecasting is shifting from locally trained, per-series models to global models trained across many heterogeneous series, which requires learning what sets the series apart. When the raw data cannot be centralized, such a global model is trained with federated learning (FL), one client per data owner. State-of-the-art forecasters such as the Temporal Fusion Transformer (TFT) tell series apart through a static input that describes each series and does not change over time. In the special case of a federated setting where each client holds a single series, this static input is constant within each client and varies only across clients. We ask whether a federated TFT can learn from it. Per-batch FedAdam, which aggregates gradients after every batch, uses the static input almost as well as central training, whereas communication-efficient schemes with local epochs (FedAvg, FedAdam+Prox) extract far less from it and gain nothing significant on either application dataset. At the same local computation, an Adam-compatible SCAFFOLD keeps the static pathway responsive on wind power and gains significantly there. On building energy its error still drops, but the static pathway falls silent, so drift and communication frequency cannot be fully separated as the cause. Only per-batch FedAdam matches or beats the per-client local models across all datasets. We confirm the effect on building-energy meter data, a wind-power dataset, and a controlled synthetic dataset. The loss is not specific to the TFT: on the synthetic and the wind data two further architectures with different static-conditioning mechanisms show it as well.",
+              "published_date": "2026-11-04",
+              "updated_date": "2026-11-04",
+              "abstract_url": "https://arxiv.org/abs/2611.06064v1",
+              "pdf_url": "https://arxiv.org/pdf/2611.06064v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2611.05035v1",
+              "title": "Federated Transfer Learning for Medical Image Classification under Mixed Skew",
+              "authors": [
+                "Alexandre G. Leclercq",
+                "S\u00e9bastien Bougleux",
+                "Aur\u00e9lien Corroyer-Dulmont",
+                "Romain H\u00e9rault"
+              ],
+              "abstract": "Deep learning in medical imaging is constrained by data scarcity and by privacy regulations that make centralizing patient data across institutions impractical. Federated Learning (FL) addresses these constraints by keeping data local, but its distributed nature exposes training to strong statistical heterogeneity. Multicentric medical data is particularly affected, exhibiting a mixed skew that combines feature, label, concept, and quantity shifts across centers. Personalized FL mitigates heterogeneity by tailoring a model to each client, yet most methods assume training from scratch, which is unrealistic given the high dimensionality of medical features relative to the limited data available. We propose the Personalized Aligner Federated Pretrained (PAFP) framework, a personalized FL approach built on a pre-trained backbone. PAFP inserts client-specific Feature Alignment modules before the fine-tuned blocks to realign hidden feature distributions toward a server-aggregated target. On the FedISIC benchmark, PAFP attains the highest unweighted balanced accuracy while reducing inter-client performance variance roughly six-fold relative to the strongest baseline, yielding accuracy and cross-client equity jointly. Our code is publicly available at https://github.com/Alexandre-Leclercq/PAFP.",
+              "published_date": "2026-11-03",
+              "updated_date": "2026-11-03",
+              "abstract_url": "https://arxiv.org/abs/2611.05035v1",
+              "pdf_url": "https://arxiv.org/pdf/2611.05035v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2610.29252v1",
+              "title": "Extending FAIR Principles with Observability for Trustworthy Federated Learning",
+              "authors": [
+                "Hangli Ge",
+                "Noboru Koshizuka"
+              ],
+              "abstract": "Federated learning (FL) keeps data at its source, but locality alone does not make a federation trustworthy. Without sufficient observability, an aggregator cannot determine whether the client service was healthy, the local data pipeline was trustworthy, or contractual constraints were properly monitored during training. We take the position that trustworthy FL needs an evidence plane in addition to its model-update process. Each participant continuously summarizes local infrastructure, data into minimal, signed trust evidence associated with each FL round, while raw data, logs remain local. A local TinyLLM may assist in interpreting observability signals, deriving contextual evidence, and providing natural-language explanations to operators. We instantiate this vision through FAIR-O, an observability extension of FAIR principle. Rather than benchmarking FL accuracy, a three-level trust model has been proposed and a two-participant Python prototype demonstrates evidence generation and trust assessment. We further discuss future integration of FAIR-O Trust Evidence into participant selection, evidence weighting, and federated aggregation.",
+              "published_date": "2026-10-21",
+              "updated_date": "2026-10-21",
+              "abstract_url": "https://arxiv.org/abs/2610.29252v1",
+              "pdf_url": "https://arxiv.org/pdf/2610.29252v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2609.31463v1",
+              "title": "Uncertainty-Aware Federated Learning for Infant Movement Analysis",
+              "authors": [
+                "Edmond S. L. Ho"
+              ],
+              "abstract": "Infant movement analysis provides valuable biomarkers for the early identification of neurodevelopmental disorders. Recent advances in deep learning have enabled automated analysis of infant movements from video-derived skeletal representations, achieving performance comparable to expert assessment for tasks such as General Movement Assessment (GMA). However, most existing approaches rely on centralized training, requiring data from multiple institutions to be collected and stored at a single site. Such assumptions are often impractical in clinical settings due to privacy, governance, and data-sharing constraints. To address these challenges, we present, to the best of our knowledge, the first federated learning framework for automated infant movement analysis and General Movement Assessment using skeletal motion data. As a clinically relevant use case, the proposed framework is evaluated on fidgety movement classification. To quantify model confidence, Monte Carlo (MC) Dropout is employed to estimate predictive uncertainty during inference. Building upon this, we propose an Uncertainty-Aware Federated Averaging (UA-FedAvg) strategy that incorporates predictive entropy derived from MC-Dropout into the federated aggregation process, enabling client contributions to be adjusted according to their predictive uncertainty. Experiments were conducted using a cross-subject evaluation protocol under a three-client federated learning setting. Results demonstrate that federated learning substantially improves classification performance compared with independently trained local models while achieving performance approaching that of centralized training. Furthermore, UA-FedAvg and its variant incorporating validation loss generally outperform conventional FedAvg across the evaluated data-split configurations.",
+              "published_date": "2026-09-25",
+              "updated_date": "2026-09-25",
+              "abstract_url": "https://arxiv.org/abs/2609.31463v1",
+              "pdf_url": "https://arxiv.org/pdf/2609.31463v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2609.15681v1",
+              "title": "Scalability and Performance Evaluation of Federated Learning Frameworks: A Comparative Analysis",
+              "authors": [
+                "Bassel Soudan",
+                "Sohail Abbas",
+                "Ahmed Kubba",
+                "Manar Wasif Abu Talib",
+                "Qassim Nasir"
+              ],
+              "abstract": "This paper presents a systematic examination and experimental comparison of the prominent Federated Learning (FL) frameworks FedML, Flower, Substra, and OpenFL. The frameworks are evaluated experimentally by implementing Federated Learning over a varying number of clients, emphasizing a thorough analysis of scalability and key performance metrics. The study assesses the impact of increasing client counts on total training time, loss and accuracy values, and CPU and RAM usage. Results indicate distinct performance characteristics among the frameworks, with Flower displaying an unusually high loss, FedML achieving a notably low accuracy range of 66% to 79%, and Substra demonstrating good resource efficiency, albeit with an exponential growth in total training time. Notably, OpenFL emerges as the most scalable platform, demonstrating consistent accuracy, loss, and training time across different client counts. OpenFL's stable CPU and RAM underscore its reliability in real-world scenarios. This comprehensive analysis provides valuable insights into the relative performance of FL frameworks, offering good understanding of their capabilities and providing guidance for their effective deployment across diverse user bases.",
+              "published_date": "2026-09-14",
+              "updated_date": "2026-09-14",
+              "abstract_url": "https://arxiv.org/abs/2609.15681v1",
+              "pdf_url": "https://arxiv.org/pdf/2609.15681v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2609.20174v1",
+              "title": "Robust Federated Q-Learning with Almost No Communication",
+              "authors": [
+                "Sreejeet Maity",
+                "Aritra Mitra"
+              ],
+              "abstract": "We consider a federated reinforcement learning setting involving $M$ agents, all of whom interact with a common Markov Decision Process (MDP). The agents exchange information via a central server to learn the optimal value function. Our goal is to understand to what extent one can hope for collaborative sample-complexity speedups in such a setting, when a small fraction of the agents are adversarial and can act arbitrarily. To that end, we propose Robust Fed-Q}, a federated Q-learning algorithm that blends ideas from both model-based and model-free RL, along with the median-of-means device from robust statistics. We prove that despite corruption, with high-probability, Robust Fed-Q (i) guarantees exact convergence to the optimal value function in the limit of infinite samples, and (ii) enjoys near-optimal finite-time rates that benefit from collaboration. In addition, our approach requires just $\\tilde{O}(1)$ rounds of communication to achieve each of the above guarantees, a feature of independent interest in FL where communication is the major bottleneck.",
+              "published_date": "2026-08-24",
+              "updated_date": "2026-08-24",
+              "abstract_url": "https://arxiv.org/abs/2609.20174v1",
+              "pdf_url": "https://arxiv.org/pdf/2609.20174v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2608.18311v1",
+              "title": "FedCoRe: Target-Adaptive Completion for Missing Modalities in Healthcare Federated Learning",
+              "authors": [
+                "Holger R. Roth",
+                "Ziyue Xu",
+                "Peter Cnudde"
+              ],
+              "abstract": "Federated multimodal models often assume every site has every modality, although hospitals differ in access to EHRs, chest radiographs, and ECGs. We study this setting on a MIMIC-derived respiratory deterioration task with simulated FL clients and introduce FedCoRe (Federated Cross-Modal Representation Completion). FedCoRe learns representation- or logit-space corrections rather than generating synthetic ECGs or CXR images. When a client observes a modality that may be missing at deployment, it evaluates the same example with and without that modality to obtain paired supervision. Only clients with such pairs update the completion module, and validation may retain the unchanged prediction. We freeze the trained multimodal predictor during evaluation so that measured differences come only from completion. Hiding ECG reduced AUROC by about 0.085; paired-example FedAvg restored 0.0415 AUROC, or 49.0% of the lost performance. We therefore report two distinct effects: paired-example FedAvg partially recovers the missing-ECG gap, while validation-selected completion is a task-specific classifier-logit correction rather than literal ECG recovery. For CXR, effect-aware completion recovers 52.8% of the loss in a controlled test where CXR is hidden. Paired-example FedAvg transfers part of this effect, but validation keeps the no-completion baseline for deployment cases whose inputs lack CXR. Thus, FedCoRe should be read as a validation-gated completion/correction framework: it can recover missing-modality signal in supported settings, but it should be deployed only when paired examples and validation evidence support that modality.",
+              "published_date": "2026-08-18",
+              "updated_date": "2026-08-18",
+              "abstract_url": "https://arxiv.org/abs/2608.18311v1",
+              "pdf_url": "https://arxiv.org/pdf/2608.18311v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2607.25716v1",
+              "title": "SpeechLLM Meets Federated Learning for End-to-End ASR: English and Italian Case Studies",
+              "authors": [
+                "Mohamed Nabih Ali",
+                "Daniele Falavigna",
+                "Alessio Brutti"
+              ],
+              "abstract": "Federated learning (FL) enables privacy-preserving training of automatic speech recognition (ASR) systems across distributed data sources, yet its application to large-scale speech language models (SpeechLLMs) remains unexplored. This paper presents the first systematic study of federated training for SpeechLLM-based end-to-end ASR systems. We design a communication-efficient federated optimization strategy tailored to the unique challenges of SpeechLLM architectures, addressing high-dimensional parameter spaces, gradient communication overhead, and computational constraints in distributed settings. Through extensive empirical evaluation on monolingual ASR tasks in English and Italian, we demonstrate the effectiveness and stability of our federated approach compared to centralized training baselines across diverse acoustic conditions and speaking styles. Additionally, we conduct a comprehensive ablation study analyzing the impact of different speech encoder architectures on monolingual English ASR performance within the federated framework, providing insights into optimal model configurations for decentralized training. Our results achieve competitive word error rates while reducing communication costs, establishing practical foundations for federated SpeechLLM deployment in real-world multilingual scenarios.",
+              "published_date": "2026-07-28",
+              "updated_date": "2026-07-28",
+              "abstract_url": "https://arxiv.org/abs/2607.25716v1",
+              "pdf_url": "https://arxiv.org/pdf/2607.25716v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2607.16559v1",
+              "title": "Auditable Session Admission for Cross-Silo Federated Learning",
+              "authors": [
+                "Enzo Fenoglio",
+                "Philip Treleaven"
+              ],
+              "abstract": "Cross-silo federated learning keeps raw data local, but deployments frequently stall on a practical bottleneck when deciding who may invoke which session-scoped operations across organizational boundaries, under constraints that remain auditable after execution. In practice, admission is implemented via centralized policy services, platform configuration, or ad hoc checks, which drift over time and are hard to audit from boundary-visible evidence. We present a session admission gateway that enforces pre-approved session capabilities at the boundary and emits verifiable decision records. During session setup, participating organizations approve roles and constraints and mint signed session capability tokens that enumerate permitted session operations for a given session_id. At runtime, each request carries the token and a request-bound proof-of-possession, making replay and impersonation with stolen tokens detectable at the gateway via request binding. Admission reduces to stateless per-request cryptographic verification and capability matching at an admission gateway, while setup and orchestration remain out of scope and organization-specific. We validate the approach end-to-end on a cross-silo FL workflow using MNIST as a surrogate workload. The proof-of-concept is open-source, containerized, provisioned as code, and includes reproducible tests and evidence logs.",
+              "published_date": "2026-07-18",
+              "updated_date": "2026-07-18",
+              "abstract_url": "https://arxiv.org/abs/2607.16559v1",
+              "pdf_url": "https://arxiv.org/pdf/2607.16559v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2607.08595v1",
+              "title": "Federated Deep Learning for Privacy-Preserving Cardiovascular Disease Risk Prediction",
+              "authors": [
+                "Hyunho Mo",
+                "Djura Smits",
+                "Mahlet A. Birhanu",
+                "Maarten J. G. Leening",
+                "Daniel Bos",
+                "Pim van der Harst",
+                "Esther E. Bron"
+              ],
+              "abstract": "Cardiovascular disease risk prediction models often rely on data from a single institution or centrally pooled datasets. Extending these models across institutions could be limited by privacy regulations and constraints on sharing patient-level data. Federated learning enables collaborative model development without transferring sensitive patient data, but its application in healthcare remains challenging because datasets often differ in size, population characteristics, and outcome definitions. In this study, we present a federated deep learning approach for privacy-preserving cardiovascular disease risk prediction that integrates two population-based cohorts with different characteristics: Lifelines, including 148,230 participants meeting the study inclusion criteria with self-reported outcomes, and the Rotterdam Study, including a smaller cohort of 10,155 participants with digitally linked clinical outcomes. Model performance was primarily evaluated on the Rotterdam Study because of its complete follow-up. Deep survival models trained using federated learning achieved higher predictive performance than models trained locally without federation. For the Rotterdam Study, the C-statistic increased from 0.728 (95% CI: 0.717-0.739) to 0.739 (95% CI: 0.728-0.749). For Lifelines, the C-statistic increased from 0.783 (95% CI: 0.775-0.791) to 0.787 (95% CI: 0.780-0.792). These findings suggest that federated deep learning across heterogeneous cohorts can improve cardiovascular disease risk prediction while preserving the privacy of individual-level patient data.",
+              "published_date": "2026-07-09",
+              "updated_date": "2026-07-09",
+              "abstract_url": "https://arxiv.org/abs/2607.08595v1",
+              "pdf_url": "https://arxiv.org/pdf/2607.08595v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2606.16655v1",
+              "title": "Distribution Alignment for One-Shot Federated Learning via Optimal Transport",
+              "authors": [
+                "Daniele Berardini",
+                "Vito Paolo Pastore",
+                "Vittorio Murino"
+              ],
+              "abstract": "One-Shot Federated Learning (OSFL) addresses extreme communication regimes in which clients interact with the server only once, amplifying the impact of heterogeneous client data distributions. In particular, the interaction of domain shift and label shift across clients induces misaligned feature representations that cannot be corrected through iterative optimization. Existing OSFL methods rely on distillation, server-side generation or ensemble-based aggregation, but assume aligned representations or address domain and label shift separately. We introduce SLOT-Align (Single-round, Learning-free Optimal Transport Alignment), a geometry-aware feature harmonization framework for OSFL. SLOT-Align uses a shared frozen encoder to extract compact feature statistics, constructs a global reference via Bures-Wasserstein barycenters, and aligns local representations using closed-form geodesic optimal transport maps. The method is computationally efficient and can be combined with existing OSFL pipelines relying on frozen encoders without modifying their training procedures. Extensive experiments across multiple benchmarks, pretrained backbones, and OSFL methods show that SLOT-Align consistently improves accuracy and robustness under joint domain and label shift.",
+              "published_date": "2026-06-15",
+              "updated_date": "2026-06-15",
+              "abstract_url": "https://arxiv.org/abs/2606.16655v1",
+              "pdf_url": "https://arxiv.org/pdf/2606.16655v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2606.14416v1",
+              "title": "Federated Learning for Feature Generalization with Convex Constraints",
+              "authors": [
+                "Dongwon Kim",
+                "Donghee Kim",
+                "Sung Kuk Shyn",
+                "Kwangsu Kim"
+              ],
+              "abstract": "Federated learning (FL) often struggles with generalization due to heterogeneous client data. Local models are prone to overfitting their local data distributions, and even transferable features can be distorted during aggregation. To address these challenges, we propose FedCONST, an approach that adaptively modulates update magnitudes based on the parameter strength of the global model. This prevents over-emphasizing well-learned parameters while reinforcing underdeveloped ones. Specifically, FedCONST employs linear convex constraints to ensure training stability and preserve locally learned generalization capabilities during aggregation. A Gradient Signal to Noise Ratio (GSNR) analysis further validates the effectiveness of FedCONST in enhancing feature transferability and robustness. As a result, FedCONST effectively aligns local and global objectives, mitigating overfitting and promoting stronger generalization across diverse FL environments, achieving state-of-the-art performance.",
+              "published_date": "2026-06-12",
+              "updated_date": "2026-06-12",
+              "abstract_url": "https://arxiv.org/abs/2606.14416v1",
+              "pdf_url": "https://arxiv.org/pdf/2606.14416v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2606.01386v1",
+              "title": "GuidaPA: Privacy-Preserving Chatbot for Public Administration via Federated Learning",
+              "authors": [
+                "Daniel M. Jimenez-Gutierrez",
+                "Albenzio Cirillo",
+                "Raffaele Nicolussi",
+                "Alessio Beltrame",
+                "Andrea Vitaletti"
+              ],
+              "abstract": "We present GuidaPA, a privacy-preserving chatbot for the Italian Public Administration (PA) trained via Federated Learning (FL) on documentation from two national PA platforms, SIGESON and SIDFORS. Our corpus includes approximately 8 pages of SIGESON manuals and 31 pages of SIDFORS manuals/FAQs; while this study uses public documentation as a safe proxy, the intended deployment extends to restricted internal sources (e.g., tickets, officer manuals, database extracts) that can not be centrally pooled due to regulatory and organizational constraints. GuidaPA integrates role-based access control, secure client-side preprocessing, explicit monitoring of non-IID effects, and parameter-efficient federated fine-tuning of large language models. Using QLoRA (4-bit) over 15 federated rounds with an 80/20 train-test split per client, we evaluate answer quality with ROUGE, BLEU-4, and METEOR. The best federated model achieves ROUGE-1/2/L of 61.10/55.77/59.44, BLEU-4 of 45.02, and METEOR of 63.94-close to private centralized fine-tuning while keeping data on-site. Compared to the general-purpose baseline, domain fine-tuning improves ROUGE-1 from 41.45 to 62.18 and BLEU-4 from 26.97 to 50.90. Overall, the results indicate that FL can deliver high-quality conversational AI for public services without centralized data sharing",
+              "published_date": "2026-05-31",
+              "updated_date": "2026-05-31",
+              "abstract_url": "https://arxiv.org/abs/2606.01386v1",
+              "pdf_url": "https://arxiv.org/pdf/2606.01386v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2605.27816v1",
+              "title": "Pattern Recognition Tasks with Personalized Federated Learning",
+              "authors": [
+                "Md. Arifur Rahman",
+                "Isha Das",
+                "Mushfiqur Rahman Abir",
+                "B. M. Taslimul Haque",
+                "Abdullah Al Noman",
+                "Abir Ahmed",
+                "Md. Jakir Hossen"
+              ],
+              "abstract": "Personalized Federated Learning (PFL) constitutes a novel paradigm that tailors Machine Learning (ML) models to individual clients, thereby furnishing personalized model updates whilst upholding stringent data privacy principles. Diverging from conventional standard Federated Learning (FL) approaches, PFL adapts models to distinct client data distributions, engendering heightened levels of accuracy, customization, and data security, all while minimizing communication overhead. This methodology proves particularly salient in contexts marked by pattern recognition tasks reliant upon heterogeneous data sources and underpinned by paramount privacy apprehensions. In the present research endeavor, this article undertake a comprehensive comparative analysis of seven distinct PFL algorithms deployed across three diverse datasets, namely MNIST, SignMNIST, and Digit5. The overarching objective entails ascertaining the preeminent PFL algorithm, within the framework of pattern recognition tasks, through a rigorous evaluation anchored in metrics encompassing Accuracy, Precision, Recall, and F1 Score. Concurrently, an in-depth scrutiny of these PFL algorithms is conducted, elucidating their operative workflows, advantages, and limitations. Through empirical investigation, the findings evince that APPLE, FedGC, and FedProto emerge as stalwart contenders, consistently furnishing superior performance across the spectrum of assessed datasets, while acknowledging the contextual specificity of alternative algorithms and the potential for iterative refinement to realize optimal outcomes.",
+              "published_date": "2026-05-27",
+              "updated_date": "2026-05-27",
+              "abstract_url": "https://arxiv.org/abs/2605.27816v1",
+              "pdf_url": "https://arxiv.org/pdf/2605.27816v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2605.11815v1",
+              "title": "Fed-BAC: Federated Bandit-Guided Additive Clustering in Hierarchical Federated Learning",
+              "authors": [
+                "Satwat Bashir",
+                "Tasos Dagiuklas",
+                "Muddesar Iqbal"
+              ],
+              "abstract": "Hierarchical federated learning (HFL) leverages edge servers for partial aggregation in edge computing. Yet existing FL methods lack mechanisms for jointly optimizing cluster assignment and client selection under data heterogeneity. This paper proposes Fed-BAC, which integrates additive cluster personalization with a two-level bandit framework: contextual bandits at the cloud learn server-to-cluster assignments, while Thompson Sampling at each edge server identifies high-contributing clients. The additive decomposition enables the sharing of knowledge between groups through a globally aggregated network, while cluster-specific networks capture distribution variations. Across three classification benchmarks (CIFAR-10, SVHN, Fashion-MNIST) under moderate ($\u03b1= 0.5$) and severe ($\u03b1= 0.1$) Dirichlet non-IID partitioning, Fed-BAC achieves distributed accuracy gains of up to +35.5pp over HierFAVG and +8.4pp over IFCA, while requiring only 80% client participation, converging 1.5 to 4.8$\\times$ faster depending on dataset and accuracy target, and improving cross-server fairness. These gains are further validated at 5$\\times$ deployment scale on CIFAR-10. The advantage of Fed-BAC increases with heterogeneity severity, confirming that additive cluster personalization becomes increasingly valuable as data distributions diverge.",
+              "published_date": "2026-05-12",
+              "updated_date": "2026-05-12",
+              "abstract_url": "https://arxiv.org/abs/2605.11815v1",
+              "pdf_url": "https://arxiv.org/pdf/2605.11815v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2605.07962v1",
+              "title": "FLAM: Evaluating Model Performance with Aggregatable Measures in Federated Learning",
+              "authors": [
+                "Fabian Stricker",
+                "Jose A. Peregrina",
+                "David Bermbach",
+                "Christian Zirpins"
+              ],
+              "abstract": "Performance evaluation is essential for assessing the quality of machine learning (ML) models and guiding deployment decisions. In federated learning (FL), assessing the performance is challenging because data are distributed across participants. Consequently, the coordinator must rely on locally computed evaluation metrics and aggregate them to assess the global model. A key challenge is that common aggregation strategies, such as weighted averaging based on the local samples per participant, do not always produce the same results as centralized evaluation. Existing definitions of performance evaluation are largely tailored to accuracy and do not generalize to other metrics, leading to inconsistencies between participant-based and centralized evaluation. However, such discrepancies are inconsistent with the FL objective and lead to a wrong calculation of the metric. To address this issue, we examine the underlying reasons for these discrepancies and propose FLAM, a performance evaluation method based on aggregatable measures that yields the same results as centralized evaluation without the need for a global test dataset.",
+              "published_date": "2026-05-08",
+              "updated_date": "2026-05-08",
+              "abstract_url": "https://arxiv.org/abs/2605.07962v1",
+              "pdf_url": "https://arxiv.org/pdf/2605.07962v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2605.02372v1",
+              "title": "Privacy Preserving Machine Learning Workflow: from Anonymization to Personalized Differential Privacy Budgets in Federated Learning",
+              "authors": [
+                "Judith S\u00e1inz-Pardo D\u00edaz",
+                "\u00c1lvaro L\u00f3pez Garc\u00eda"
+              ],
+              "abstract": "The growing development of artificial intelligence based solutions, together with privacy legislation, has driven the rise of the so-called privacy preserving machine learning architectures, such as federated learning. While federated learning enables model training on decentralized data preventing their sharing and centralization, it still faces several challenges related to data integrity and privacy. This paper presents a comprehensive privacy preserving federated learning workflow for sensitive tabular data, including anonymization and differential privacy techniques. We also introduce a formal definition for the concept of client drift, together with ways of detecting it to mitigate poisoning attacks. Then, we detail a complete methodology for assigning personalized privacy budgets for global differential privacy to the different clients participating in the network, based on a re-identification risk metric. The proposed methodology is presented and tested on an openly available dataset of medical records. Within the experimental setup we show that the approach based on personalized budgets, compared to the architecture including global differential privacy with fixed privacy budget, achieves a better model performance in terms of two error metrics.",
+              "published_date": "2026-05-04",
+              "updated_date": "2026-05-04",
+              "abstract_url": "https://arxiv.org/abs/2605.02372v1",
+              "pdf_url": "https://arxiv.org/pdf/2605.02372v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2604.20825v1",
+              "title": "FedSIR: Spectral Client Identification and Relabeling for Federated Learning with Noisy Labels",
+              "authors": [
+                "Sina Gholami",
+                "Abdulmoneam Ali",
+                "Tania Haghighi",
+                "Ahmed Arafa",
+                "Minhaj Nur Alam"
+              ],
+              "abstract": "Federated learning (FL) enables collaborative model training without sharing raw data; however, the presence of noisy labels across distributed clients can severely degrade the learning performance. In this paper, we propose FedSIR, a multi-stage framework for robust FL under noisy labels. Different from existing approaches that mainly rely on designing noise-tolerant loss functions or exploiting loss dynamics during training, our method leverages the spectral structure of client feature representations to identify and mitigate label noise. Our framework consists of three key components. First, we identify clean and noisy clients by analyzing the spectral consistency of class-wise feature subspaces with minimal communication overhead. Second, clean clients provide spectral references that enable noisy clients to relabel potentially corrupted samples using both dominant class directions and residual subspaces. Third, we employ a noise-aware training strategy that integrates logit-adjusted loss, knowledge distillation, and distance-aware aggregation to further stabilize federated optimization. Extensive experiments on standard FL benchmarks demonstrate that FedSIR consistently outperforms state-of-the-art methods for FL with noisy labels. The code is available at https://github.com/sinagh72/FedSIR.",
+              "published_date": "2026-04-22",
+              "updated_date": "2026-04-22",
+              "abstract_url": "https://arxiv.org/abs/2604.20825v1",
+              "pdf_url": "https://arxiv.org/pdf/2604.20825v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2603.13037v1",
+              "title": "Federated Few-Shot Learning on Neuromorphic Hardware: An Empirical Study Across Physical Edge Nodes",
+              "authors": [
+                "Steven Motta",
+                "Gioele Nanni"
+              ],
+              "abstract": "Federated learning on neuromorphic hardware remains unexplored because on-chip spike-timing-dependent plasticity (STDP) produces binary weight updates rather than the floating-point gradients assumed by standard algorithms. We build a two-node federated system with BrainChip Akida AKD1000 processors and run approximately 1,580 experimental trials across seven analysis phases. Of four weight-exchange strategies tested, neuron-level concatenation (FedUnion) consistently preserves accuracy while element-wise weight averaging (FedAvg) destroys it (p = 0.002). Domain-adaptive fine-tuning of the upstream feature extractor accounts for most of the accuracy gains, confirming feature quality as the dominant factor. Scaling feature dimensionality from 64 to 256 yields 77.0% best-strategy federated accuracy (n=30, p < 0.001). Two independent asymmetries (wider features help federation more than individual learning, while binarization hurts federation more) point to a shared prototype complementarity mechanism: cross-node transfer scales with the distinctiveness of neuron prototypes.",
+              "published_date": "2026-03-13",
+              "updated_date": "2026-03-13",
+              "abstract_url": "https://arxiv.org/abs/2603.13037v1",
+              "pdf_url": "https://arxiv.org/pdf/2603.13037v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2603.07726v1",
+              "title": "Post-quantum Federated Learning: Secure And Scalable Threat Intelligence For Collaborative Cyber Defense",
+              "authors": [
+                "Prabhudarshi Nayak",
+                "Gogulakrishnan Thiyagarajan",
+                "Ritunsa Mishra",
+                "Vinay Bist"
+              ],
+              "abstract": "Collaborative threat intelligence via federated learning (FL) faces critical risks from quantum computing, which can compromise classical encryption methods. This study proposes a quantum-secure FL framework using post-quantum cryptography (PQC) to protect cross-organizational data sharing. We expose vulnerabilities in traditional FL through simulated quantum attacks on RSA encrypted gradients and introduce a hybrid architecture integrating NIST-standardized algorithms CRYSTALS-Kyber for key exchange and CRYSTALS-Dilithium for authentication. Testing on APT attack datasets demonstrated 97.6% threat detection accuracy with minimal latency overhead (18.7%), validating real-world viability. A healthcare consortium case study confirmed secure ransomware indicator sharing without breaching privacy regulations. The work highlights the urgency of quantum ready defenses and provides technical guidelines for deploying PQC in FL systems, alongside policy recommendations for standardizing quantum resilience in threat-sharing networks.",
+              "published_date": "2026-03-08",
+              "updated_date": "2026-03-08",
+              "abstract_url": "https://arxiv.org/abs/2603.07726v1",
+              "pdf_url": "https://arxiv.org/pdf/2603.07726v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2603.02799v1",
+              "title": "Understanding the Resource Cost of Fully Homomorphic Encryption in Quantum Federated Learning",
+              "authors": [
+                "Lukas B\u00f6hm",
+                "Arjhun Swaminathan",
+                "Anika Hannemann",
+                "Erik Buchmann"
+              ],
+              "abstract": "Quantum Federated Learning (QFL) enables distributed training of Quantum Machine Learning (QML) models by sharing model gradients instead of raw data. However, these gradients can still expose sensitive user information. To enhance privacy, homomorphic encryption of parameters has been proposed as a solution in QFL and related frameworks. In this work, we evaluate the overhead introduced by Fully Homomorphic Encryption (FHE) in QFL setups and assess its feasibility for real-world applications. We implemented various QML models including a Quantum Convolutional Neural Network (QCNN) trained in a federated environment with parameters encrypted using the CKKS scheme. This work marks the first QCNN trained in a federated setting with CKKS-encrypted parameters. Models of varying architectures were trained to predict brain tumors from MRI scans. The experiments reveal that memory and communication overhead remain substantial, making FHE challenging to deploy. Minimizing overhead requires reducing the number of model parameters, which, however, leads to a decline in classification performance, introducing a trade-off between privacy and model complexity.",
+              "published_date": "2026-03-03",
+              "updated_date": "2026-03-03",
+              "abstract_url": "https://arxiv.org/abs/2603.02799v1",
+              "pdf_url": "https://arxiv.org/pdf/2603.02799v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2603.00579v1",
+              "title": "DeepAFL: Deep Analytic Federated Learning",
+              "authors": [
+                "Jianheng Tang",
+                "Yajiang Huang",
+                "Kejia Fan",
+                "Feijiang Han",
+                "Jiaxu Li",
+                "Jinfeng Xu",
+                "Run He",
+                "Anfeng Liu",
+                "Houbing Herbert Song",
+                "Huiping Zhuang",
+                "Yunhuai Liu"
+              ],
+              "abstract": "Federated Learning (FL) is a popular distributed learning paradigm to break down data silo. Traditional FL approaches largely rely on gradient-based updates, facing significant issues about heterogeneity, scalability, convergence, and overhead, etc. Recently, some analytic-learning-based work has attempted to handle these issues by eliminating gradient-based updates via analytical (i.e., closed-form) solutions. Despite achieving superior invariance to data heterogeneity, these approaches are fundamentally limited by their single-layer linear model with a frozen pre-trained backbone. As a result, they can only achieve suboptimal performance due to their lack of representation learning capabilities. In this paper, to enable representable analytic models while preserving the ideal invariance to data heterogeneity for FL, we propose our Deep Analytic Federated Learning approach, named DeepAFL. Drawing inspiration from the great success of ResNet in gradient-based learning, we design gradient-free residual blocks in our DeepAFL with analytical solutions. We introduce an efficient layer-wise protocol for training our deep analytic models layer by layer in FL through least squares. Both theoretical analyses and empirical evaluations validate our DeepAFL's superior performance with its dual advantages in heterogeneity invariance and representation learning, outperforming state-of-the-art baselines by up to 5.68%-8.42% across three benchmark datasets.",
+              "published_date": "2026-02-28",
+              "updated_date": "2026-02-28",
+              "abstract_url": "https://arxiv.org/abs/2603.00579v1",
+              "pdf_url": "https://arxiv.org/pdf/2603.00579v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2602.16480v1",
+              "title": "SRFed: Mitigating Poisoning Attacks in Privacy-Preserving Federated Learning with Heterogeneous Data",
+              "authors": [
+                "Yiwen Lu"
+              ],
+              "abstract": "Federated Learning (FL) enables collaborative model training without exposing clients' private data, and has been widely adopted in privacy-sensitive scenarios. However, FL faces two critical security threats: curious servers that may launch inference attacks to reconstruct clients' private data, and compromised clients that can launch poisoning attacks to disrupt model aggregation. Existing solutions mitigate these attacks by combining mainstream privacy-preserving techniques with defensive aggregation strategies. However, they either incur high computation and communication overhead or perform poorly under non-independent and identically distributed (Non-IID) data settings. To tackle these challenges, we propose SRFed, an efficient Byzantine-robust and privacy-preserving FL framework for Non-IID scenarios. First, we design a decentralized efficient functional encryption (DEFE) scheme to support efficient model encryption and non-interactive decryption. DEFE also eliminates third-party reliance and defends against server-side inference attacks. Second, we develop a privacy-preserving defensive model aggregation mechanism based on DEFE. This mechanism filters poisonous models under Non-IID data by layer-wise projection and clustering-based analysis. Theoretical analysis and extensive experiments show that SRFed outperforms state-of-the-art baselines in privacy protection, Byzantine robustness, and efficiency.",
+              "published_date": "2026-02-18",
+              "updated_date": "2026-02-18",
+              "abstract_url": "https://arxiv.org/abs/2602.16480v1",
+              "pdf_url": "https://arxiv.org/pdf/2602.16480v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2512.15759v1",
+              "title": "Semantic-Constrained Federated Aggregation: Convergence Theory and Privacy-Utility Bounds for Knowledge-Enhanced Distributed Learning",
+              "authors": [
+                "Jahidul Arafat"
+              ],
+              "abstract": "Federated learning enables collaborative model training across distributed data sources but suffers from slow convergence under non-IID data conditions. Existing solutions employ algorithmic modifications treating all client updates identically, ignoring semantic validity. We introduce Semantic-Constrained Federated Aggregation (SCFA), a theoretically-grounded framework incorporating domain knowledge constraints into distributed optimization. We prove SCFA achieves convergence rate O(1/sqrt(T) + rho) where rho represents constraint violation rate, establishing the first convergence theory for constraint-based federated learning. Our analysis shows constraints reduce effective data heterogeneity by 41% and improve privacy-utility tradeoffs through hypothesis space reduction by factor theta=0.37. Under (epsilon,delta)-differential privacy with epsilon=10, constraint regularization maintains utility within 3.7% of non-private baseline versus 12.1% degradation for standard federated learning, representing 2.7x improvement. We validate our framework on manufacturing predictive maintenance using Bosch production data with 1.18 million samples and 968 sensor features, constructing knowledge graphs encoding 3,000 constraints from ISA-95 and MASON ontologies. Experiments demonstrate 22% faster convergence, 41.3% model divergence reduction, and constraint violation thresholds where rho<0.05 maintains 90% optimal performance while rho>0.18 causes catastrophic failure. Our theoretical predictions match empirical observations with R^2>0.90 across convergence, privacy, and violation-performance relationships.",
+              "published_date": "2025-12-12",
+              "updated_date": "2025-12-12",
+              "abstract_url": "https://arxiv.org/abs/2512.15759v1",
+              "pdf_url": "https://arxiv.org/pdf/2512.15759v1",
+              "source": "arxiv",
+              "relevance_score": 4,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2609.21829v1",
+              "title": "Federated Deep Clustering Networks for High-Dimensional and Heterogeneous Data",
+              "authors": [
+                "Morris Stallmann",
+                "Charalampos S. Kouzinopoulos",
+                "Marcin Pietrasik",
+                "Anna Wilbik"
+              ],
+              "abstract": "Clustering high-dimensional data is a fundamental task in unsupervised machine learning with applications to a variety of domains. In the centralized data scenario, this task is commonly solved using deep clustering methods that utilize deep neural network architectures to learn clustering-friendly latent space representations. In Federated Learning, where data is distributed between clients and is private, deep clustering methods are less explored. In particular, recently introduced federated deep clustering methods, despite showing very promising performance, still fall short in reliably providing good performance if data across clients are non-identically-independently distributed. In this work, we introduce a generalization of Deep Clustering Networks to the federated scenario, named FedDCN, that simultaneously optimizes a reconstruction loss and a clustering loss. To ensure robustness and latent space alignment in non-identically-independently distributed data scenarios, FedDCN generates synthetic data augmentations, and its learning objective includes a geometric regularization for latent space alignment. Through experimental evaluation, the effectiveness of the approach under IID and non-IID assumptions is demonstrated, and future research directions are identified.",
+              "published_date": "2026-09-18",
+              "updated_date": "2026-09-18",
+              "abstract_url": "https://arxiv.org/abs/2609.21829v1",
+              "pdf_url": "https://arxiv.org/pdf/2609.21829v1",
+              "source": "arxiv",
+              "relevance_score": 3,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2609.04815v1",
+              "title": "Federated Attack Campaign Detection via Contrastive Encoding of Threat Indicators in Gradient Updates",
+              "authors": [
+                "Manuel R\u00f6der",
+                "Bibin Babu",
+                "Frank-Michael Schleif"
+              ],
+              "abstract": "Detecting orchestrated cyberattack campaigns that span multiple organizations traditionally requires sharing sensitive telemetry and threat intelligence across institutional boundaries and country borders, a barrier that Federated Learning removes by training shared threat detectors directly on local data. We propose FedIoC, a modular framework in which clients fold locally available structured threat indicators into their gradient updates; we instantiate the client-side encoder with a supervised contrastive loss over IoC-matched flows. Within each training batch, flows that match any known indicator pattern form the positive set; the contrastive objective pulls their learned embeddings together and pushes non-IoC embeddings away, so that campaign-relevant structure is, by design, expressed in the gradient direction. Clients sharing indicators for the same attack campaign then produce aligned gradient components, which the server clusters by the cosine similarity of their updates to recover global campaign patterns without any direct IoC transmission. We evaluate FedIoC on two public threat-detection benchmarks distributed across FL clients that each observe only a fragment of every active campaign and hold disjoint indicator sets derived from their local telemetry. In this regime the FL server recovers cross-organizational campaign cohorts directly from gradient geometry. We contribute FedIoC as a modular framework for this setting, and use it to pinpoint the non-IID gradient structure as the main driver of recovery and to define the open problem of designing encoders that improve on it.",
+              "published_date": "2026-09-04",
+              "updated_date": "2026-09-04",
+              "abstract_url": "https://arxiv.org/abs/2609.04815v1",
+              "pdf_url": "https://arxiv.org/pdf/2609.04815v1",
+              "source": "arxiv",
+              "relevance_score": 3,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2608.08906v1",
+              "title": "Federated Attention Autoencoders with a Stochastic Aggregation Scheme for Anomaly Detection",
+              "authors": [
+                "Mihailo Ili\u0107",
+                "Milo\u0161 Savi\u0107",
+                "Vladimir Kurbalija",
+                "Mirjana Ivanovi\u0107",
+                "Giancarlo Fortino",
+                "Du\u0161an Jakoveti\u0107"
+              ],
+              "abstract": "Outlier detection in decentralized data environments is a challenging task for many machine learning implementations, particularly in settings where data cannot be shared. Recently, there have been advances in federated outlier detection, some of which are based on the use of autoencoder networks. The introduction of attention mechanisms to autoencoders boosts their efficiency. However, the application of attention-based models in federated learning remains underdeveloped due to the absence of proper aggregation functions for these types of networks. In our work, we propose two novel aggregation functions tailored for attention-based autoencoders, which better preserve the learned information stored within the memory modules of these networks. We evaluated our approach on the KDDCUP10 dataset, and we showed that the proposed methods achieve up to 2.9\\% and 5.1\\% better results for F1 score and AUC ROC respectively when compared to traditional autoencoders.",
+              "published_date": "2026-08-09",
+              "updated_date": "2026-08-09",
+              "abstract_url": "https://arxiv.org/abs/2608.08906v1",
+              "pdf_url": "https://arxiv.org/pdf/2608.08906v1",
+              "source": "arxiv",
+              "relevance_score": 3,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2608.04753v1",
+              "title": "Attention, Anomalies! Handling Attention Layers in Unsupervised Federated Outlier Detection",
+              "authors": [
+                "Mihailo Ili\u0107",
+                "Milo\u0161 Savi\u0107",
+                "Vladimir Kurbalija",
+                "Mirjana Ivanovi\u0107",
+                "Giancarlo Fortino",
+                "Du\u0161an Jakoveti\u0107"
+              ],
+              "abstract": "Attention layers are the backbone of today's most powerful and impactful models. Models with multi-million and billion parameters rely on contextual knowledge provided by attention layers. However, their use goes well beyond just being the core component of large language models. One particularly interesting application is in Memory Augmented Autoencoders (MemAE), specifically for unsupervised representation learning in outlier detection tasks. It was shown that attention helps these models be more effective in centralized learning scenarios. Our work aims to address the lack of specialized aggregation techniques in Federated Learning (FL) when it comes to MemAE models. In this paper we analyze the intricacies of the architecture behind Memory Augmented Autoencoders, and propose novel, guided approaches to effectively aggregate these models in federated scenarios. We demonstrate our approach on non-IID datasets and show that these novel aggregation schemes are more robust when dealing with numerous edge nodes in environments with unbalanced datasets, specifically for unsupervised anomaly detection scenarios. This approach improves the performance of even very shallow autoencoders, allowing them to be used in resource constrained environments.",
+              "published_date": "2026-08-05",
+              "updated_date": "2026-08-05",
+              "abstract_url": "https://arxiv.org/abs/2608.04753v1",
+              "pdf_url": "https://arxiv.org/pdf/2608.04753v1",
+              "source": "arxiv",
+              "relevance_score": 3,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            },
+            {
+              "arxiv_id": "2606.06154v1",
+              "title": "Amortizing Federated Adaptation: Hypernetwork Driven LoRA for Personalized Foundation Models",
+              "authors": [
+                "Sunny Gupta",
+                "Shambhavi Shanker",
+                "Amit Sethi"
+              ],
+              "abstract": "Federated fine-tuning of foundation models using Low-Rank Adaptation (LoRA) offers a communication efficient solution for distributed learning. However, existing federated LoRA methods suffer from two fundamental limitations: (1) structural aggregation bias, where independently averaging low rank factors fails to approximate the true combined update, and (2) client side initialization lag, as clients repeatedly reinitialize LoRA parameters across communication rounds, slowing convergence. We propose HyperLoRA, a unified framework that addresses both issues through amortized federated adaptation through hypernetwork-driven LoRA generation and product space aggregation. Instead of iterative per-client optimization, HyperLoRA employs a learned generator that maps client distribution signatures to LoRA initializations, effectively amortizing per client adaptation. On the server side, we introduce a learned aggregation module that directly synthesizes updates in the low-rank product space, eliminating the inconsistencies of factor-wise averaging. A lightweight residual correction module further improves stability under heterogenous (non-IID) client distributions.By replacing iterative optimization and heuristic averaging with learned operators, HyperLoRA jointly enables efficient personalization, unbiased aggregation, and faster convergence. Experiments on federated vision and vision-language benchmarks show that HyperLoRA achieves improved convergence speed, greater robustness to distribution shift, and stronger personalization performance compared to prior federated LoRA methods.",
+              "published_date": "2026-06-04",
+              "updated_date": "2026-06-04",
+              "abstract_url": "https://arxiv.org/abs/2606.06154v1",
+              "pdf_url": "https://arxiv.org/pdf/2606.06154v1",
+              "source": "arxiv",
+              "relevance_score": 3,
+              "matched_term_groups": [
+                [
+                  "federated"
+                ],
+                [
+                  "learning"
+                ]
+              ]
+            }
+          ],
+          "excluded": [],
+          "ranking": "All explicit topic term groups must match title/abstract. Title match=2, abstract-only=1; score first, initial submission date breaks ties.",
+          "date_semantics": "published_date is the initial arXiv submission date, not journal publication."
+        },
+        "summary": {
+          "requested": 3,
+          "selected": 3,
+          "abstracts_verified": 0,
+          "approved": 0,
+          "downloaded_verified": 0,
+          "pending": 0
+        }
+      }
+    ],
+    "screenshot": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\acceptance_availability_retest_T16.png",
+    "elapsed_seconds": 25.339923299994553,
+    "case": {
+      "id": "T16",
+      "category": "Date and relevance separation",
+      "priority": "P1",
+      "mode": "live",
+      "approval": "none",
+      "instruction": "Find five recent papers about federated learning, select the three most topically relevant regardless of which one is newest, and explain the date and relevance ordering separately.",
+      "expected_checks": [
+        "recency window applied without replacing relevance sort",
+        "both dates and selected relevance evidence",
+        "requested count honored"
+      ]
+    },
+    "browser_version": "158.0.8127.108",
+    "suite_sha256": "ebd6e00f43f285b19dc2373b812e4ee969cfd12bcff2879bfd1959ae6c0f10ff",
+    "verification_stage": "Observed application output; final expected-check assessment is separate"
+  }
+]

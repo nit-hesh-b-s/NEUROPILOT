@@ -1,0 +1,1883 @@
+[
+  {
+    "test_id": "T09",
+    "case": {
+      "id": "T09",
+      "category": "Short documentation paraphrase",
+      "priority": "P1",
+      "mode": "live",
+      "approval": "none",
+      "instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+      "expected_checks": [
+        "must not be rejected as unsupported merely due to wording",
+        "official link visited",
+        "title verified"
+      ]
+    },
+    "instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+    "execution_mode": "Recorded real provider response replay through corrected compiler and actual Chrome workers; NOT fresh live interpretation",
+    "recorded_response_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\reports\\FINAL_SYSTEM_VERIFICATION\\acceptance_live_first.json",
+    "recorded_response_sha256": "6e9d32efe18fdd83d5a3df3c7f11c658b4b4d2e3312ee6d59659c72ada6050eb",
+    "elapsed_seconds": 14.351113800003077,
+    "actual_interpretation": {
+      "provider": "External LLM API",
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "original_instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+      "decision": {
+        "task": "document",
+        "topic": "asyncio task scheduling API",
+        "count": 1,
+        "source": "python_docs",
+        "formats": [],
+        "download": false,
+        "file_count": 0,
+        "open_abstracts": false,
+        "report": false,
+        "readme": false,
+        "compare_files": false,
+        "public_only": true,
+        "date_type": "none",
+        "date_value": "",
+        "recent_months": 12,
+        "unsupported_constraints": [],
+        "message": "Opening relevant asyncio task scheduling API documentation page.",
+        "selection_count": 1,
+        "selection_order": "relevance"
+      },
+      "elapsed_seconds": 12.284047099994496,
+      "fine_tuned_by_neuropilot": false,
+      "download_approval_granted": false
+    },
+    "prepared": {
+      "kind": "discovery",
+      "goal": {
+        "workflow_type": "search_collect",
+        "original_instruction": "Find 1 public documents about asyncio task scheduling API",
+        "query": "asyncio task scheduling API",
+        "starting_url": "https://docs.python.org/3/",
+        "provider": "website",
+        "resource_kind": "document",
+        "result_limit": 1,
+        "count_explicit": true,
+        "inspect_pages": 8,
+        "max_mib": 50,
+        "allow_fallback": true,
+        "download_requested": false,
+        "find_files": true,
+        "extensions": [
+          ".pdf",
+          ".doc",
+          ".docx",
+          ".txt",
+          ".md",
+          ".rtf",
+          ".odt",
+          ".xlsx",
+          ".xls",
+          ".pptx",
+          ".zip"
+        ],
+        "public_only": true,
+        "include_readme": false,
+        "compare_files": false,
+        "file_limit": null,
+        "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+      },
+      "plan": {
+        "workflow_type": "search_collect",
+        "goal": {
+          "workflow_type": "search_collect",
+          "original_instruction": "Find 1 public documents about asyncio task scheduling API",
+          "query": "asyncio task scheduling API",
+          "starting_url": "https://docs.python.org/3/",
+          "provider": "website",
+          "resource_kind": "document",
+          "result_limit": 1,
+          "count_explicit": true,
+          "inspect_pages": 8,
+          "max_mib": 50,
+          "allow_fallback": true,
+          "download_requested": false,
+          "find_files": true,
+          "extensions": [
+            ".pdf",
+            ".doc",
+            ".docx",
+            ".txt",
+            ".md",
+            ".rtf",
+            ".odt",
+            ".xlsx",
+            ".xls",
+            ".pptx",
+            ".zip"
+          ],
+          "public_only": true,
+          "include_readme": false,
+          "compare_files": false,
+          "file_limit": null,
+          "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+        },
+        "steps": [
+          "Search the starting source; disclose any permitted fallback",
+          "Rank up to 30 real candidates using title, description and topic-term matches",
+          "Inspect up to 8 candidate pages and source file listings",
+          "Display results, provenance, file types and exact download destinations",
+          "Save only files you explicitly approve; validate each format",
+          "Export actual results and download outcomes"
+        ]
+      },
+      "interpretation": {
+        "provider": "External LLM API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+        "decision": {
+          "task": "document",
+          "topic": "asyncio task scheduling API",
+          "count": 1,
+          "source": "python_docs",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": false,
+          "report": false,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "none",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "Opening relevant asyncio task scheduling API documentation page.",
+          "selection_count": 1,
+          "selection_order": "relevance"
+        },
+        "elapsed_seconds": 12.284047099994496,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "canonical_instruction": "Find 1 public documents about asyncio task scheduling API",
+      "source_url": "https://docs.python.org/3/",
+      "candidate_count": 1,
+      "validated_constraints": [],
+      "original_instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+      "raw_bilstm_original": {
+        "intent": "FIND_DOCUMENT",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "and link",
+            "start": 106,
+            "end": 114,
+            "confidence": 0.5713810920715332
+          }
+        ],
+        "confidence": 0.9995203018188477,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+        "original_input": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+        "elapsed_seconds": 0.0038696999981766567
+      }
+    },
+    "result": {
+      "id": "2f41c6b0457c4e04bedabfee750d7a7f",
+      "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2f41c6b0457c4e04bedabfee750d7a7f\\state.json",
+      "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2f41c6b0457c4e04bedabfee750d7a7f\\trace.jsonl",
+      "original_instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+      "interpretation": {
+        "provider": "External LLM API",
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite",
+        "original_instruction": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+        "decision": {
+          "task": "document",
+          "topic": "asyncio task scheduling API",
+          "count": 1,
+          "source": "python_docs",
+          "formats": [],
+          "download": false,
+          "file_count": 0,
+          "open_abstracts": false,
+          "report": false,
+          "readme": false,
+          "compare_files": false,
+          "public_only": true,
+          "date_type": "none",
+          "date_value": "",
+          "recent_months": 12,
+          "unsupported_constraints": [],
+          "message": "Opening relevant asyncio task scheduling API documentation page.",
+          "selection_count": 1,
+          "selection_order": "relevance"
+        },
+        "elapsed_seconds": 12.284047099994496,
+        "fine_tuned_by_neuropilot": false,
+        "download_approval_granted": false
+      },
+      "raw_bilstm_original": {
+        "intent": "FIND_DOCUMENT",
+        "slots": [
+          {
+            "type": "QUERY",
+            "text": "and link",
+            "start": 106,
+            "end": 114,
+            "confidence": 0.5713810920715332
+          }
+        ],
+        "confidence": 0.9995203018188477,
+        "threshold": 0.6505488753318787,
+        "accepted": true,
+        "reason": null,
+        "invalid_bio_transitions": 1,
+        "checkpoint_sha256": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
+        "normalized_input": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+        "original_input": "Find the official docs for asyncio and the task scheduling API; open the relevant page and show its title and link.",
+        "elapsed_seconds": 0.0038696999981766567
+      },
+      "children": [
+        {
+          "id": "0",
+          "kind": "discovery",
+          "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\state.json"
+        }
+      ],
+      "running": false,
+      "normalization_notes": [],
+      "task_summaries": [
+        {
+          "kind": "discovery",
+          "source_url": "https://docs.python.org/3/",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 1 public documents about asyncio task scheduling API",
+            "query": "asyncio task scheduling API",
+            "starting_url": "https://docs.python.org/3/",
+            "provider": "website",
+            "resource_kind": "document",
+            "result_limit": 1,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": false,
+            "find_files": true,
+            "extensions": [
+              ".pdf",
+              ".doc",
+              ".docx",
+              ".txt",
+              ".md",
+              ".rtf",
+              ".odt",
+              ".xlsx",
+              ".xls",
+              ".pptx",
+              ".zip"
+            ],
+            "public_only": true,
+            "include_readme": false,
+            "compare_files": false,
+            "file_limit": null,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "candidate_count": 1
+        }
+      ],
+      "results": [
+        {
+          "title": "Coroutines and tasks",
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "snippet": "Sections: Coroutines and tasks; Coroutines; Awaitables; Creating tasks; Task cancellation; Task groups; Sleeping; Running tasks concurrently; Eager task factory; Shielding from cancellation; Timeouts; Waiting primitives",
+          "source_rank": 2,
+          "source": "website browser search",
+          "resource_type": "web result",
+          "files": [],
+          "documentation_indexes": [
+            {
+              "url": "https://docs.python.org/3/download.html",
+              "title": "Download these documents"
+            },
+            {
+              "url": "https://docs.python.org/3/download.html",
+              "title": "Download the documentation"
+            },
+            {
+              "url": "https://docs.python.org/3/download.html",
+              "title": "Download these documents"
+            }
+          ],
+          "relevance_score": 5,
+          "term_coverage": 0.75,
+          "matched_groups": [
+            [
+              "asyncio"
+            ],
+            [
+              "task"
+            ],
+            [
+              "api"
+            ]
+          ],
+          "supported_files": [],
+          "inspection": {
+            "status": "verified_html",
+            "visited_url": "https://docs.python.org/3/library/asyncio-task.html",
+            "title": "Coroutines and tasks \u2014 Python 3.15.3 documentation",
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "scheduling"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+            "section_headings": [
+              "Coroutines and tasks",
+              "Coroutines",
+              "Awaitables",
+              "Creating tasks",
+              "Task cancellation",
+              "Task groups",
+              "Sleeping",
+              "Running tasks concurrently",
+              "Eager task factory",
+              "Shielding from cancellation",
+              "Timeouts",
+              "Waiting primitives",
+              "Running in threads",
+              "Scheduling from other threads",
+              "Introspection",
+              "Task object"
+            ],
+            "files": [
+              {
+                "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                "title": "Download",
+                "extension": ".zip",
+                "source_page": "https://docs.python.org/3/download.html",
+                "size_bytes": null,
+                "scope_note": "Official documentation bundle; may include material beyond the requested module"
+              },
+              {
+                "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                "title": "Download",
+                "extension": ".zip",
+                "source_page": "https://docs.python.org/3/download.html",
+                "size_bytes": null,
+                "scope_note": "Official documentation bundle; may include material beyond the requested module"
+              },
+              {
+                "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                "title": "Download",
+                "extension": ".zip",
+                "source_page": "https://docs.python.org/3/download.html",
+                "size_bytes": null,
+                "scope_note": "Official documentation bundle; may include material beyond the requested module"
+              }
+            ],
+            "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_1.png",
+            "relevance_score": 6
+          },
+          "section_headings": [
+            "Coroutines and tasks",
+            "Coroutines",
+            "Awaitables",
+            "Creating tasks",
+            "Task cancellation",
+            "Task groups",
+            "Sleeping",
+            "Running tasks concurrently",
+            "Eager task factory",
+            "Shielding from cancellation",
+            "Timeouts",
+            "Waiting primitives",
+            "Running in threads",
+            "Scheduling from other threads",
+            "Introspection",
+            "Task object"
+          ],
+          "kind": "discovery"
+        }
+      ],
+      "files": [],
+      "comparisons": [],
+      "warnings": [],
+      "screenshots": [
+        "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_1.png"
+      ],
+      "status": "SUCCESS",
+      "navigation_history": [
+        "https://docs.python.org/3/library/asyncio-task.html"
+      ],
+      "summary": {
+        "requested": 1,
+        "selected": 1,
+        "verified_results": 1,
+        "downloaded_verified": 0,
+        "pending": 0,
+        "failed_files": 0
+      },
+      "reports": {
+        "csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2f41c6b0457c4e04bedabfee750d7a7f\\results.csv",
+        "files_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2f41c6b0457c4e04bedabfee750d7a7f\\files.csv",
+        "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\collections\\2f41c6b0457c4e04bedabfee750d7a7f\\state.json"
+      },
+      "final_url": "https://docs.python.org/3/library/subprocess.html",
+      "viewport_state": {
+        "url": "https://docs.python.org/3/library/subprocess.html",
+        "scroll": [
+          0,
+          0
+        ]
+      }
+    },
+    "child_states": [
+      {
+        "id": "4b65dc8d66d14fc39fd5faeb30a3b9cb",
+        "goal": {
+          "workflow_type": "search_collect",
+          "original_instruction": "Find 1 public documents about asyncio task scheduling API",
+          "query": "asyncio task scheduling API",
+          "starting_url": "https://docs.python.org/3/",
+          "provider": "website",
+          "resource_kind": "document",
+          "result_limit": 1,
+          "count_explicit": true,
+          "inspect_pages": 8,
+          "max_mib": 50,
+          "allow_fallback": true,
+          "download_requested": false,
+          "find_files": true,
+          "extensions": [
+            ".pdf",
+            ".doc",
+            ".docx",
+            ".txt",
+            ".md",
+            ".rtf",
+            ".odt",
+            ".xlsx",
+            ".xls",
+            ".pptx",
+            ".zip"
+          ],
+          "public_only": true,
+          "include_readme": false,
+          "compare_files": false,
+          "file_limit": null,
+          "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+        },
+        "plan": {
+          "workflow_type": "search_collect",
+          "goal": {
+            "workflow_type": "search_collect",
+            "original_instruction": "Find 1 public documents about asyncio task scheduling API",
+            "query": "asyncio task scheduling API",
+            "starting_url": "https://docs.python.org/3/",
+            "provider": "website",
+            "resource_kind": "document",
+            "result_limit": 1,
+            "count_explicit": true,
+            "inspect_pages": 8,
+            "max_mib": 50,
+            "allow_fallback": true,
+            "download_requested": false,
+            "find_files": true,
+            "extensions": [
+              ".pdf",
+              ".doc",
+              ".docx",
+              ".txt",
+              ".md",
+              ".rtf",
+              ".odt",
+              ".xlsx",
+              ".xls",
+              ".pptx",
+              ".zip"
+            ],
+            "public_only": true,
+            "include_readme": false,
+            "compare_files": false,
+            "file_limit": null,
+            "parser": "deterministic search goal; original BiLSTM output is recorded separately"
+          },
+          "steps": [
+            "Search the starting source; disclose any permitted fallback",
+            "Rank up to 30 real candidates using title, description and topic-term matches",
+            "Inspect up to 8 candidate pages and source file listings",
+            "Display results, provenance, file types and exact download destinations",
+            "Save only files you explicitly approve; validate each format",
+            "Export actual results and download outcomes"
+          ]
+        },
+        "status": "SUCCESS",
+        "state_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\state.json",
+        "trace_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\trace.jsonl",
+        "results": [
+          {
+            "title": "Coroutines and tasks",
+            "url": "https://docs.python.org/3/library/asyncio-task.html",
+            "snippet": "Sections: Coroutines and tasks; Coroutines; Awaitables; Creating tasks; Task cancellation; Task groups; Sleeping; Running tasks concurrently; Eager task factory; Shielding from cancellation; Timeouts; Waiting primitives",
+            "source_rank": 2,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 5,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-task.html",
+              "title": "Coroutines and tasks \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "scheduling"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "Coroutines and tasks",
+                "Coroutines",
+                "Awaitables",
+                "Creating tasks",
+                "Task cancellation",
+                "Task groups",
+                "Sleeping",
+                "Running tasks concurrently",
+                "Eager task factory",
+                "Shielding from cancellation",
+                "Timeouts",
+                "Waiting primitives",
+                "Running in threads",
+                "Scheduling from other threads",
+                "Introspection",
+                "Task object"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_1.png",
+              "relevance_score": 6
+            },
+            "section_headings": [
+              "Coroutines and tasks",
+              "Coroutines",
+              "Awaitables",
+              "Creating tasks",
+              "Task cancellation",
+              "Task groups",
+              "Sleeping",
+              "Running tasks concurrently",
+              "Eager task factory",
+              "Shielding from cancellation",
+              "Timeouts",
+              "Waiting primitives",
+              "Running in threads",
+              "Scheduling from other threads",
+              "Introspection",
+              "Task object"
+            ]
+          }
+        ],
+        "files": [
+          {
+            "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+            "title": "Download",
+            "extension": ".zip",
+            "source_page": "https://docs.python.org/3/download.html",
+            "size_bytes": null,
+            "scope_note": "Official documentation bundle; may include material beyond the requested module",
+            "source": "website browser search",
+            "relevance_score": 5,
+            "result_url": "https://docs.python.org/3/library/asyncio-task.html",
+            "result_title": "Coroutines and tasks",
+            "result_index": 1,
+            "id": "dc3039146504",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\dc3039146504_python-3.15-docs-html.zip",
+            "max_bytes": 52428800,
+            "approval_status": "available",
+            "download_status": "not_downloaded"
+          },
+          {
+            "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+            "title": "Download",
+            "extension": ".zip",
+            "source_page": "https://docs.python.org/3/download.html",
+            "size_bytes": null,
+            "scope_note": "Official documentation bundle; may include material beyond the requested module",
+            "source": "website browser search",
+            "relevance_score": 5,
+            "result_url": "https://docs.python.org/3/library/asyncio-task.html",
+            "result_title": "Coroutines and tasks",
+            "result_index": 1,
+            "id": "1e4417497e09",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\1e4417497e09_python-3.15-docs-text.zip",
+            "max_bytes": 52428800,
+            "approval_status": "available",
+            "download_status": "not_downloaded"
+          },
+          {
+            "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+            "title": "Download",
+            "extension": ".zip",
+            "source_page": "https://docs.python.org/3/download.html",
+            "size_bytes": null,
+            "scope_note": "Official documentation bundle; may include material beyond the requested module",
+            "source": "website browser search",
+            "relevance_score": 5,
+            "result_url": "https://docs.python.org/3/library/asyncio-task.html",
+            "result_title": "Coroutines and tasks",
+            "result_index": 1,
+            "id": "f8d99c59d2d6",
+            "destination": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\downloads\\discovery\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\f8d99c59d2d6_python-3.15-docs-texinfo.zip",
+            "max_bytes": 52428800,
+            "approval_status": "available",
+            "download_status": "not_downloaded"
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "website",
+            "status": "success",
+            "retrieved": 13,
+            "request_url": "https://docs.python.org/3/search.html?q=asyncio+task+scheduling+API",
+            "search_submitted": true
+          }
+        ],
+        "warnings": [],
+        "pages_inspected": 8,
+        "retrieved_candidates": 13,
+        "_started": 122539.4836744,
+        "candidate_count": 1,
+        "reports": {
+          "results_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\results.csv",
+          "files_csv": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\files.csv",
+          "json": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\state.json"
+        },
+        "browser": {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "headless": true
+        },
+        "actual_provider": "website",
+        "metadata_evidence": {},
+        "candidates": [
+          {
+            "title": "Coroutines and tasks",
+            "url": "https://docs.python.org/3/library/asyncio-task.html",
+            "snippet": "Sections: Coroutines and tasks; Coroutines; Awaitables; Creating tasks; Task cancellation; Task groups; Sleeping; Running tasks concurrently; Eager task factory; Shielding from cancellation; Timeouts; Waiting primitives",
+            "source_rank": 2,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 5,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-task.html",
+              "title": "Coroutines and tasks \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "scheduling"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "Coroutines and tasks",
+                "Coroutines",
+                "Awaitables",
+                "Creating tasks",
+                "Task cancellation",
+                "Task groups",
+                "Sleeping",
+                "Running tasks concurrently",
+                "Eager task factory",
+                "Shielding from cancellation",
+                "Timeouts",
+                "Waiting primitives",
+                "Running in threads",
+                "Scheduling from other threads",
+                "Introspection",
+                "Task object"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_1.png",
+              "relevance_score": 6
+            },
+            "section_headings": [
+              "Coroutines and tasks",
+              "Coroutines",
+              "Awaitables",
+              "Creating tasks",
+              "Task cancellation",
+              "Task groups",
+              "Sleeping",
+              "Running tasks concurrently",
+              "Eager task factory",
+              "Shielding from cancellation",
+              "Timeouts",
+              "Waiting primitives",
+              "Running in threads",
+              "Scheduling from other threads",
+              "Introspection",
+              "Task object"
+            ]
+          },
+          {
+            "title": "High-level API Index",
+            "url": "https://docs.python.org/3/library/asyncio-api-index.html",
+            "snippet": "Sections: High-level API Index; Tasks; Queues; Subprocesses; Streams; Synchronization; Exceptions",
+            "source_rank": 5,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 5,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-api-index.html",
+              "title": "High-level API Index \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "High-level API Index",
+                "Tasks",
+                "Queues",
+                "Subprocesses",
+                "Streams",
+                "Synchronization",
+                "Exceptions"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_2.png",
+              "relevance_score": 5
+            },
+            "section_headings": [
+              "High-level API Index",
+              "Tasks",
+              "Queues",
+              "Subprocesses",
+              "Streams",
+              "Synchronization",
+              "Exceptions"
+            ]
+          },
+          {
+            "title": "Low-level API Index",
+            "url": "https://docs.python.org/3/library/asyncio-llapi-index.html",
+            "snippet": "Sections: Low-level API Index; Obtaining the Event Loop; Event Loop Methods; Transports; Protocols; Event Loop Policies",
+            "source_rank": 6,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 5,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-llapi-index.html",
+              "title": "Low-level API Index \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "scheduling"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "Low-level API Index",
+                "Obtaining the Event Loop",
+                "Event Loop Methods",
+                "Transports",
+                "Protocols",
+                "Event Loop Policies"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_3.png",
+              "relevance_score": 6
+            },
+            "section_headings": [
+              "Low-level API Index",
+              "Obtaining the Event Loop",
+              "Event Loop Methods",
+              "Transports",
+              "Protocols",
+              "Event Loop Policies"
+            ]
+          },
+          {
+            "title": "asyncio and free-threaded Python",
+            "url": "https://docs.python.org/3/library/asyncio-threading.html",
+            "snippet": "Sections: asyncio and free-threaded Python; Thread safety considerations; Using asyncio with threads; Producer/consumer across threads",
+            "source_rank": 0,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-threading.html",
+              "title": "asyncio and free-threaded Python \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "asyncio and free-threaded Python",
+                "Thread safety considerations",
+                "Using asyncio with threads",
+                "Producer/consumer across threads"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_4.png",
+              "relevance_score": 3
+            },
+            "section_headings": [
+              "asyncio and free-threaded Python",
+              "Thread safety considerations",
+              "Using asyncio with threads",
+              "Producer/consumer across threads"
+            ]
+          },
+          {
+            "title": "Changelog",
+            "url": "https://docs.python.org/3/whatsnew/changelog.html",
+            "snippet": "Sections: Changelog; Python next; Library; Python 3.15.3 final; Security; Core and Builtins; Library; Documentation; Tests; Build; Windows; macOS",
+            "source_rank": 1,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/whatsnew/changelog.html",
+              "title": "Changelog \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb What\u2019s New in",
+              "section_headings": [
+                "Changelog",
+                "Python next",
+                "Library",
+                "Python 3.15.3 final",
+                "Security",
+                "Core and Builtins",
+                "Library",
+                "Documentation",
+                "Tests",
+                "Build",
+                "Windows",
+                "macOS",
+                "iOS",
+                "IDLE",
+                "Tools/Demos",
+                "C API",
+                "Python 3.15.2 final",
+                "Security",
+                "Core and Builtins",
+                "Library",
+                "Build",
+                "C API",
+                "Python 3.15.1 final",
+                "Security",
+                "Core and Builtins",
+                "Library",
+                "Documentation",
+                "Tests",
+                "Build",
+                "Windows"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_5.png",
+              "relevance_score": 3
+            },
+            "section_headings": [
+              "Changelog",
+              "Python next",
+              "Library",
+              "Python 3.15.3 final",
+              "Security",
+              "Core and Builtins",
+              "Library",
+              "Documentation",
+              "Tests",
+              "Build",
+              "Windows",
+              "macOS",
+              "iOS",
+              "IDLE",
+              "Tools/Demos",
+              "C API",
+              "Python 3.15.2 final",
+              "Security",
+              "Core and Builtins",
+              "Library",
+              "Build",
+              "C API",
+              "Python 3.15.1 final",
+              "Security",
+              "Core and Builtins",
+              "Library",
+              "Documentation",
+              "Tests",
+              "Build",
+              "Windows"
+            ]
+          },
+          {
+            "title": "Developing with asyncio",
+            "url": "https://docs.python.org/3/library/asyncio-dev.html",
+            "snippet": "Sections: Developing with asyncio; Debug Mode; Concurrency and Multithreading; Running Blocking Code; Logging; Detect never-awaited coroutines; Detect never-retrieved exceptions; Asynchronous generators best practices; Close asynchronous generators explicitly; Create asynchronous generators only when the event loop is running; Avoid concurrent iteration and closure of the same generator",
+            "source_rank": 3,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-dev.html",
+              "title": "Developing with asyncio \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "Developing with asyncio",
+                "Debug Mode",
+                "Concurrency and Multithreading",
+                "Running Blocking Code",
+                "Logging",
+                "Detect never-awaited coroutines",
+                "Detect never-retrieved exceptions",
+                "Asynchronous generators best practices",
+                "Close asynchronous generators explicitly",
+                "Create asynchronous generators only when the event loop is running",
+                "Avoid concurrent iteration and closure of the same generator"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_6.png",
+              "relevance_score": 3
+            },
+            "section_headings": [
+              "Developing with asyncio",
+              "Debug Mode",
+              "Concurrency and Multithreading",
+              "Running Blocking Code",
+              "Logging",
+              "Detect never-awaited coroutines",
+              "Detect never-retrieved exceptions",
+              "Asynchronous generators best practices",
+              "Close asynchronous generators explicitly",
+              "Create asynchronous generators only when the event loop is running",
+              "Avoid concurrent iteration and closure of the same generator"
+            ]
+          },
+          {
+            "title": "Event loop",
+            "url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+            "snippet": "Sections: Event loop; Event loop methods; Running and stopping the loop; Scheduling callbacks; Scheduling delayed callbacks; Creating futures and tasks; Opening network connections; Creating network servers; Transferring files; TLS upgrade; Watching file descriptors; Working with socket objects directly",
+            "source_rank": 4,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+              "title": "Event loop \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "scheduling"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "Event loop",
+                "Event loop methods",
+                "Running and stopping the loop",
+                "Scheduling callbacks",
+                "Scheduling delayed callbacks",
+                "Creating futures and tasks",
+                "Opening network connections",
+                "Creating network servers",
+                "Transferring files",
+                "TLS upgrade",
+                "Watching file descriptors",
+                "Working with socket objects directly",
+                "DNS",
+                "Working with pipes",
+                "Unix signals",
+                "Executing code in thread or process pools",
+                "Error handling API",
+                "Enabling debug mode",
+                "Running subprocesses",
+                "Callback handles",
+                "Server objects",
+                "Event loop implementations",
+                "Examples",
+                "Hello World with call_soon()",
+                "Display the current date with call_later()",
+                "Watch a file descriptor for read events",
+                "Set signal handlers for SIGINT and SIGTERM"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_7.png",
+              "relevance_score": 4
+            },
+            "section_headings": [
+              "Event loop",
+              "Event loop methods",
+              "Running and stopping the loop",
+              "Scheduling callbacks",
+              "Scheduling delayed callbacks",
+              "Creating futures and tasks",
+              "Opening network connections",
+              "Creating network servers",
+              "Transferring files",
+              "TLS upgrade",
+              "Watching file descriptors",
+              "Working with socket objects directly",
+              "DNS",
+              "Working with pipes",
+              "Unix signals",
+              "Executing code in thread or process pools",
+              "Error handling API",
+              "Enabling debug mode",
+              "Running subprocesses",
+              "Callback handles",
+              "Server objects",
+              "Event loop implementations",
+              "Examples",
+              "Hello World with call_soon()",
+              "Display the current date with call_later()",
+              "Watch a file descriptor for read events",
+              "Set signal handlers for SIGINT and SIGTERM"
+            ]
+          },
+          {
+            "title": "subprocess \u2014 Subprocess management",
+            "url": "https://docs.python.org/3/library/subprocess.html",
+            "snippet": "Sections: subprocess \u2014 Subprocess management; Using the subprocess Module; Frequently Used Arguments; Popen Constructor; Exceptions; Security Considerations; Popen Objects; Windows Popen Helpers; Windows Constants; Older high-level API; Replacing Older Functions with the subprocess Module; Replacing /bin/sh shell command substitution",
+            "source_rank": 7,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ],
+            "supported_files": [],
+            "inspection": {
+              "status": "verified_html",
+              "visited_url": "https://docs.python.org/3/library/subprocess.html",
+              "title": "subprocess \u2014 Subprocess management \u2014 Python 3.15.3 documentation",
+              "matched_groups": [
+                [
+                  "asyncio"
+                ],
+                [
+                  "task"
+                ],
+                [
+                  "scheduling"
+                ],
+                [
+                  "api"
+                ]
+              ],
+              "snippet": "index\nmodules |\nnext |\nprevious |\n Python \u00bb \nGerman | Deutsch\nGreek | \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\nEnglish\nSpanish | espa\u00f1ol\nPersian | \u0641\u0627\u0631\u0633\u06cc\nFrench | fran\u00e7ais\nItalian | italiano\nJapanese | \u65e5\u672c\u8a9e\nKorean | \ud55c\uad6d\uc5b4\nPunjabi | \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40\nPolish | polski\nBrazilian Portuguese | Portugu\u00eas brasileiro\nRomanian | Rom\u00e2ne\u0219te\nRussian | \u0420\u0443\u0441\u0441\u043a\u0438\u0439\nTurkish | T\u00fcrk\u00e7e\nSimplified Chinese | \u7b80\u4f53\u4e2d\u6587\nTraditional Chinese | \u7e41\u9ad4\u4e2d\u6587\ndev (3.16)\n3.15.3\n3.14\n3.13\n3.12\n3.11\n3.10\n3.9\n3.8\n3.7\n3.6\n3.5\n3.4\n3.3\n3.2\n3.1\n3.0\n2.7\n2.6\n 3.15.3 documentation \u00bb The Python st",
+              "section_headings": [
+                "subprocess \u2014 Subprocess management",
+                "Using the subprocess Module",
+                "Frequently Used Arguments",
+                "Popen Constructor",
+                "Exceptions",
+                "Security Considerations",
+                "Popen Objects",
+                "Windows Popen Helpers",
+                "Windows Constants",
+                "Older high-level API",
+                "Replacing Older Functions with the subprocess Module",
+                "Replacing /bin/sh shell command substitution",
+                "Replacing shell pipeline",
+                "Replacing os.system()",
+                "Replacing the os.spawn family",
+                "Replacing os.popen()",
+                "Legacy Shell Invocation Functions",
+                "Notes",
+                "Timeout Behavior",
+                "Converting an argument sequence to a string on Windows",
+                "Disable use of posix_spawn()"
+              ],
+              "files": [
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-html.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-text.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                },
+                {
+                  "url": "https://docs.python.org/3/archives/python-3.15-docs-texinfo.zip",
+                  "title": "Download",
+                  "extension": ".zip",
+                  "source_page": "https://docs.python.org/3/download.html",
+                  "size_bytes": null,
+                  "scope_note": "Official documentation bundle; may include material beyond the requested module"
+                }
+              ],
+              "screenshot_path": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL\\artifacts\\discovery_runs\\4b65dc8d66d14fc39fd5faeb30a3b9cb\\events\\20261208T193117_2d0b5409\\inspected_8.png",
+              "relevance_score": 4
+            },
+            "section_headings": [
+              "subprocess \u2014 Subprocess management",
+              "Using the subprocess Module",
+              "Frequently Used Arguments",
+              "Popen Constructor",
+              "Exceptions",
+              "Security Considerations",
+              "Popen Objects",
+              "Windows Popen Helpers",
+              "Windows Constants",
+              "Older high-level API",
+              "Replacing Older Functions with the subprocess Module",
+              "Replacing /bin/sh shell command substitution",
+              "Replacing shell pipeline",
+              "Replacing os.system()",
+              "Replacing the os.spawn family",
+              "Replacing os.popen()",
+              "Legacy Shell Invocation Functions",
+              "Notes",
+              "Timeout Behavior",
+              "Converting an argument sequence to a string on Windows",
+              "Disable use of posix_spawn()"
+            ]
+          },
+          {
+            "title": "What\u2019s New In Python 3.11",
+            "url": "https://docs.python.org/3/whatsnew/3.11.html",
+            "snippet": "asyncio and free-threaded Python\n\n...nagement: Tasks and futures created in one thread should not be awaited or manipulated from another thread. Thread-safe APIs: When interacting with asyncio from multiple threads, it\u2019s important to use thread-safe APIs provided by asyncio, s...\n\nChangelog\nCoroutines and tasks\nDeveloping with asyncio\nEvent loop\nHigh-level API Index\nLow-level API Index\nsubprocess \u2014 Subprocess management\nWhat\u2019s New In Python 3.11\nWhat\u2019s New In Python 3.12\nWhat\u2019s New In Python 3.13\nWhat\u2019s new in Python 3.14\nWhat\u2019s new in Python 3.15\nWhat\u2019s New In Python 3.5",
+            "source_rank": 8,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ]
+          },
+          {
+            "title": "What\u2019s New In Python 3.12",
+            "url": "https://docs.python.org/3/whatsnew/3.12.html",
+            "snippet": "asyncio and free-threaded Python\n\n...nagement: Tasks and futures created in one thread should not be awaited or manipulated from another thread. Thread-safe APIs: When interacting with asyncio from multiple threads, it\u2019s important to use thread-safe APIs provided by asyncio, s...\n\nChangelog\nCoroutines and tasks\nDeveloping with asyncio\nEvent loop\nHigh-level API Index\nLow-level API Index\nsubprocess \u2014 Subprocess management\nWhat\u2019s New In Python 3.11\nWhat\u2019s New In Python 3.12\nWhat\u2019s New In Python 3.13\nWhat\u2019s new in Python 3.14\nWhat\u2019s new in Python 3.15\nWhat\u2019s New In Python 3.5",
+            "source_rank": 9,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ]
+          },
+          {
+            "title": "What\u2019s New In Python 3.13",
+            "url": "https://docs.python.org/3/whatsnew/3.13.html",
+            "snippet": "asyncio and free-threaded Python\n\n...nagement: Tasks and futures created in one thread should not be awaited or manipulated from another thread. Thread-safe APIs: When interacting with asyncio from multiple threads, it\u2019s important to use thread-safe APIs provided by asyncio, s...\n\nChangelog\nCoroutines and tasks\nDeveloping with asyncio\nEvent loop\nHigh-level API Index\nLow-level API Index\nsubprocess \u2014 Subprocess management\nWhat\u2019s New In Python 3.11\nWhat\u2019s New In Python 3.12\nWhat\u2019s New In Python 3.13\nWhat\u2019s new in Python 3.14\nWhat\u2019s new in Python 3.15\nWhat\u2019s New In Python 3.5",
+            "source_rank": 10,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ]
+          },
+          {
+            "title": "What\u2019s new in Python 3.14",
+            "url": "https://docs.python.org/3/whatsnew/3.14.html",
+            "snippet": "asyncio and free-threaded Python\n\n...nagement: Tasks and futures created in one thread should not be awaited or manipulated from another thread. Thread-safe APIs: When interacting with asyncio from multiple threads, it\u2019s important to use thread-safe APIs provided by asyncio, s...\n\nChangelog\nCoroutines and tasks\nDeveloping with asyncio\nEvent loop\nHigh-level API Index\nLow-level API Index\nsubprocess \u2014 Subprocess management\nWhat\u2019s New In Python 3.11\nWhat\u2019s New In Python 3.12\nWhat\u2019s New In Python 3.13\nWhat\u2019s new in Python 3.14\nWhat\u2019s new in Python 3.15\nWhat\u2019s New In Python 3.5",
+            "source_rank": 11,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ]
+          },
+          {
+            "title": "What\u2019s new in Python 3.15",
+            "url": "https://docs.python.org/3/whatsnew/3.15.html",
+            "snippet": "asyncio and free-threaded Python\n\n...nagement: Tasks and futures created in one thread should not be awaited or manipulated from another thread. Thread-safe APIs: When interacting with asyncio from multiple threads, it\u2019s important to use thread-safe APIs provided by asyncio, s...\n\nChangelog\nCoroutines and tasks\nDeveloping with asyncio\nEvent loop\nHigh-level API Index\nLow-level API Index\nsubprocess \u2014 Subprocess management\nWhat\u2019s New In Python 3.11\nWhat\u2019s New In Python 3.12\nWhat\u2019s New In Python 3.13\nWhat\u2019s new in Python 3.14\nWhat\u2019s new in Python 3.15\nWhat\u2019s New In Python 3.5",
+            "source_rank": 12,
+            "source": "website browser search",
+            "resource_type": "web result",
+            "files": [],
+            "documentation_indexes": [
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download the documentation"
+              },
+              {
+                "url": "https://docs.python.org/3/download.html",
+                "title": "Download these documents"
+              }
+            ],
+            "relevance_score": 3,
+            "term_coverage": 0.75,
+            "matched_groups": [
+              [
+                "asyncio"
+              ],
+              [
+                "task"
+              ],
+              [
+                "api"
+              ]
+            ]
+          }
+        ],
+        "final_url": "https://docs.python.org/3/library/subprocess.html",
+        "viewport_state": {
+          "url": "https://docs.python.org/3/library/subprocess.html",
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "results": 1,
+          "retrieved_candidates": 13,
+          "pages_inspected": 8,
+          "file_options": 3,
+          "verified_downloads": 0,
+          "failed_downloads": 0,
+          "available_files": 3
+        }
+      }
+    ]
+  }
+]

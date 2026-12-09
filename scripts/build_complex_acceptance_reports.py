@@ -46,12 +46,22 @@ def main():
    if row['test_id'] in history:history[row['test_id']].append({**row,'evidence_file':phase+'.json'})
  fixtures={r['id']:r for r in read('acceptance_fixtures.json',[])}
  isolation=read('acceptance_isolation_final.json');stop=read('acceptance_stop_verification.json')
- voice=read('acceptance_voice.json');voice_run=read('acceptance_voice_execution.json')
+ voice=read('acceptance_voice.json');voice_run=read('acceptance_voice_execution.json');reasoning_fixture=read('acceptance_reasoning_fixture_ui.json')
  transfers=read('acceptance_download_verification.json',{})
- output=[]
+ output=[];evidence_manifest=[]
+ def retain_evidence(ident,path):
+  source=Path(path)
+  if not source.is_absolute():source=ROOT/source
+  if not source.is_file():return str(source)
+  digest=hashlib.sha256(source.read_bytes()).hexdigest()
+  target=OUT/'evidence'/ident/(digest[:12]+'_'+source.name);target.parent.mkdir(parents=True,exist_ok=True)
+  if not target.is_file():shutil.copy2(source,target)
+  assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+  evidence_manifest.append({'case':ident,'source':str(source),'retained':str(target),'sha256':digest})
+  return str(target)
  for case in suite['cases']:
   ident=case['id'];attempts=history[ident];row=attempts[-1] if attempts else {}
-  mode='Fresh live interpretation and actual Chrome application execution' if attempts else 'Not executed'
+  mode='Fresh live interpretation through actual Chrome Gradio UI; browser actions only where permitted' if attempts else 'Not executed'
   if row.get('execution_mode'):mode=row['execution_mode']
   if ident=='T18':mode='Validated deterministic explicit-URL/section grammar in actual Chrome through configured Gradio app; no LLM interpretation claimed'
   r=result_state(row);status=assessment(row,case);evidence=[row['evidence_file']] if row else [];notes=[]
@@ -63,13 +73,15 @@ def main():
   if ident=='T29':
    r={'speech':voice,'execution':voice_run};status='BLOCKED';mode='Synthetic audio upload/transcription plus fresh live LLM and Chrome supplement; physical microphone not executed';evidence=['acceptance_voice.json','acceptance_voice_execution.json']
    notes.append('Physical microphone was explicitly skipped by the user; the exact synthetic transcript and browser supplement are recorded separately.')
+  if ident=='T30' and reasoning_fixture:
+   r=reasoning_fixture;status=r['status'];mode=r['execution_mode'];evidence=['acceptance_reasoning_fixture_ui.json']
   if ident in transfers:
    transfer=transfers[ident];r=transfer['result'];evidence.append('acceptance_download_verification.json')
    status='PASS' if r['status']=='SUCCESS' and all(f['download_status']=='verified' for f in r['files']) else 'PARTIAL'
   if ident in ['T08','T09','T12','T13'] and 'replay' in mode.lower():notes.append('Final correction exercised using a recorded real provider response, not a fresh live interpretation. Earlier live failures/503 responses remain in attempt history.')
   if ident=='T19':notes.append('Actual academic search returned zero matches. No paper was invented; requested quantity not fulfilled.')
   if ident=='T25':notes.append('Intentional unavailable loopback source; failure handling was verified, but documents were not retrieved.')
-  if ident=='T30':notes.append('Controlled in-process transport simulation, not a live provider outage or Chrome execution.')
+  if ident=='T30':notes.append('Controlled failure fixture, not an outage of the real external provider. Earlier in-process simulation is retained separately.')
   if ident in ['T13','T14'] and status!='PASS':notes.append('File discovery completed; exact new targets still require explicit authorization/verified transfer. Earlier approvals are not reused.')
   if ident not in ['T22','T23','T24','T25','T26','T27','T28','T29','T30'] and r:
    actual_rows=r.get('results',[]);files=r.get('files',[])
@@ -80,11 +92,27 @@ def main():
    checked.append({'expected_check':check,'assessment':'See actual evidence and scope below; no human semantic-quality rating claimed'})
   screenshots=[]
   if row.get('screenshot'):screenshots.append(row['screenshot'])
+  nested_traces=[]
+  def observed_paths(value):
+   if isinstance(value,dict):
+    for key,item in value.items():
+     if key in ['screenshot','screenshot_path','overlay_path','trace_path'] and isinstance(item,str):
+      path=Path(item);path=path if path.is_absolute() else ROOT/path
+      if path.is_file():
+       if key=='trace_path':nested_traces.append(str(path))
+       else:screenshots.append(str(path))
+     elif isinstance(item,(dict,list)):observed_paths(item)
+   elif isinstance(value,list):
+    for item in value:observed_paths(item)
+  if case['mode']=='fixture' or ident=='T29':observed_paths(r)
   for child in row.get('child_states',[]):
    for item in child.get('papers',child.get('results',[])):
     p=item.get('abstract_verification',item.get('inspection',{})).get('screenshot_path')
     if p:screenshots.append(p)
   trace=r.get('trace_path') if isinstance(r,dict) else None
+  screenshots=[retain_evidence(ident,p) for p in dict.fromkeys(screenshots)]
+  if trace:trace=retain_evidence(ident,trace)
+  retained_traces=[retain_evidence(ident,p) for p in dict.fromkeys(nested_traces)]
   errors=[]
   for attempt in attempts:
    body=attempt.get('ui_text','').split('Final results')[-1].split('Download manager')[0]
@@ -95,19 +123,20 @@ def main():
     'actual_plan':row.get('prepared',r.get('task_summaries',r.get('plan')) if isinstance(r,dict) else None),
     'actual_output':r,'actual_records':actual_rows,'file_targets':files,
     'evidence_files':evidence,'screenshots':list(dict.fromkeys(screenshots)),
-    'trace_path':trace,'attempt_history':[{'evidence_file':a['evidence_file'],'phase':a.get('phase'),'ui_status':a.get('ui_status'),'observed_status':a.get('status'),'elapsed_seconds':a.get('elapsed_seconds'),'screenshot':a.get('screenshot')} for a in attempts],
+    'trace_path':trace,'additional_trace_paths':retained_traces,'attempt_history':[{'evidence_file':a['evidence_file'],'phase':a.get('phase'),'ui_status':a.get('ui_status'),'observed_status':a.get('status'),'elapsed_seconds':a.get('elapsed_seconds'),'screenshot':a.get('screenshot')} for a in attempts],
     'encountered_errors':errors}
   output.append(entry)
  counts=Counter(r['status'] for r in output);modes=Counter(r['execution_mode'] for r in output)
  assert len(output)==35 and len({r['id'] for r in output})==35
  document={'suite':suite['suite'],'generated_utc':datetime.now(timezone.utc).isoformat(),
    'input_sha256':hashlib.sha256((OUT/'evidence/complex_instructions_supplied.json').read_bytes()).hexdigest(),
-   'policy':suite['evaluation_policy'],'counts':dict(counts),'execution_modes':dict(modes),'cases':output,
+   'policy':suite['evaluation_policy'],'counts':{s:counts.get(s,0) for s in suite['evaluation_policy']},'execution_modes':dict(modes),'cases':output,
    'limitations':['No overall success percentage: live, fixture, refusal, blocked and replay workloads differ.',
     'Relevance uses source metadata and lexical topic matching; no independent human scientific-quality assessment.',
     'Current key-bearing process predates the last T12/T13 compiler corrections; restart required to load them.',
     'Physical microphone unverified. Arbitrary-site automation and universal correctness are not established.']}
  (OUT/'complex_task_results.json').write_text(json.dumps(document,indent=2),encoding='utf-8')
+ (OUT/'evidence/evidence_manifest.json').write_text(json.dumps(evidence_manifest,indent=2),encoding='utf-8')
  fields=['id','category','priority','mode','approval','instruction','status','execution_mode','elapsed_seconds','evidence','notes']
  with (OUT/'complex_task_results.csv').open('w',newline='',encoding='utf-8-sig') as f:
   writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader()
@@ -160,6 +189,7 @@ def main():
   '', 'Fresh-live, controlled fixture, recorded-response replay and transport simulation scopes are listed for every case in [the complete report](COMPLEX_TEST_RESULTS.md). They are not combined into a success percentage.',
   '', 'The current key-bearing console requires a restart to load the final two compiler corrections. They were verified using genuine recorded responses and actual Chrome workers; fresh live promotion is not claimed. Some provider calls returned HTTP 503. Physical microphone remains unverified.',
   '', '## Automated verification','']
+ release_lines[release_lines.index('## Automated verification'):release_lines.index('## Automated verification')]=['## Execution modes','', '| Scope | Cases |','|---|---|']+[f'| {text(k)} | {v} |' for k,v in modes.items()]+['']
  release_lines += ['- '+link(OUT/t['report'])+': '+str(t.get('tests'))+' tests, '+str(t.get('failures'))+' failures, '+str(t.get('errors'))+' errors, '+str(t.get('skipped'))+' skipped; '+str(t.get('time'))+' seconds.' for t in tests]
  release_lines += ['', 'One synthetic YOLO training experiment was explicitly deselected. No model retraining was performed. The full-suite log records the one Starlette/AnyIO deprecation warning. Earlier environment and intermediate test failures remain available; overlapping runs are not pooled.',
   '', '## Browser, safety and downloads','',
@@ -170,9 +200,11 @@ def main():
   '- Physical-microphone execution and abrupt cancellation during an active approved file transfer are not established by these checks.',
   '- Exact T13/T14 transfer outcomes are in `acceptance_download_verification.json` when approved; no historical approval is applied to those new targets.',
   '- The earlier separately approved three-PDF batch is supplemental evidence in `external_batch_verification.json`; it is not counted as T13 execution.',
+  '- Five independent reinforcement-learning paraphrases retained equivalent actual core constraints: [recorded comparison](paraphrase_equivalence.json). Live result sets were not forced to be identical.',
   '', '## Preservation and Git','',
   'All 16 artifacts in the existing model/dataset/report hash snapshot remain unchanged: [preservation evidence](preservation_final.json). This is a bounded snapshot check, not a claim of hashing every raw file.',
   '', 'Git revision at report generation: `'+git+'`. Recoverable source checkpoint: `source_checkpoint_before_fixes.zip`. Task-modified existing files are listed in `changed_from_checkpoint.json`; unrelated workspace changes were preserved.',
+  '', 'Root causes, corrections and verification scopes are recorded in [the defect log](DEFECTS_FIXED.md). Original failure attempts remain in the complete report and phase JSON/XML files.',
   '', '## Start the final build','',
   'Stop the old 7861 terminal with Ctrl+C, then run in PowerShell:', '', '```powershell',
   'cd "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\NEUROPILOT-ANNDL"',

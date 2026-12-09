@@ -1,0 +1,47 @@
+ M .gitignore
+ M scripts/start_gemini.py
+ M src/neuropilot/agent/app.py
+ M src/neuropilot/agent/collection_workflow.py
+ M src/neuropilot/agent/console.py
+ M src/neuropilot/agent/gemini_interpreter.py
+ M src/neuropilot/agent/grounding.py
+ M tests/test_collection_workflow.py
+ M tests/test_gemini_interpreter.py
+?? docs/REACT_FRONTEND.md
+?? frontend/
+?? reports/ANNDL_Interactive_Manual/
+?? reports/ANNDL_Lab_Manual_Inserts/
+?? reports/ANNDL_Manual_Final/
+?? reports/IEEE_Final/
+?? reports/IEEE_LaTeX_Final/
+?? reports/NeuroPilot_ANNDL_Full_Page_Interactive_Package.zip
+?? reports/NeuroPilot_ANNDL_Lab_Manual_Inserts.zip
+?? reports/NeuroPilot_ANNDL_Manual_Enhanced_Package.zip
+?? reports/NeuroPilot_ANNDL_Two_Academic_Versions.zip
+?? reports/NeuroPilot_Final_IEEE_Package.zip
+?? reports/NeuroPilot_IEEE_LaTeX_Final_Package.zip
+?? reports/NeuroPilot_IEEE_LaTeX_Illustrated_Package.zip
+?? reports/react_frontend/
+?? requirements-react.txt
+?? scripts/academic_ieee_figures.py
+?? scripts/academic_manual_plots.py
+?? scripts/build_academic_manuals.py
+?? scripts/build_ieee_assets.py
+?? scripts/build_interactive_manual.py
+?? scripts/capture_ieee_project_images.py
+?? scripts/finalize_manual_pdf.py
+?? scripts/finish_standard_academic.py
+?? scripts/ieee_functional_evaluation.py
+?? scripts/manual_academic_content.py
+?? scripts/manual_academic_exposition.py
+?? scripts/manual_html_companion.py
+?? scripts/manual_visual_assets.py
+?? scripts/start_llm.py
+?? scripts/start_react.py
+?? scripts/verify_academic_manuals.py
+?? scripts/verify_interactive_manual.py
+?? scripts/verify_manual_pdf.py
+?? scripts/verify_react_ui.py
+?? src/neuropilot/agent/react_api.py
+?? tests/test_ieee_fixes.py
+?? tests/test_react_api.py

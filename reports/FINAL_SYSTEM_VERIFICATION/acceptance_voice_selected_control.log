@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\scripts\verify_acceptance_voice.py", line 12, in <module>
+    with page.expect_file_chooser() as upload:
+  File "C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\.venv-gemini\Lib\site-packages\playwright\_impl\_sync_base.py", line 85, in __exit__
+    self._event.value
+  File "C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\.venv-gemini\Lib\site-packages\playwright\_impl\_sync_base.py", line 59, in value
+    raise exception
+playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded while waiting for event "filechooser"
+=========================== logs ===========================
+waiting for event "filechooser"
+============================================================

@@ -1,0 +1,16 @@
+........................................F.............                   [100%]
+================================== FAILURES ===================================
+_______ test_actual_explicit_navigation_sequence_accepts_navigate_step ________
+
+    def test_actual_explicit_navigation_sequence_accepts_navigate_step():
+        from neuropilot.agent.executor import AgentExecutor
+        from neuropilot.agent.nlu import NLU
+        nlu=NLU();result=AgentExecutor(nlu,browser_channel='chrome').run('Open http://127.0.0.1:8766/, then navigate to the section about Home and return the final URL.')
+>       assert result['completed_steps']>=1 and result.get('reason')!="'navigate'"
+E       KeyError: 'completed_steps'
+
+tests\test_final_system_repairs.py:259: KeyError
+- generated xml file: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\reports\FINAL_SYSTEM_VERIFICATION\sequence_17.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_final_system_repairs.py::test_actual_explicit_navigation_sequence_accepts_navigate_step
+1 failed, 53 passed in 13.91s
