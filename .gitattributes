@@ -3,7 +3,7 @@
 reports/final_chrome_verification/logs/* -text -whitespace
 reports/emergency_debug/logs/* -text -whitespace
 reports/research_workflow/logs/* -text -whitespace
-reports/FINAL_SYSTEM_VERIFICATION/** -text
+reports/FINAL_SYSTEM_VERIFICATION/** -text whitespace=cr-at-eol
 reports/FINAL_SYSTEM_VERIFICATION/*.log -whitespace
 reports/FINAL_SYSTEM_VERIFICATION/*.xml -whitespace
 fixtures/agent_demo/final_verification/** -text
