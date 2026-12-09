@@ -9,9 +9,12 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import torch
 from bilstm_training import load_checkpoint
-from prepare_nlp import TOKEN_PATTERN
 from nlp_metrics import entities
 from common import read_json, read_jsonl, write_json, sha256
+
+# Keep runtime tokenization identical to the retained training pipeline without
+# importing its dataset schemas and annotation-review tools during app startup.
+TOKEN_PATTERN = re.compile(r'\w+|[^\w\s]', re.UNICODE)
 
 
 def normalize_scope(text):

@@ -43,3 +43,26 @@ reports/**/*.blg
 *.pfx
 **/credentials.json
 **/secrets.toml
+
+# Runtime-only published tree; preserve development files locally.
+/reports/
+/docs/
+/tests/
+/fixtures/
+/notebooks/
+/configs/
+/pytest.ini
+/requirements-*.txt
+!/requirements-voice.txt
+/scripts/*
+!/scripts/bilstm_model.py
+!/scripts/bilstm_training.py
+!/scripts/common.py
+!/scripts/nlp_metrics.py
+!/scripts/yolo_training.py
+!/scripts/run_agent_command.py
+!/scripts/setup_voice_model.py
+!/scripts/start_gemini.py
+!/scripts/start_llm.py
+!/scripts/start_react.py
+/src/neuropilot/agent/research_sources/fixture_data.py

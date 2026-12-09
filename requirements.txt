@@ -1,0 +1,18 @@
+# Runtime packages from the verified application environment.
+# Install the CPU torch pair first as described in README.md.
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.3.156
+numpy==2.2.6
+Pillow==11.2.1
+PyYAML==6.0.2
+jsonschema==4.24.0
+pypdf==5.6.1
+pyarrow==20.0.0
+pandas==2.2.3
+playwright==1.60.0
+gradio==5.49.1
+streamlit==1.45.1
+fastapi==0.163.2
+uvicorn==0.55.0
+python-multipart==0.0.34

@@ -1,7 +1,0 @@
-{
-  "run": "yolo_pre_v1",
-  "pid": 10400,
-  "device": "cpu",
-  "config": "configs/yolo_cpu.yaml",
-  "started_at": "2026-11-24T21:47:32.2951750+05:30"
-}

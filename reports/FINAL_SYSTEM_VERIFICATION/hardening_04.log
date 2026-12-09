@@ -1,9 +1,0 @@
-........................................................................ [100%]
-============================== warnings summary ===============================
-.venv-gemini\Lib\site-packages\starlette\testclient.py:45
-  C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\.venv-gemini\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
-    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-- generated xml file: C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\reports\FINAL_SYSTEM_VERIFICATION\hardening_04.xml -
-72 passed, 1 warning in 23.34s

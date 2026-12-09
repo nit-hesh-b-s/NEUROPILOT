@@ -1,4 +1,0 @@
--r requirements-training.txt
-streamlit==1.45.1
-scikit-learn==1.6.1
-pandas==2.2.3

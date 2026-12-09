@@ -1,9 +1,0 @@
-{
-  "commit": "8c15da40417f2732b7dfc42715de4910639c29f6",
-  "status": "",
-  "checkpoint_tag": "discovery-baseline-20261125",
-  "models": {
-    "artifacts/phase2/bilstm_s2/best.pt": "68ea5901b8ecccd9b3890de9147551267e441a564d4f1ac9db30b526603f1665",
-    "artifacts/phase2/yolo_pre_v1/detector/weights/best.pt": "5995003ad6ae998ed355991c28de6a7887195fa292b8f982ed9c372fa534d117"
-  }
-}

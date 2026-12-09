@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="3.165" timestamp="2026-12-01T20:56:30.882612+05:30" hostname="Nithesh"><testcase classname="" name="tests.test_collection_workflow" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\nithe\OneDrive\Documents\ChatGPT\NEUROPILOT-ANNDL\tests\test_collection_workflow.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-C:\tmp\Python311\Lib\importlib\__init__.py:126: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-tests\test_collection_workflow.py:6: in &lt;module&gt;
-    from neuropilot.agent import gemini_interpreter as g,collection_workflow as w
-E   ModuleNotFoundError: No module named 'neuropilot'</error></testcase></testsuite></testsuites>

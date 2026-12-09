@@ -1,8 +1,0 @@
-{
-  "verified_against": "staged Git blobs",
-  "base_commit": "0b53c8f67762b142bd9ecfde0db5b119ef8a9ae7",
-  "unique_retained_files": 177,
-  "git_blob_hashes_match_manifest": true,
-  "mismatches": [],
-  "scope": "Byte preservation only; original screenshots/traces unchanged. Earlier normalized-blob failure retained separately."
-}
